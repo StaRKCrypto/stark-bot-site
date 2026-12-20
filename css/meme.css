@@ -19,11 +19,11 @@ b,strong{font-weight:500}
 .ticker span{padding:0 22px}
 @keyframes mq{to{transform:translateX(-50%)}}
 .hdr{position:sticky;top:0;z-index:50;background:#000;border-bottom:3px solid var(--g)}
-.bar{width:min(1160px,100% - 24px);margin-inline:auto;display:flex;align-items:center;gap:10px;padding:6px 0}
+.bar{width:min(1280px,100% - 24px);margin-inline:auto;display:flex;align-items:center;gap:10px;padding:6px 0}
 .brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font:700 17px var(--sans);margin-right:auto}
 .brand b{color:var(--g)}
-.nav{display:flex;gap:4px;flex-wrap:nowrap}
-.nav a{color:#fff;text-decoration:none;padding:6px 8px;font-size:13px;border:2px solid transparent;white-space:nowrap}
+.nav{display:flex;gap:4px;flex-wrap:nowrap;flex-shrink:0}
+.nav a{color:#fff;text-decoration:none;padding:6px 8px;font-size:13px;border:2px solid transparent;white-space:nowrap;flex-shrink:0}
 .nav a:hover,.nav a.active,.nav a[aria-current]{background:var(--y);color:#000;border-color:#000}
 .nav a.hub{background:var(--g);color:#000;border-color:#000;font-weight:700}
 .nav a.hub:hover{background:var(--y);color:#000}
@@ -176,7 +176,7 @@ dd.soon,.soon b{color:#a0229a;font:500 14px var(--mono);animation:blink 2s steps
 body.degen{animation:hue 3s linear infinite}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
 :focus-visible{outline:3px solid var(--y);outline-offset:2px}
-@media (max-width:1100px){
+@media (max-width:1180px){
   .menu{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#000;flex-direction:column;border-bottom:3px solid var(--g);padding:8px 12px}
   .nav.open{display:flex}
