@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>How We Built a $0/mo Crypto Quant Tools &amp; Real-Time Alerts Stack (Full Architecture &amp; Pipeline) &middot; StaRK Systems</title>
+<meta name="description" content="A course-style build log of the $0/month StaRK Systems quant stack: static Cloudflare Pages scanners, a Python Telegram alert bot with SQLite and MongoDB Atlas sync, the conversion funnel and a deployment checklist." />
+<link rel="canonical" href="https://stark-bot.com/blog/zero-dollar-crypto-quant-stack/" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#04070d" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="StaRK Systems" />
+<meta property="og:url" content="https://stark-bot.com/blog/zero-dollar-crypto-quant-stack/" />
+<meta property="og:title" content="How We Built a $0/mo Crypto Quant Tools &amp; Real-Time Alerts Stack (Full Architecture &amp; Pipeline) &middot; StaRK Systems" />
+<meta property="og:description" content="A course-style build log of the $0/month StaRK Systems quant stack: static Cloudflare Pages scanners, a Python Telegram alert bot with SQLite and MongoDB Atlas sync, the conversion funnel and a deployment checklist." />
+<meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+<meta property="og:image:width" content="1600" />
+<meta property="og:image:height" content="900" />
+<meta property="og:image:alt" content="StaRK Systems" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@StaRKCryptoBots" />
+<meta name="twitter:title" content="How We Built a $0/mo Crypto Quant Tools &amp; Real-Time Alerts Stack (Full Architecture &amp; Pipeline) &middot; StaRK Systems" />
+<meta name="twitter:description" content="A course-style build log of the $0/month StaRK Systems quant stack: static Cloudflare Pages scanners, a Python Telegram alert bot with SQLite and MongoDB Atlas sync, the conversion funnel and a deployment checklist." />
+<meta name="twitter:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../../css/hud.css?v=20261222a" />
+<link rel="stylesheet" href="../../css/services.css?v=20261222a" />
+<link rel="stylesheet" href="../../css/blog.css?v=20261222a" />
+<script src="../../config.js?v=20261220a"></script>
+<!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+    api_host: "https://us.i.posthog.com",
+    person_profiles: "identified_only",
+    capture_pageview: true
+  });
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How We Built a $0/mo Crypto Quant Tools & Real-Time Alerts Stack (Full Architecture & Pipeline)",
+  "description": "A course-style build log of the $0/month StaRK Systems quant stack: static Cloudflare Pages scanners, a Python Telegram alert bot with SQLite and MongoDB Atlas sync, the conversion funnel and a deployment checklist.",
+  "url": "https://stark-bot.com/blog/zero-dollar-crypto-quant-stack/",
+  "mainEntityOfPage": "https://stark-bot.com/blog/zero-dollar-crypto-quant-stack/",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "image": "https://stark-bot.com/brand/01-hero.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "StaRK Systems",
+    "url": "https://stark-bot.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StaRK Systems",
+    "url": "https://stark-bot.com/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../../" id="logo" aria-label="StaRK Systems home">
+      <span class="brand-mark" aria-hidden="true">S//</span>
+      <span class="brand-text">StaRK <strong>Systems</strong></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nav-link" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
+      <a class="nav-link" href="../../desks/">Desks</a>
+      <a class="nav-link" href="../../services/">Services</a>
+      <a class="nav-link current" href="../" aria-current="page">Blog</a>
+      <a class="btn-outline" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots &nearr;</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<article>
+<header class="wrap post-hero">
+  <div class="crumbs"><a href="../../">Home</a> <span aria-hidden="true">//</span> <a href="../">Blog</a> <span aria-hidden="true">//</span> Playbook 01</div>
+  <div class="hud-eyebrow"><span class="hud-live-dot" aria-hidden="true"></span>PLAYBOOK 01 <span class="hud-sep">//</span> COURSE &MIDDOT; 4 MODULES</div>
+  <h1 style="margin-top:16px">How We Built a $0/mo Crypto Quant Tools &amp; Real-Time Alerts Stack (Full Architecture &amp; Pipeline)</h1>
+  <p class="deck">The full architecture behind stark-bot.com, tools.stark-bot.com and @Starkquantalerts_bot: static scanners on free hosting, a Python Telegram bot with SQLite and MongoDB Atlas sync, the affiliate and Pro funnel, and the deployment checklist.</p>
+  <div class="post-meta"><span>By <b>StaRK Systems</b></span><span>Dec 22, 2026</span><span><b>10 min</b> read</span><span>Intermediate</span></div>
+</header>
+
+<div class="wrap article-layout">
+  <nav class="toc" aria-label="On this page">
+    <span class="toc-h">On this page</span>
+    <ol>
+      <li><a href="#overview">The pipeline in one picture</a></li>
+      <li><a href="#m1">Static scanners on Cloudflare Pages</a></li>
+      <li><a href="#m2">Python Telegram bot + SQLite + MongoDB Atlas sync</a></li>
+      <li><a href="#m3">Affiliate and Pro funnel</a></li>
+      <li><a href="#m4">Deployment and monitoring checklist</a></li>
+      <li><a href="#results">Where the stack stands</a></li>
+    </ol>
+  </nav>
+  <div class="prose">
+<p class="lead">This is the full build log of the StaRK Systems quant stack: a free tools site, four live market scanners and a Telegram alert bot that together cost <strong>$0 per month in hosting</strong>. Every piece below is running in production today, and every number is one we measured ourselves between December 21 and 22, 2026. Work through the four modules in order and you can rebuild the same pipeline for your own market, community or product.</p>
+
+<div class="callout"><span class="callout-h">What you will have at the end</span>
+<p>A static tools site on free hosting, browser-side live scanners that need no sign-up, a Python Telegram bot with local and cloud storage, and a funnel that turns scanner visitors into alert subscribers and buyers.</p></div>
+
+<h2 id="overview"><span class="mod">Overview</span>The pipeline in one picture</h2>
+<p>The stack is deliberately split into a <strong>stateless front end</strong> (static files, nothing to patch or scale) and a <strong>stateful alert layer</strong> (one small Python process with a database). Data flows like this:</p>
+<ol class="pipeline">
+  <li><b>Public market data</b> from perpetual-futures venues (Hyperliquid, Lighter, Binance, Bybit, dYdX) and Polymarket.</li>
+  <li><b>Browser scanners</b> on <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">tools.stark-bot.com</a> fetch and rank that data client-side, so visitors see live numbers without an account.</li>
+  <li><b>Python alert bot</b> <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">@Starkquantalerts_bot</a> runs the same scans on a schedule and stores snapshots.</li>
+  <li><b>Storage</b>: local SQLite for speed, with live sync to MongoDB Atlas in the cloud.</li>
+  <li><b>Distribution</b>: Telegram alerts, the public delayed feed <a href="https://t.me/starkquantfeed" target="_blank" rel="noopener noreferrer">@starkquantfeed</a>, and posts on X that quote real scanner output.</li>
+  <li><b>Monetisation</b>: Pro Alerts at $12/month on Gumroad, digital quant products, and done-for-you builds on <a href="../../services/">stark-bot.com/services</a>.</li>
+</ol>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Where it runs</th><th>Hosting cost</th><th>What it serves</th></tr></thead>
+<tbody>
+<tr><td>Hub site</td><td>GitHub Pages (<code>stark-bot-site</code>)</td><td class="num">$0/mo</td><td><a href="../../">stark-bot.com</a>, <a href="../../desks/">/desks/</a>, <a href="../../services/">/services/</a>, this blog</td></tr>
+<tr><td>Tools &amp; scanners</td><td>Cloudflare Pages (<code>stark-tools</code>)</td><td class="num">$0/mo</td><td>36 free crypto quant calculators and live browser scanners</td></tr>
+<tr><td>Alert bot</td><td>Python process + SQLite</td><td class="num">$0 extra</td><td>@Starkquantalerts_bot</td></tr>
+<tr><td>Cloud database</td><td>MongoDB Atlas (Startups credits)</td><td class="num">Covered by grant</td><td>Live <code>stark_alerts</code> sync and 30-day scan history</td></tr>
+<tr><td>Analytics</td><td>PostHog</td><td class="num">Free tier</td><td>Pageviews, visitors and CTA clicks</td></tr>
+</tbody></table></div>
+
+<h2 id="m1"><span class="mod">Module 1</span>Static scanners on Cloudflare Pages</h2>
+<p><strong>Goal:</strong> give traders something useful in the first five seconds, with no sign-up, no server and no monthly bill.</p>
+
+<h3>1.1 Why static first</h3>
+<p>A static site is a folder of HTML, CSS and JavaScript served from a CDN. There is no backend to keep alive, nothing to scale when a post goes viral, and the free tiers of GitHub Pages and Cloudflare Pages cover it. Our hub, <a href="../../">stark-bot.com</a>, is on GitHub Pages. The heavier tools site, <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">tools.stark-bot.com</a>, is on Cloudflare Pages.</p>
+
+<h3>1.2 Calculators: deterministic math in the browser</h3>
+<p>The tools site ships <strong>36 free crypto quant calculators</strong>. Calculators are the easiest win because they only need the visitor's own inputs. Examples we run:</p>
+<ul>
+  <li><strong>India 1% TDS / Crypto Tax</strong> calculator, for the 1% tax deducted at source on crypto transfers in India.</li>
+  <li><strong>Hyperliquid Liquidation</strong> calculator, to estimate liquidation price before opening a leveraged perp.</li>
+  <li><strong>Kelly</strong> criterion sizing, <strong>DCA</strong> planning and <strong>Impermanent Loss</strong> calculators.</li>
+</ul>
+<p>Each calculator is its own page with its own title and description, which gives search engines and shared links a specific landing page instead of one generic homepage.</p>
+
+<h3>1.3 Live scanners: the reason people come back</h3>
+<p>Calculators are useful once. Scanners change every minute, so they bring people back. We run three live scanners that do their work in the visitor's browser:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Scanner</th><th>What it looks for</th><th>Live reading (Dec 21&ndash;22, 2026)</th></tr></thead>
+<tbody>
+<tr><td><a href="https://tools.stark-bot.com/live-funding-rate-scanner" target="_blank" rel="noopener noreferrer">Live Perp Funding Rate Scanner</a></td><td>Cross-venue funding-rate gaps on the same perp</td><td class="num">248 active pairs across 5 venues, 99 with a Hyperliquid or Lighter leg</td></tr>
+<tr><td><a href="https://tools.stark-bot.com/polymarket-live-scanner" target="_blank" rel="noopener noreferrer">Live Polymarket Mispricing &amp; Dutch-Book Scanner</a></td><td>Outcome prices that do not add up</td><td class="num">10 live edges; top 4.93% executable Dutch-book</td></tr>
+<tr><td><a href="https://tools.stark-bot.com/perp-oi-basis-scanner" target="_blank" rel="noopener noreferrer">Live Perp OI / Volume / Spot-Perp Basis Scanner</a></td><td>Open-interest, volume and basis shifts</td><td class="num">Live</td></tr>
+</tbody></table></div>
+
+<h3>1.4 How a funding-arbitrage scan works</h3>
+<p>Perpetual futures use a periodic <em>funding rate</em> exchanged between longs and shorts to keep the perp price near spot. Different venues compute and settle funding differently, so the same asset can pay very different funding on Hyperliquid than on Bybit. A funding-arb scan does four things:</p>
+<ol>
+  <li>Pull the current funding rate for each perp from each venue's public API.</li>
+  <li>Normalise every rate to the same unit (for example annualised APR), because venues quote funding over different intervals.</li>
+  <li>Match the same asset across venues and compute the gap between the highest and lowest funding.</li>
+  <li>Rank pairs by the size of the gap and show which leg is on which venue.</li>
+</ol>
+<p>Right now the scan tracks <strong>248 active cross-venue funding-arb pairs</strong> across Hyperliquid, Lighter, Binance, Bybit and dYdX, and <strong>99 of them have a Hyperliquid or Lighter leg</strong>. One example from our live scan: FET funding on Hyperliquid at about &minus;526% APR against about &minus;4% APR on Bybit. Gaps like that are exactly what the ranking surfaces first.</p>
+
+<h3>1.5 How a Dutch-book scan works</h3>
+<p>On a prediction market where exactly one outcome must win, buying YES on every outcome costs the sum of all YES ask prices and pays out $1. If that sum is below $1, the difference is a <em>Dutch-book</em> edge before fees and slippage. Our Polymarket scanner checks multi-outcome markets for this. It is currently flagging <strong>10 live edges</strong>; the top one is a <strong>4.93% executable Dutch-book spread</strong> on the 61-outcome "Presidential Election Winner 2028" market, where all YES asks summed to $0.953.</p>
+<div class="callout amber"><span class="callout-h">Be honest about edges</span><p>An edge on screen is not profit in hand. Fees, slippage, order-book depth and execution time all eat into it. We label our numbers as scanner readings, and nothing on our sites is financial advice.</p></div>
+
+<h3>1.6 Module 1 checklist</h3>
+<ul class="checklist">
+  <li>Pick a free static host (GitHub Pages for the hub, Cloudflare Pages for the tools).</li>
+  <li>Ship calculators as separate pages, each with its own title and description.</li>
+  <li>Add at least one live scanner that changes often enough to reward repeat visits.</li>
+  <li>Normalise units before comparing venues.</li>
+  <li>Show the data timestamp or "live" state so readers trust the numbers.</li>
+  <li>Add a custom domain and HTTPS.</li>
+</ul>
+
+<h2 id="m2"><span class="mod">Module 2</span>Python Telegram bot + SQLite + MongoDB Atlas sync</h2>
+<p><strong>Goal:</strong> move from "come and look" to "we tell you", and keep a history of what the scanners saw.</p>
+
+<h3>2.1 The bot</h3>
+<p><a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">@Starkquantalerts_bot</a> is a Python Telegram bot. Telegram is a good alert channel for traders: it is free, push notifications are instant, and inline buttons let a message carry its own calls to action.</p>
+
+<h3>2.2 Two layers of storage</h3>
+<ul>
+  <li><strong>Local SQLite</strong> is the bot's fast, zero-dependency working store. It lives next to the process and needs no network.</li>
+  <li><strong>MongoDB Atlas</strong> is the cloud copy. The bot syncs live to Atlas, so the data survives a machine failure and can be read by other tools.</li>
+</ul>
+<p>Atlas runs on its free and startup-credit tiers for us (see <a href="../solo-builder-ai-grants-playbook/">Playbook 2</a>), which is what keeps this layer at $0.</p>
+
+<h3>2.3 Resilient connections with DNS-over-HTTPS</h3>
+<p>Connecting to Atlas normally starts with an SRV DNS lookup. On some networks that lookup fails or is slow. Our bot has a <strong>DNS-over-HTTPS SRV fallback</strong>: if the normal lookup fails, it resolves the SRV record over HTTPS instead, so the cloud sync keeps working. This is the kind of small reliability detail that decides whether a bot quietly stops syncing overnight.</p>
+
+<h3>2.4 Scan history with a 30-day TTL</h3>
+<p>Each scan writes a snapshot into a <code>scan_history</code> collection with a <strong>30-day TTL</strong> (time-to-live). Old snapshots expire automatically, so the history stays useful for reviewing what the scanners flagged without growing forever or eating the storage budget.</p>
+<span class="pre-label">Conceptual shape of a snapshot (illustrative)</span>
+<pre><code>{
+  "scanned_at": "&lt;timestamp&gt;",
+  "scanner": "funding_arb",
+  "pairs_tracked": 248,
+  "top": [ { "asset": "FET", "venue_a": "Hyperliquid", "venue_b": "Bybit" } ]
+}</code></pre>
+
+<h3>2.5 Instant-alpha onboarding</h3>
+<p>The first message a new user sees decides whether they stay. Our <code>/start</code> handler was upgraded so that anyone arriving from X or the website immediately gets:</p>
+<ul>
+  <li>the <strong>top 2 live perp funding-arb spreads</strong>,</li>
+  <li>the <strong>top 2 Polymarket edges</strong>,</li>
+  <li>one-tap inline buttons for <strong>Hyperliquid</strong>, <strong>Lighter</strong>, <strong>Polymarket</strong>, the <strong>live web matrix</strong> and <strong>Pro Alerts</strong> ($12/month on Gumroad).</li>
+</ul>
+<p>The user sees real, current value before being asked for anything.</p>
+
+<h3>2.6 The public proof channel</h3>
+<p><a href="https://t.me/starkquantfeed" target="_blank" rel="noopener noreferrer">@starkquantfeed</a> is a public channel that posts <strong>delayed</strong> scanner results. It works as proof: anyone can see what the system finds without subscribing. Each post funnels readers to <code>@Starkquantalerts_bot?start=feed</code>, so the bot knows the user came from the feed.</p>
+
+<div class="inline-cta"><div><span class="t">Try the onboarding yourself</span><span class="d">Open the bot and press Start to see the live top spreads and edges.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://t.me/Starkquantalerts_bot?start=blog" target="_blank" rel="noopener noreferrer" data-cta="p1-inline-bot">Open @Starkquantalerts_bot &nearr;</a></div></div>
+
+<h3>2.7 Module 2 checklist</h3>
+<ul class="checklist">
+  <li>Keep a local store (SQLite) so the bot works even if the cloud is unreachable.</li>
+  <li>Sync to a cloud database for durability.</li>
+  <li>Add a DNS fallback if your host's DNS is unreliable.</li>
+  <li>Put a TTL on history collections.</li>
+  <li>Make <code>/start</code> deliver value immediately.</li>
+  <li>Use <code>?start=</code> parameters to tag where each user came from.</li>
+  <li>Keep bot tokens in restricted files, never in git (see Module 4).</li>
+</ul>
+
+<h2 id="m3"><span class="mod">Module 3</span>Affiliate and Pro funnel</h2>
+<p><strong>Goal:</strong> turn free traffic into subscribers, affiliate clicks and paying users without nagging.</p>
+
+<h3>3.1 The above-the-fold conversion bar</h3>
+<p>After launch, the tools site got visitors but no sales (the full story is in <a href="../launch-stats-and-conversion-teardown/">Playbook 3</a>). The fix was a conversion bar placed above the fold on the homepage and on each live scanner page. It contains:</p>
+<ul>
+  <li><strong>Free Telegram Alerts</strong>, linking to <code>@Starkquantalerts_bot?start=tools</code> so sign-ups from the tools site are tagged.</li>
+  <li><strong>Hyperliquid, Lighter and Polymarket</strong> link pills, placed right next to the scanner data they relate to.</li>
+  <li>A <strong>Pro Alerts ($12/month)</strong> call to action.</li>
+  <li>PostHog tracking of every click as a <code>tools_cta_click</code> event, so we can see which button people actually use.</li>
+</ul>
+
+<h3>3.2 Link previews on X</h3>
+<p>When a link is shared on X, the preview card decides whether people stop scrolling. We added a custom <strong>1200&times;630 <code>og-card.png</code></strong> with Open Graph and Twitter card tags on all four main tools pages, so every shared link renders a crisp branded card instead of a blank box.</p>
+
+<h3>3.3 Products</h3>
+<p>Our Gumroad store, <a href="https://starksystems.gumroad.com" target="_blank" rel="noopener noreferrer">starksystems.gumroad.com</a>, has eight products live, including:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Product</th><th>Price</th><th>Role in the funnel</th></tr></thead>
+<tbody>
+<tr><td>Free Perp Sizer Lite</td><td class="num">Free</td><td>Low-friction first download</td></tr>
+<tr><td>Polymarket Edge Workbook</td><td class="num">$12</td><td>For prediction-market traders</td></tr>
+<tr><td>India Crypto Tax Tracker</td><td class="num">$15</td><td>Companion to the India tax calculator</td></tr>
+<tr><td>Quant Trader Toolkit</td><td class="num">$19</td><td>Bundle for active traders</td></tr>
+<tr><td>Pro Alerts</td><td class="num">$12/mo</td><td>Recurring subscription</td></tr>
+</tbody></table></div>
+
+<h3>3.4 Done-for-you services</h3>
+<p>The same pipeline is also a portfolio. <a href="../../services/">stark-bot.com/services/</a> packages it as three fixed-price services: an <strong>AI Voice Receptionist</strong> ($299 setup + $99/month), a <strong>Shorts Pipeline</strong> ($249 setup + $99/month) and <strong>Custom Quant Bots</strong> (from $499). For a solo builder, one client project can be worth more than months of passive product sales.</p>
+
+<h3>3.5 Receipts instead of promos</h3>
+<p>On X, generic promotional posts did little for an account with 12 followers. We shifted to <strong>receipt posts</strong>: replies and quote-posts under relevant high-view threads that cite a real, current scanner reading, such as "248 cross-venue funding-arb pairs, 99 with a Hyperliquid or Lighter leg", with a link to the live board. A receipt is useful to the reader even if they never click.</p>
+
+<h2 id="m4"><span class="mod">Module 4</span>Deployment and monitoring checklist</h2>
+
+<h3>4.1 Deployment</h3>
+<ul class="checklist">
+  <li>Hub site: commit to the <code>main</code> branch of the GitHub Pages repository; Pages publishes automatically.</li>
+  <li>Tools site: deploy the built bundle to the Cloudflare Pages production branch.</li>
+  <li>Keep a <code>CNAME</code> file (GitHub Pages) or custom-domain setting (Cloudflare Pages) for each domain.</li>
+  <li>Keep a <code>sitemap.xml</code> and update it when you add pages.</li>
+  <li>Never force-push the published branch.</li>
+</ul>
+
+<h3>4.2 Verify every deploy</h3>
+<span class="pre-label">Check status codes after publishing</span>
+<pre><code>for u in https://stark-bot.com/ https://stark-bot.com/blog/ https://tools.stark-bot.com/; do
+  printf "%s  " "$u"; curl -s -o /dev/null -w "%{http_code}\n" "$u"
+done</code></pre>
+<ul class="checklist">
+  <li>Every new URL returns HTTP 200.</li>
+  <li>The OG image URL returns 200 with <code>image/png</code>.</li>
+  <li>Send <code>/start</code> to the bot after a restart and confirm the live data appears.</li>
+  <li>Check the bot logs for sync errors after deploy.</li>
+</ul>
+
+<h3>4.3 Monitoring</h3>
+<ul class="checklist">
+  <li>PostHog pageviews and unique visitors per day.</li>
+  <li>PostHog CTA click events (<code>tools_cta_click</code>, <code>blog_cta_click</code>) to see which buttons work.</li>
+  <li>Bot <code>?start=</code> sources (tools, feed, blog) to see which channel brings users.</li>
+  <li>Gumroad sales, checked against traffic, to catch conversion leaks early.</li>
+</ul>
+
+<h3>4.4 Security basics</h3>
+<ul class="checklist">
+  <li>A unique password for every service, kept in a password vault.</li>
+  <li>A $0 billing cap or limit wherever a card is attached to a free tier.</li>
+  <li>Secret files set to mode <code>600</code> and never committed to git.</li>
+  <li>No keys, tokens or wallet secrets in front-end code, logs or screenshots.</li>
+</ul>
+
+<h2 id="results"><span class="mod">Results</span>Where the stack stands</h2>
+<p>On December 21, 2026, the day after launch, <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">tools.stark-bot.com</a> recorded <strong>199 pageviews from 62 unique visitors in 24 hours</strong> (PostHog). Sales were still zero, which is why the funnel work in Module 3 matters as much as the engineering. The honest numbers and what we changed are covered in <a href="../launch-stats-and-conversion-teardown/">Playbook 3</a>.</p>
+<p class="disclaimer">Educational content only. Nothing here is financial advice. Scanner readings change constantly and past readings do not predict future results.</p>
+    <div class="inline-cta"><div><span class="t">Keep going</span><span class="d">Explore the live tools or get the alerts in Telegram.</span></div>
+    <div class="btns"><a class="hud-btn hud-btn-primary" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer" data-cta="p1-end-tools">Try the live scanners &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://t.me/Starkquantalerts_bot?start=blog" target="_blank" rel="noopener noreferrer" data-cta="p1-end-bot">Get free Telegram alerts &nearr;</a></div></div>
+  </div>
+</div>
+</article>
+
+<section class="wrap sec" id="more" aria-labelledby="more-h">
+  <div class="sec-head">
+    <div><span class="kicker">MORE PLAYBOOKS</span><h2 id="more-h">Continue reading</h2></div>
+    <a class="sec-note" href="../" data-cta="all-playbooks" style="text-decoration:none">ALL PLAYBOOKS &rarr;</a>
+  </div>
+  <div class="next-grid">
+    <a class="next-card" href="../solo-builder-ai-grants-playbook/" data-cta="next-02"><span class="k">Playbook 02 &middot; 5 min read</span><span class="h">Solo Builder&rsquo;s $7,700+ AI &amp; Cloud Grants Playbook</span></a>
+    <a class="next-card" href="../launch-stats-and-conversion-teardown/" data-cta="next-03"><span class="k">Playbook 03 &middot; 4 min read</span><span class="h">Day 1&ndash;2 Launch Numbers &amp; Conversion Teardown</span></a>
+  </div>
+</section>
+
+<section class="wrap sec" id="contact" aria-labelledby="contact-h">
+  <div class="svc-contact">
+    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
+    <div>
+      <span class="kicker">NEXT STEP // PUT IT TO WORK</span>
+      <h2 id="contact-h">Try the stack, or have us build yours.</h2>
+      <p>Use the free scanners and alerts yourself, or have us build the same kind of system for your business or project.</p>
+      <div class="hud-cta-row" style="margin:20px 0 0">
+        <a class="hud-btn hud-btn-primary" href="https://t.me/Starkquantalerts_bot?start=blog" target="_blank" rel="noopener noreferrer" data-cta="contact-bot">Free Telegram alerts &nearr;</a>
+        <a class="hud-btn hud-btn-ghost" href="../../services/" data-cta="contact-services">Done-for-you services &rarr;</a>
+      </div>
+    </div>
+    <div class="contact-list">
+      <a class="contact-item" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer" data-cta="contact-list-tools"><span><span class="lbl">Free tools &amp; live scanners</span><br /><span class="val">tools.stark-bot.com</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://t.me/Starkquantalerts_bot?start=blog" target="_blank" rel="noopener noreferrer" data-cta="contact-list-bot"><span><span class="lbl">Telegram alerts</span><br /><span class="val">@Starkquantalerts_bot</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer" data-cta="contact-list-x"><span><span class="lbl">Build in public on X</span><br /><span class="val">@StaRKCryptoBots</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="mailto:ceo@stark-bot.com?subject=AI%20Services%20Enquiry%20%E2%80%94%20StaRK%20Systems" data-cta="contact-list-email"><span><span class="lbl">Email</span><br /><span class="val">ceo@stark-bot.com</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="fbrand"><span class="brand-mark" aria-hidden="true">S//</span><span class="brand-text">StaRK <strong>Systems</strong></span></div>
+      <p>Build-in-public playbooks, done-for-you AI services and autonomous quant infrastructure.</p>
+      <p style="margin-top:6px">Not financial advice. $STARKBOT is not issued.</p>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="../../">Home</a>
+      <a href="../">Blog</a>
+      <a href="../../services/">Services</a>
+      <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a href="../../desks/">Live Desks</a>
+      <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on X</a>
+      <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Telegram &middot; @Starkquantalerts_bot</a>
+      <a href="https://github.com/StaRKCrypto" target="_blank" rel="me noopener noreferrer">GitHub &middot; StaRKCrypto</a>
+      <a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a>
+    </nav>
+  </div>
+  <div class="fbottom"><span>STARK SYSTEMS // stark-bot.com/blog/zero-dollar-crypto-quant-stack</span><span>&copy; 2026</span></div>
+</div></footer>
+
+<script>
+(function () {
+  var menu = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  if (menu && nav) {
+    var set = function (o) { nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); menu.textContent = o ? "Close" : "Menu"; };
+    menu.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  }
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture("blog_cta_click", { cta: a.getAttribute("data-cta"), page: location.pathname });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
