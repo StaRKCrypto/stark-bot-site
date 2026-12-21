@@ -1,116 +1,236 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>StaRK Bots · $STARKBOT · we farm points while you sleep</title>
-<meta name="description" content="StaRK Bots: nine bots that farm points, take profit and ship videos while you sleep. Real dated numbers, zero financial advice. $STARKBOT is not issued yet." />
+<title>StaRK Systems · Autonomous Quant Infrastructure · Free Crypto Tools, Live Scanners &amp; Alerts</title>
+<meta name="description" content="StaRK Systems builds autonomous quant infrastructure: 40+ free crypto, perps and Polymarket tools, 5 live market scanners, a 60-second Telegram alert bot and a crypto &amp; AI tool launch board." />
 <link rel="canonical" href="https://stark-bot.com/" />
 <meta name="robots" content="index, follow" />
-<meta name="theme-color" content="#14002b" />
+<meta name="theme-color" content="#04070d" />
 <meta name="color-scheme" content="dark" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="StaRK Bots" />
+<meta property="og:site_name" content="StaRK Systems" />
 <meta property="og:url" content="https://stark-bot.com/" />
-<meta property="og:title" content="StaRK Bots · we farm points while you sleep" />
-<meta property="og:description" content="Nine bots, real dated numbers, no financial advice. $STARKBOT is not issued yet." />
+<meta property="og:title" content="StaRK Systems · Autonomous Quant Infrastructure" />
+<meta property="og:description" content="40+ free quant tools, 5 live market scanners, a 60-second Telegram alert bot and a crypto &amp; AI launch board." />
 <meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
 <meta property="og:image:width" content="1600" />
 <meta property="og:image:height" content="900" />
-<meta property="og:image:alt" content="Hands over a glass trading desk, the StaRK Bots hero still." />
+<meta property="og:image:alt" content="StaRK Systems trading desk" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@StaRKCryptoBots" />
-<meta name="twitter:title" content="StaRK Bots · we farm points while you sleep" />
-<meta name="twitter:description" content="Nine bots, real dated numbers. Not financial advice." />
+<meta name="twitter:title" content="StaRK Systems · Autonomous Quant Infrastructure" />
+<meta name="twitter:description" content="40+ free quant tools, 5 live market scanners, a 60-second Telegram alert bot and a crypto &amp; AI launch board." />
 <meta name="twitter:image" content="https://stark-bot.com/brand/01-hero.jpg" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="preload" href="fonts/ibm-plex-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="fonts/ibm-plex-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="css/meme.css?v=20261220a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/hud.css?v=20261221a" />
 <script src="config.js?v=20261220a"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
 </head>
 <body>
-<a class="skip" href="#main">skip to content</a>
-<div class="ticker top" aria-hidden="true"><div class="track">
-<span>★ we farm points while you sleep</span><span>★ wagmi (probably)</span><span>★ $STARKBOT not issued yet, ignore the fakes</span><span>★ 9 bots, 0 days off</span><span>★ not financial advice, ngmi if you ape blind</span><span>★ 79.8% maker or it didn't happen</span>
-<span>★ we farm points while you sleep</span><span>★ wagmi (probably)</span><span>★ $STARKBOT not issued yet, ignore the fakes</span><span>★ 9 bots, 0 days off</span><span>★ not financial advice, ngmi if you ape blind</span><span>★ 79.8% maker or it didn't happen</span>
-</div></div>
-<header class="hdr"><div class="bar">
-  <a class="brand" href="#top" id="logo"><img src="brand/BOTS-logo-nav.png" width="44" height="44" alt="" /><span>stark<b>bots</b>.exe</span></a>
-  <nav class="nav" id="nav" aria-label="Primary">
-    <a class="hub" href="https://tools.stark-bot.com" target="_blank" rel="noopener noreferrer">free tools ↗</a>
-    <a href="#launch">$starkbot</a><a href="#receipts">receipts</a><a href="#bots">bots</a><a href="#proof">proof</a><a href="#roadmap">roadmap</a><a href="#faq">faq</a><a href="desks/">desks</a>
-    <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">x ↗</a>
-  </nav>
-  <button class="snd" id="sound-btn" type="button" aria-pressed="true" aria-label="Mute background music"><span class="dot"></span><span id="sound-label">sound on</span></button>
-  <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">menu</button>
-</div></header>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top" id="logo" aria-label="StaRK Systems home">
+      <span class="brand-mark" aria-hidden="true">S//</span>
+      <span class="brand-text">StaRK <strong>Systems</strong></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nav-link" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
+      <a class="nav-link" href="desks/">Desks</a>
+      <a class="btn-outline" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots &nearr;</a>
+    </nav>
+  </div>
+</header>
 
 <main id="main">
-<section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="sticker s1">gm anon</p>
-      <h1><span class="cap" data-glitch="we farm points">we farm points</span> <span class="cap pink" data-glitch="while you sleep">while you sleep</span></h1>
-      <p class="lede">nine bots. perp volume, take-profit ladders, a youtube bot that uploads on its own. every number on this page is dated and linked to the post it came from. no wallets, no balances, no pnl, no keys. <b>$STARKBOT is not issued yet.</b></p>
-      <div class="cta"><a class="btn y" href="#receipts">see the receipts</a><a class="btn g" href="https://tools.stark-bot.com" target="_blank" rel="noopener noreferrer">free crypto &amp; ai tools →</a><a class="btn" href="#launch">$starkbot status</a><a class="btn" href="#bots">meet the bots →</a></div>
-      <p class="hero-social">community: <a href="https://www.youtube.com/channel/UCi-9BjAX73Gxa7ySSx6x-_Q" target="_blank" rel="me noopener noreferrer">youtube shorts</a> · <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on x</a></p>
-      <div class="win term" aria-label="terminal">
-        <div class="tb"><span>~/starkbot — zsh</span><i aria-hidden="true">_ □ x</i></div>
-        <div class="wb mono" id="term" data-lines="$ ./farm --sleep=true|arcus ......... quoting maker|nado ......... quoting maker|youtube ...... rendering video #lots|profit-taking  1 token on watch|$ echo owner is asleep|owner is asleep. bots are not.">
-          <span class="ln">$ ./farm --sleep=true</span><span class="ln">arcus ......... quoting maker</span><span class="ln">nado ......... quoting maker</span><span class="ln">youtube ...... rendering video #lots</span><span class="ln">profit-taking  1 token on watch</span><span class="ln">$ echo owner is asleep</span><span class="ln">owner is asleep. bots are not.<em class="caret">█</em></span>
-        </div>
-      </div>
+<section class="wrap hud-hero" id="top" aria-label="StaRK Systems">
+  <div class="hud-hero-copy">
+    <div class="hud-eyebrow"><span class="hud-live-dot" aria-hidden="true"></span>STARK SYSTEMS <span class="hud-sep">//</span> AUTONOMOUS QUANT INFRASTRUCTURE</div>
+    <h1>Quant tools, live scanners and <span class="hud-accent">60-second alerts.</span></h1>
+    <p class="hero-sub">Free, browser-native quant math plus real-time funding, open-interest and Polymarket scanners, with the best setups pushed to your Telegram every 60 seconds.</p>
+    <div class="hud-cta-row">
+      <a class="hud-btn hud-btn-primary" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Open 40+ Free Tools &rarr;</a>
+      <a class="hud-btn hud-btn-ghost" href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Launch Telegram Bot</a>
     </div>
-    <div class="hero-stage">
-      <div class="win coinwin">
-        <div class="tb"><span>starkcoin.png</span><i aria-hidden="true">_ □ x</i></div>
-        <div class="wb">
-          <div class="coin-box" id="coin-box">
-            <img class="coin-still" src="brand/hero-coin.webp" width="1100" height="1100" alt="A 3D hexagonal StaRK coin with an S on its face" fetchpriority="high" decoding="async" />
+    <div class="hub-stats">
+      <span class="hub-stat"><strong>40+</strong> Quant Tools</span>
+      <span class="hub-stat"><strong>5</strong> Live Scanners</span>
+      <span class="hub-stat"><strong>60s</strong> Alert Cycle</span>
+      <span class="hub-stat"><strong>$0</strong> No Sign-up</span>
+    </div>
+  </div>
+
+  <aside class="hud-console" aria-label="J.A.R.V.I.S. systems console">
+    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
+    <div class="hud-console-head">
+      <span>J.A.R.V.I.S. // SYSTEMS CONSOLE</span>
+      <span class="hud-online"><span class="hud-live-dot" aria-hidden="true"></span>SYS.ONLINE</span>
+    </div>
+    <div class="hud-console-body">
+      <div class="hud-reactor" aria-hidden="true">
+            <svg viewBox="0 0 150 150" fill="none">
+              <defs>
+                <radialGradient id="hudCoreG" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e8feff" stop-opacity="0.95"/>
+                  <stop offset="45%" stop-color="#38f2ff" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="hudSweepG" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+                  <stop offset="100%" stop-color="#38f2ff" stop-opacity="0.55"/>
+                </linearGradient>
+              </defs>
+              <circle cx="75" cy="75" r="70" stroke="rgba(0,229,255,0.18)" stroke-width="1"/>
+              <g class="hud-ring-a">
+                <circle cx="75" cy="75" r="64" stroke="rgba(0,229,255,0.55)" stroke-width="1.5" stroke-dasharray="2 7"/>
+                <circle cx="75" cy="75" r="64" stroke="#ffb020" stroke-width="2" stroke-dasharray="10 392" stroke-linecap="round" opacity="0.9"/>
+              </g>
+              <g class="hud-ring-b">
+                <circle cx="75" cy="75" r="54" stroke="rgba(56,242,255,0.7)" stroke-width="1.5" stroke-dasharray="60 28 14 28 40 28"/>
+              </g>
+              <circle cx="75" cy="75" r="44" stroke="rgba(0,229,255,0.22)" stroke-width="1"/>
+              <g class="hud-sweep">
+                <path d="M75 75 L75 31 A44 44 0 0 1 113 53 Z" fill="url(#hudSweepG)" opacity="0.5"/>
+                <line x1="75" y1="75" x2="75" y2="31" stroke="#38f2ff" stroke-width="1" opacity="0.9"/>
+              </g>
+              <line x1="75" y1="8" x2="75" y2="16" stroke="rgba(0,229,255,0.6)"/>
+              <line x1="75" y1="134" x2="75" y2="142" stroke="rgba(0,229,255,0.6)"/>
+              <line x1="8" y1="75" x2="16" y2="75" stroke="rgba(0,229,255,0.6)"/>
+              <line x1="134" y1="75" x2="142" y2="75" stroke="rgba(0,229,255,0.6)"/>
+              <circle class="hud-core" cx="75" cy="75" r="30" fill="url(#hudCoreG)"/>
+            </svg>
+            <div class="hud-reactor-label"><b>J.A.R.V.I.S.</b><span>CORE ONLINE</span></div>
           </div>
-          <p class="cap-line">drag the coin. it spins. very utility.</p>
-        </div>
-      </div>
-      <svg class="doodle d1" aria-hidden="true"><use href="img/doodles.svg#botchan"/></svg>
-      <svg class="doodle d2" aria-hidden="true"><use href="img/doodles.svg#wagmi"/></svg>
-      <svg class="doodle d3" aria-hidden="true"><use href="img/doodles.svg#ngmi"/></svg>
-      <p class="bubble b1">wagmi</p><p class="bubble b2">ngmi (if you don't read)</p>
+      <ul class="modules">
+        <li><a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer"><span class="mod-id">01</span><span class="mod-name">40+ Free Quant Tools</span><span class="mod-state">ONLINE</span></a></li>
+        <li><a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer"><span class="mod-id">02</span><span class="mod-name">5 Live Market Scanners</span><span class="mod-state">LIVE</span></a></li>
+        <li><a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer"><span class="mod-id">03</span><span class="mod-name">60s Telegram Alert Bot</span><span class="mod-state">ONLINE</span></a></li>
+        <li><a href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer"><span class="mod-id">04</span><span class="mod-name">Crypto Tool Launch Board</span><span class="mod-state">OPEN</span></a></li>
+      </ul>
     </div>
+    <div class="hud-tiles">
+      <a class="hud-tile" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer"><strong>40+</strong><span>Quant Tools</span></a>
+      <a class="hud-tile" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer"><strong>5</strong><span>Live Scanners</span></a>
+      <a class="hud-tile gold" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer"><strong>60s</strong><span>Alert Cycle</span></a>
+    </div>
+  </aside>
+</section>
+
+<section class="wrap" id="tools" aria-label="StaRK ecosystem">
+  <div class="hud-command">
+    <article class="hud-cmd">
+      <div class="hud-cmd-top"><span class="hud-cmd-kicker"><span class="hud-live-dot" aria-hidden="true"></span>FREE &middot; $0 FOREVER</span><span class="hud-cmd-idx">MOD.01</span></div>
+      <h3>Free Tools &amp; Live Scanners</h3>
+      <p>40+ calculators for perps, funding, liquidation, Polymarket and tax, plus 5 live scanners for cross-venue funding arb, funding rates, open interest, liquidation risk and Polymarket arbitrage.</p>
+      <div class="hud-cmd-pills">
+        <a href="https://tools.stark-bot.com/live-funding-arb-matrix" target="_blank" rel="noopener noreferrer">Funding Arb Matrix</a>
+        <a href="https://tools.stark-bot.com/live-funding-rate-scanner" target="_blank" rel="noopener noreferrer">Funding Scanner</a>
+        <a href="https://tools.stark-bot.com/perp-oi-basis-scanner" target="_blank" rel="noopener noreferrer">OI &amp; Basis</a>
+      </div>
+      <div class="hud-cmd-actions">
+        <a class="hud-btn hud-btn-primary" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Open Tools Hub &rarr;</a>
+        <a class="hud-cmd-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live scanners &rarr;</a>
+      </div>
+    </article>
+    <article class="hud-cmd hud-cmd-gold">
+      <div class="hud-cmd-top"><span class="hud-cmd-kicker">TELEGRAM ALERTS &middot; 60S</span><span class="hud-cmd-idx">MOD.02</span></div>
+      <h3>@Starkquantalerts_bot</h3>
+      <p>Scans Hyperliquid, Lighter, Binance, Bybit, dYdX and Polymarket every 60 seconds and pushes the best setups to Telegram. Free hourly digest, Pro instant alerts.</p>
+      <div class="hud-cmd-actions">
+        <a class="hud-btn hud-btn-ghost" href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Get Free Alerts</a>
+        <a class="hud-btn hud-btn-gold" href="https://starksystems.gumroad.com/l/stark-quant-alerts-pro?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=tg_alerts_pro" target="_blank" rel="noopener noreferrer">Pro $12/mo</a>
+        <a class="hud-cmd-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">How it works &rarr;</a>
+      </div>
+    </article>
+    <article class="hud-cmd">
+      <div class="hud-cmd-top"><span class="hud-cmd-kicker">BUILDERS &middot; LAUNCH</span><span class="hud-cmd-idx">MOD.03</span></div>
+      <h3>Crypto &amp; AI Tool Launch Board</h3>
+      <p>Discover new crypto, Polymarket and AI tools, or list your own launch in front of quant traders. Featured placements get priority ranking and a shoutout.</p>
+      <div class="hud-cmd-actions">
+        <a class="hud-btn hud-btn-primary" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Browse Launches &rarr;</a>
+        <a class="hud-cmd-link" href="https://tools.stark-bot.com/submit" target="_blank" rel="noopener noreferrer">Submit a tool &rarr;</a>
+      </div>
+    </article>
   </div>
 </section>
 
-<section id="tools"><div class="wrap">
-  <div class="win hub">
-    <div class="tb"><span>free_tools.exe</span><i aria-hidden="true">_ □ x</i></div>
-    <div class="wb hubgrid">
-      <div>
-        <p class="sticker">$0 forever · no sign-up</p>
-        <h2>Free Crypto &amp; AI Tools</h2>
-        <p class="lede">40+ free tools that run in your browser, including 5 live scanners for cross-venue funding arb, perp funding, open interest, liquidation risk and polymarket arbitrage. size a perp, kelly a polymarket bet, plan a 2×/5×/10× ladder, compare mcap vs fdv, and price an ai media stack. 100% free, no account, no keys.</p>
-        <div class="cta"><a class="btn y" href="https://tools.stark-bot.com" target="_blank" rel="noopener noreferrer">open the free tools hub →</a><a class="btn g" href="https://starksystems.gumroad.com/l/all-access-quant-bundle" target="_blank" rel="noopener noreferrer">$39 all-access quant bundle ↗</a></div>
-        <p class="help">opens tools.stark-bot.com · educational math only · not financial advice</p>
-      </div>
-      <ul class="toollist">
-        <li><b>perp liquidation &amp; position sizer</b> risk-first size, isolated liq, r-multiple targets</li>
-        <li><b>polymarket kelly bet sizer</b> fractional kelly so one bet cannot wreck the bankroll</li>
-        <li><b>2× / 5× / 10× profit-taking ladder</b> pull principal at 2×, ride a moonbag</li>
-        <li><b>token mcap &amp; fdv comparator</b> implied upside and unlock dilution drag</li>
-        <li><b>ai media cost estimator</b> paid apis vs a $0-forever open stack</li>
-      </ul>
-    </div>
+<section class="wrap sec" id="armory" aria-labelledby="armory-h">
+  <div class="sec-head">
+    <div><span class="kicker gold">STARK ARMORY // PRO GEAR</span><h2 id="armory-h">Pro workbooks, alerts and launch slots</h2></div>
+    <span class="sec-note">SECURE CHECKOUT VIA GUMROAD</span>
   </div>
-</div></section>
+  <article class="arm-feature">
+    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
+    <div>
+      <span class="kicker gold">FLAGSHIP &middot; $60 VALUE</span>
+      <h3>All-Access Quant Bundle</h3>
+      <p>All 5 Pro Excel workbooks + 4 PDF playbooks in one download: Perp Position Sizer Lite, Polymarket Edge Workbook, Perp Funding Arb Tracker, India Crypto Tax Tracker and the Quant Trader Toolkit.</p>
+    </div>
+    <div class="buy">
+      <span class="price-big">$39<small>ONE-TIME</small></span>
+      <a class="hud-btn hud-btn-gold" href="https://starksystems.gumroad.com/l/all-access-quant-bundle?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=all_access_bundle" target="_blank" rel="noopener noreferrer">Get the $39 Bundle &rarr;</a>
+    </div>
+  </article>
+  <div class="arm-grid">
+    <article class="arm-card">
+      <div class="arm-top"><span class="arm-tag">Telegram &middot; 60s</span><span class="price">$12/mo</span></div>
+      <h3>StaRK Quant Alerts Pro</h3>
+      <p>Instant 60-second funding-arb and Polymarket alerts in Telegram, instead of the free hourly digest.</p>
+      <a class="arm-link" href="https://starksystems.gumroad.com/l/stark-quant-alerts-pro?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=tg_alerts_pro" target="_blank" rel="noopener noreferrer">Get Pro &rarr;</a>
+    </article>
+    <article class="arm-card">
+      <div class="arm-top"><span class="arm-tag">Launch Board</span><span class="price">$29</span></div>
+      <h3>Featured Launch</h3>
+      <p>Pin your crypto or AI tool to the top of the StaRK Launch Board with a featured badge.</p>
+      <a class="arm-link" href="https://starksystems.gumroad.com/l/stark-tools-featured-launch?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=featured_launch" target="_blank" rel="noopener noreferrer">Book a featured slot &rarr;</a>
+    </article>
+    <article class="arm-card">
+      <div class="arm-top"><span class="arm-tag">Excel &middot; Sheets</span><span class="price">$19</span></div>
+      <h3>Quant Trader Toolkit (v1.0)</h3>
+      <p>Offline Excel/Sheets workbooks for pre-trade sizing, risk and planning.</p>
+      <a class="arm-link" href="https://starksystems.gumroad.com/l/stark-quant-toolkit?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=toolkit" target="_blank" rel="noopener noreferrer">Get the toolkit &rarr;</a>
+    </article>
+  </div>
+  <div class="arm-more" aria-label="More StaRK products">
+    <a href="https://starksystems.gumroad.com/l/polymarket-edge-workbook?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=poly_workbook" target="_blank" rel="noopener noreferrer">Polymarket Edge Workbook <b>$12</b></a>
+    <a href="https://starksystems.gumroad.com/l/perp-funding-arb-tracker?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=funding_arb_tracker" target="_blank" rel="noopener noreferrer">Perp Funding Arb Tracker <b>$14</b></a>
+    <a href="https://starksystems.gumroad.com/l/india-crypto-tax-tracker?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=india_tax" target="_blank" rel="noopener noreferrer">India Crypto Tax &amp; 1% TDS Tracker <b>$15</b></a>
+    <a href="https://starksystems.gumroad.com/l/perp-sizer-lite?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=lite_sizer" target="_blank" rel="noopener noreferrer">Perp Position Sizer Lite <b>FREE</b></a>
+  </div>
+
+  <div class="partners" id="partners">
+    <p class="partners-label">PARTNER VENUES &amp; TOOLS // REFERRAL LINKS</p>
+    <div class="partner-row">
+      <a class="partner" href="https://app.hyperliquid.xyz/join/STARKCRYPTO" target="_blank" rel="sponsored noopener noreferrer"><b>Hyperliquid</b><span>Perp DEX &nearr;</span></a>
+      <a class="partner" href="https://app.lighter.xyz/?referral=STARK&amp;source=none" target="_blank" rel="sponsored noopener noreferrer"><b>Lighter</b><span>Perp DEX &nearr;</span></a>
+      <a class="partner" href="https://robinhoodchain.lighter.xyz/?referral=LITT&amp;source=none" target="_blank" rel="sponsored noopener noreferrer"><b>Lighter RH</b><span>Robinhood Chain &nearr;</span></a>
+      <a class="partner" href="https://app.arcus.xyz/ref/STARK" target="_blank" rel="sponsored noopener noreferrer"><b>Arcus</b><span>Perp DEX &nearr;</span></a>
+      <a class="partner" href="https://polymarket.com/@starkcrypto" target="_blank" rel="sponsored noopener noreferrer"><b>Polymarket</b><span>Prediction markets &nearr;</span></a>
+      <a class="partner" href="https://coinstats.app/r/partner/?utm_source=CoinStatsAffiliate&amp;utm_medium=aff&amp;utm_campaign=inf&amp;utm_id=CoinStatsAffiliate&amp;fpr=avnish-95ebe5" target="_blank" rel="sponsored noopener noreferrer"><b>CoinStats</b><span>Portfolio tracker &nearr;</span></a>
+      <a class="partner" href="https://shop.ledger.com/?r=e5f2480f779f&amp;tracker=starktools" target="_blank" rel="sponsored noopener noreferrer"><b>Ledger</b><span>Hardware wallet &nearr;</span></a>
+    </div>
+    <p class="disclosure">Disclosure: partner links are referral links. StaRK Systems may earn a commission if you sign up through them, at no extra cost to you.</p>
+  </div>
+</section>
 
 <section id="launch"><div class="wrap">
-  <h2 class="cap sm">$STARKBOT <small>the launch</small></h2>
+  <h2 class="legacy-h"><small>TOKEN STATUS // NOT ISSUED</small>$STARKBOT</h2>
   <div class="win">
     <div class="tb"><span>launch_status.txt</span><i aria-hidden="true">_ □ x</i></div>
     <div class="wb launch">
       <div>
         <p class="lede">$STARKBOT is the coin for the desks. it is <b>not issued</b>. no price, no contract, until the address is posted here and on <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots</a> the same day. anything else is a scam, ngmi.</p>
-        <div class="ca-row"><span class="ca-label">CA</span><code class="ca-val empty" data-ca>Coming at launch</code><button class="btn y" type="button" data-copy disabled>copy ca</button></div>
+        <div class="ca-row"><span class="ca-label">CA</span><code class="ca-val empty" data-ca>Coming at launch</code><button class="copy-btn" type="button" data-copy disabled>copy ca</button></div>
         <p class="help" id="copy-help" role="status">copy turns on when the contract is published here.</p>
       </div>
       <ul class="facts">
@@ -123,13 +243,10 @@
   </div>
 </div></section>
 
-<div class="ticker mid" aria-hidden="true"><div class="track">
-<span>▲ arcus + nado · 45 days</span><span>▲ mostly maker fills</span><span>▲ run automatically</span><span>▲ 200+ videos in a week</span><span>▲ no keys no balances on this site</span><span>▲ dyor or ngmi</span>
-<span>▲ arcus + nado · 45 days</span><span>▲ mostly maker fills</span><span>▲ run automatically</span><span>▲ 200+ videos in a week</span><span>▲ no keys no balances on this site</span><span>▲ dyor or ngmi</span>
-</div></div>
+
 
 <section id="receipts"><div class="wrap">
-  <h2 class="cap sm">the receipts <small>45 days · updated Oct 21, 2026</small></h2>
+  <h2 class="legacy-h"><small>DESK TELEMETRY // 45 DAYS · UPDATED OCT 21, 2026</small>The receipts</h2>
   <p class="note" id="period">period: 2026-09-06 to 2026-10-21 · points are owner-stated · unknown numbers say "tracking soon", we don't make stuff up</p>
   <div class="bigstats">
     <div class="big y"><small>combined volume <em>mixed: arcus + nado 45d, lighter rh lifetime</em></small><b data-stat="vol">$2,472,896</b></div>
@@ -172,7 +289,7 @@
 </div></section>
 
 <section id="bots"><div class="wrap">
-  <h2 class="cap sm">the bots <small>nine of them, no days off</small></h2>
+  <h2 class="legacy-h"><small>FLEET // NINE AUTONOMOUS BOTS</small>The bots</h2>
   <nav class="chips" aria-label="Jump to a bot"><a href="#bot-arcus">arcus</a><a href="#bot-nado">nado</a><a href="#bot-lighter-rh">lighter rh</a><a href="#bot-profit-taking">profit taking</a><a href="#bot-youtube">youtube</a><a href="#bot-mochee-yochee">mochee &amp; yochee</a><a href="#bot-jarvis">jarvis</a><a href="#bot-api-broker-fixer">api broker &amp; fixer</a><a href="#bot-trader">trader</a></nav>
   <div class="botgrid">
 <article class="win bot" id="bot-arcus">
@@ -260,16 +377,16 @@
 </div></section>
 
 <section id="film"><div class="wrap">
-  <h2 class="cap sm">cctv <small>silent loops from the lab</small></h2>
+  <h2 class="legacy-h"><small>LAB FEED // SILENT LOOPS</small>Inside the lab</h2>
   <div class="film">
     <div class="win"><div class="tb"><span>desk_cam.mp4</span><i aria-hidden="true">_ □ x</i></div><div class="wb nopad"><video data-lazy muted playsinline loop preload="none" poster="brand/01-hero.jpg" aria-label="Silent loop of the desk"><source data-src="brand/deck.mp4" type="video/mp4" /></video></div></div>
     <div class="win ph"><div class="tb"><span>lab.mp4</span><i aria-hidden="true">_ □ x</i></div><div class="wb nopad"><img src="brand/lab.jpg" width="840" height="1492" loading="lazy" alt="Hands working a holographic trading desk" decoding="async" /><video data-lazy muted playsinline loop preload="none" poster="brand/lab.jpg" aria-hidden="true"><source data-src="brand/lab.mp4" type="video/mp4" /></video></div></div>
   </div>
-  <p class="note">looks like the desk, not a live fill.</p>
+  <p class="note">Illustrative lab footage, not a live fill.</p>
 </div></section>
 
 <section id="proof"><div class="wrap">
-  <h2 class="cap sm">proof / results <small>two posts, dated, linked</small></h2>
+  <h2 class="legacy-h"><small>PROOF // TWO DATED, LINKED POSTS</small>Proof &amp; results</h2>
   <div class="proofs">
     <article class="win"><div class="tb"><span>oct_17_2026.post</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
       <p class="date">OCT 17, 2026</p><h3>30 days of arcus and nado</h3><p>run automatically for 30 days.</p>
@@ -287,7 +404,7 @@
 </div></section>
 
 <section id="roadmap"><div class="wrap">
-  <h2 class="cap sm">roadmap <small>no dates, only vibes (and order)</small></h2>
+  <h2 class="legacy-h"><small>ROADMAP // IN ORDER, NO DATES</small>Roadmap</h2>
   <div class="win"><div class="tb"><span>roadmap.md</span><i aria-hidden="true">_ □ x</i></div><div class="wb mono road">
     <p class="done">[x] 30-day arcus + nado run, results posted and linked</p>
     <p class="done">[x] youtube bot shipping on its own, 200+ videos in week one</p>
@@ -299,7 +416,7 @@
 </div></section>
 
 <section id="community"><div class="wrap">
-  <h2 class="cap sm">community <small>shorts, posts, and the free tools</small></h2>
+  <h2 class="legacy-h"><small>COMMUNITY // SHORTS, POSTS AND FREE TOOLS</small>Community</h2>
   <div class="commgrid">
     <article class="win"><div class="tb"><span>youtube_shorts.channel</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
       <p class="tag">StaRK Systems</p>
@@ -317,7 +434,7 @@
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <h2 class="cap sm">faq <small>big brain questions</small></h2>
+  <h2 class="legacy-h"><small>FAQ</small>Frequently asked questions</h2>
   <div class="faq">
     <details><summary>is $STARKBOT live?</summary><p>no. not issued, no price, no contract. when that changes the address shows in the launch section and on @StaRKCryptoBots.</p></details>
     <details><summary>where do the stats come from?</summary><p>from one file, data/stats.json, updated oct 21, 2026: arcus and nado cover 45 days (sept 6 to oct 21), lighter rh is lifetime (trades from the desk journal; volume and points owner-stated oct 21, 2026). combined volume and points mix windows and are labeled. a script is meant to refresh it. some extra numbers are owner-reported and labeled. unknown ones say "tracking soon".</p></details>
@@ -326,14 +443,14 @@
     <details><summary>does this site show balances, pnl or wallets?</summary><p>no. never wallets, balances, equity or pnl, and it holds no keys.</p></details>
     <details><summary>is the $1,200–1,300 figure a promise?</summary><p>no. it's the owner's own estimate of what the points could fetch OTC. not a guarantee, may be worth less, may be worth nothing.</p></details>
     <details><summary>does the site track me?</summary><p>no trackers, no third-party requests, all fonts and art self-hosted. only your sound on/off choice is saved in your browser.</p></details>
-    <details><summary>why does the music wait?</summary><p>browsers block sound until you interact. it fades in softly after your first tap or key press, and the sound button mutes it.</p></details>
-    <details><summary>is there an easter egg?</summary><p>maybe. try the konami code. or click the logo a few times. we're not telling.</p></details>
   </div>
 </div></section>
 
+
+
 <section id="risk"><div class="wrap">
   <div class="win risk"><div class="tb"><span>READ_ME_FIRST.txt</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-    <h2>risk notice (the unfunny part)</h2>
+    <h2>Risk notice</h2>
     <ul>
       <li>nothing here is financial, investment, legal or tax advice, or an offer to sell or a solicitation to buy any token.</li>
       <li>trading and farming can lose money. automated bots can fail, mis-fill or stop.</li>
@@ -343,12 +460,74 @@
     </ul>
   </div></div>
 </div></section>
+
 </main>
 
-<footer class="foot"><div class="wrap fgrid">
-  <div><b>stark bots</b><br />not financial advice. $STARKBOT is not issued.<br /><span class="tiny">made with spite and 0 trackers</span></div>
-  <nav aria-label="Footer"><a href="https://tools.stark-bot.com" target="_blank" rel="noopener noreferrer">free tools</a><a href="desks/">live desks</a><a href="https://www.youtube.com/channel/UCi-9BjAX73Gxa7ySSx6x-_Q" target="_blank" rel="me noopener noreferrer">youtube shorts</a><a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots</a><a href="https://x.com/_Starkcrypto" target="_blank" rel="me noopener noreferrer">@_Starkcrypto</a><a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a></nav>
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="fbrand"><span class="brand-mark" aria-hidden="true">S//</span><span class="brand-text">StaRK <strong>Systems</strong></span></div>
+      <p>Autonomous quant infrastructure: free tools, live scanners, Telegram alerts and a builder launch board.</p>
+      <p style="margin-top:6px">Not financial advice. $STARKBOT is not issued.</p>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
+      <a href="desks/">Live Desks</a>
+      <a href="#armory">StaRK Armory</a>
+      <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on X</a>
+      <a href="https://www.youtube.com/channel/UCi-9BjAX73Gxa7ySSx6x-_Q" target="_blank" rel="me noopener noreferrer">YouTube &middot; StaRK Systems</a>
+      <a href="https://github.com/StaRKCrypto" target="_blank" rel="me noopener noreferrer">GitHub &middot; StaRKCrypto</a>
+      <a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a>
+      <a href="https://x.com/_Starkcrypto" target="_blank" rel="me noopener noreferrer">@_Starkcrypto</a>
+    </nav>
+  </div>
+  <div class="fbottom"><span>STARK SYSTEMS // stark-bot.com</span><span>&copy; 2026 &middot; EDUCATIONAL USE ONLY</span></div>
 </div></footer>
-<script src="js/meme.js?v=20261220a" defer></script>
+
+<script>
+(function () {
+  var menu = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  if (menu && nav) {
+    var set = function (o) { nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); menu.textContent = o ? "Close" : "Menu"; };
+    menu.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  }
+  // contract address from config.js (empty until $STARKBOT launches)
+  var c = window.STARKBOT_CONFIG, ca = c && typeof c.contractAddress === "string" ? c.contractAddress.trim() : "";
+  if (ca.toLowerCase() === "coming at launch") ca = "";
+  document.querySelectorAll("[data-ca]").forEach(function (n) { n.textContent = ca || "Coming at launch"; });
+  var btn = document.querySelector("[data-copy]"), help = document.getElementById("copy-help");
+  if (btn) {
+    btn.disabled = !ca;
+    if (help) help.textContent = ca ? "Copy the published contract address." : "Copy turns on when the contract is published here.";
+    btn.addEventListener("click", function () {
+      if (!ca || !navigator.clipboard) return;
+      navigator.clipboard.writeText(ca).then(function () { btn.textContent = "copied"; setTimeout(function () { btn.textContent = "copy ca"; }, 1800); }, function () {});
+    });
+  }
+  // stats.json overrides baked-in desk numbers
+  var nf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }), pf = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+  var num = function (v) { return typeof v === "number" && isFinite(v) ? v : null; };
+  var setText = function (sel, t) { document.querySelectorAll(sel).forEach(function (n) { n.textContent = t; }); };
+  fetch("data/stats.json?v=20261021b").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    if (!d) return;
+    var cb = d.combined || {};
+    if (num(cb.volume_usd) !== null) setText('[data-stat="vol"]', "$" + nf.format(Math.round(cb.volume_usd)));
+    if (num(cb.fills) !== null) setText('[data-stat="fills"]', nf.format(cb.fills));
+    if (num(cb.points) !== null) setText('[data-stat="points"]', pf.format(cb.points));
+    (d.desks || []).forEach(function (k) {
+      ["volume_usd", "fills", "maker_pct", "points"].forEach(function (f) {
+        var v = num(k[f]); if (v === null) return;
+        var t = f === "volume_usd" ? "$" + nf.format(Math.round(v)) : f === "maker_pct" ? v.toFixed(1) + "%" : f === "points" ? pf.format(v) : nf.format(v);
+        setText('[data-d="' + k.slug + "." + f + '"]', t);
+      });
+    });
+  }).catch(function () {});
+})();
+</script>
 </body>
 </html>

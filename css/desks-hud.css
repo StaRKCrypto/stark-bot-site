@@ -1,0 +1,46 @@
+/* desks/ — HUD theme overrides on top of meme.css (markup + stats logic unchanged) */
+:root { --bg:#04070d; --ink:#eef5ff; --paper:rgba(10,17,30,.78); --y:#00e5ff; --g:#10e58c; --p:#ffb020; --c:#00e5ff; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --sans:"Inter",system-ui,sans-serif; --hard:none; }
+body { background-color:#04070d !important; color:#eef5ff; font-family:var(--sans);
+  background-image:
+    radial-gradient(ellipse 70% 42% at 50% -6%, rgba(0,229,255,.09), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 92% 8%, rgba(255,176,32,.035), transparent 70%),
+    radial-gradient(rgba(120,200,255,.10) 1px, transparent 1.2px),
+    linear-gradient(rgba(0,229,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.035) 1px, transparent 1px) !important;
+  background-size:100% 100%,100% 100%,22px 22px,88px 88px,88px 88px !important; }
+a { color:#00e5ff; } a:hover { color:#38f2ff; }
+.hdr { background:rgba(4,7,13,.72) !important; -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%); border-bottom:1px solid rgba(0,229,255,.12) !important; position:sticky; }
+.bar { min-height:64px; }
+.brand { font-family:"Space Grotesk",var(--sans); font-weight:500; gap:11px; }
+.brand b { color:#eef5ff; font-weight:700; }
+.brand-mark { display:inline-grid; place-items:center; width:34px; height:34px; flex:none; border-radius:50%;
+  background:radial-gradient(circle, rgba(56,242,255,.35) 0 28%, rgba(0,229,255,.08) 45%, transparent 70%);
+  border:1px solid rgba(0,229,255,.55); box-shadow:0 0 14px rgba(0,229,255,.28), inset 0 0 8px rgba(0,229,255,.25);
+  color:#38f2ff; font-family:var(--mono); font-weight:700; font-size:.72rem; letter-spacing:-.04em; }
+.nav a { color:#8fa4c2 !important; border:0 !important; border-radius:8px; font-family:var(--sans); font-weight:500; font-size:.86rem; padding:7px 11px; background:transparent !important; }
+.nav a:hover { color:#eef5ff !important; background:rgba(0,229,255,.06) !important; }
+.nav a[aria-current] { color:#00e5ff !important; background:rgba(0,229,255,.07) !important; }
+.nav a.hub { border:1px solid rgba(0,229,255,.38) !important; color:#eef5ff !important; font-family:var(--mono); font-size:.78rem; }
+.menu { border:1px solid rgba(0,229,255,.3) !important; background:rgba(0,229,255,.05) !important; color:#eef5ff !important; border-radius:8px; box-shadow:none !important; font-family:var(--mono); }
+.cap, .cap.sm, h2 { font-family:"Space Grotesk",var(--sans) !important; color:#eef5ff !important; text-shadow:none !important; letter-spacing:-.02em; text-transform:none !important; -webkit-text-stroke:0 !important; }
+.cap.sm small { color:#00e5ff !important; background:none !important; font-family:var(--mono); letter-spacing:.14em; }
+.note, .help { color:#5a6f8c !important; font-family:var(--mono); }
+.big, .big.y, .big.g, .big.p { background:rgba(10,17,30,.78) !important; color:#eef5ff !important; border:1px solid rgba(0,229,255,.14) !important; border-radius:12px; box-shadow:none !important; transform:none !important; }
+.big small { color:#8fa4c2 !important; font-family:var(--mono); }
+.big em, .win h3 em, .win dt em { background:rgba(255,176,32,.12) !important; color:#ffb020 !important; border:1px solid rgba(255,176,32,.36) !important; border-radius:4px; }
+.big b { font-family:"Space Grotesk",var(--sans) !important; text-shadow:none !important; -webkit-text-stroke:0 !important; }
+.big.y b { color:#00e5ff !important; } .big.g b { color:#10e58c !important; } .big.p b { color:#ffb020 !important; }
+.win { background:rgba(10,17,30,.78) !important; color:#eef5ff !important; border:1px solid rgba(0,229,255,.14) !important; border-radius:12px; box-shadow:none !important; overflow:hidden; transform:none !important; }
+.tb { background:transparent !important; color:#9fb4d1 !important; border-bottom:1px dashed rgba(0,229,255,.14) !important; font-family:var(--mono); font-size:.66rem !important; letter-spacing:.12em; text-transform:uppercase !important; }
+.tb i { display:none; }
+.win h3 { font-family:"Space Grotesk",var(--sans) !important; color:#eef5ff !important; text-transform:none !important; font-size:1.1rem !important; }
+.win dt { color:#8fa4c2 !important; } .win dd { color:#eef5ff !important; font-family:var(--mono); font-variant-numeric:tabular-nums; }
+.win dl div { border-color:rgba(0,229,255,.08) !important; }
+.soon, dd.soon { color:#5a6f8c !important; }
+.win a { color:#00e5ff !important; }
+.warn { color:#8fa4c2 !important; background:rgba(255,176,32,.04) !important; border:1px solid rgba(255,176,32,.22) !important; border-radius:10px; box-shadow:none !important; }
+.warn b { color:#ffb020 !important; }
+.foot { background:rgba(4,7,13,.6) !important; border-top:1px solid rgba(0,229,255,.12) !important; color:#8fa4c2 !important; }
+.foot a { color:#8fa4c2 !important; } .foot a:hover { color:#00e5ff !important; }
+.snd { border:1px solid rgba(0,229,255,.3) !important; background:rgba(0,229,255,.05) !important; color:#8fa4c2 !important; border-radius:8px; box-shadow:none !important; font-family:var(--mono); font-size:.72rem !important; }
+.snd .dot { background:#10e58c !important; border:0 !important; }
