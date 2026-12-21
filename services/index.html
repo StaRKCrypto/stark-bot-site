@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../css/hud.css?v=20261221a" />
-<link rel="stylesheet" href="../css/services.css?v=20261221a" />
+<link rel="stylesheet" href="../css/services.css?v=20261222b" />
 <script src="../config.js?v=20261220a"></script>
 <!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
 <script>
@@ -162,6 +162,56 @@
     </article>
 
   </div>
+
+  <div class="demo-hud" id="voice-demos" aria-labelledby="demo-h">
+    <div class="demo-head">
+      <div>
+        <span class="kicker">LIVE AUDIO // 01 VOICE</span>
+        <h3 id="demo-h">Hear Your AI Receptionist Live <span class="demo-by">(Powered by Cartesia)</span></h3>
+        <p class="demo-sub">Two real sample calls generated with the same natural AI voice engine we deploy for clients. Press play and hear how your callers would be greeted, qualified and booked.</p>
+      </div>
+      <span class="demo-live"><i aria-hidden="true"></i>Studio demos</span>
+    </div>
+    <div class="demo-grid">
+      <div class="demo-track" data-demo="clinic_receptionist">
+        <div class="demo-meta">
+          <span class="demo-idx">DEMO A</span>
+          <span class="demo-tag">Dental clinic &middot; after hours</span>
+        </div>
+        <div class="demo-title-row">
+          <h4 id="demo-clinic-label">24/7 Clinic Booking Receptionist</h4>
+          <span class="demo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="demo-dur">0:22</span>
+        </div>
+        <p class="demo-desc">Answers after-hours calls, offers open slots and collects the caller's number for an SMS confirmation.</p>
+        <audio controls preload="none" aria-labelledby="demo-clinic-label" data-demo="clinic_receptionist">
+          <source src="/assets/demos/clinic-receptionist-demo.mp3" type="audio/mpeg" />
+          Your browser does not support audio playback. <a href="/assets/demos/clinic-receptionist-demo.mp3">Download the clinic demo</a>.
+        </audio>
+      </div>
+      <div class="demo-track" data-demo="saas_lead_qualifier">
+        <div class="demo-meta">
+          <span class="demo-idx">DEMO B</span>
+          <span class="demo-tag">B2B services &middot; inbound</span>
+        </div>
+        <div class="demo-title-row">
+          <h4 id="demo-saas-label">B2B Inbound Lead Qualifier</h4>
+          <span class="demo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="demo-dur">0:19</span>
+        </div>
+        <p class="demo-desc">Scopes the caller's need in under a minute, captures their email and offers a tailored setup link and calendar slot.</p>
+        <audio controls preload="none" aria-labelledby="demo-saas-label" data-demo="saas_lead_qualifier">
+          <source src="/assets/demos/saas-lead-qualifier-demo.mp3" type="audio/mpeg" />
+          Your browser does not support audio playback. <a href="/assets/demos/saas-lead-qualifier-demo.mp3">Download the lead qualifier demo</a>.
+        </audio>
+      </div>
+    </div>
+    <div class="demo-foot">
+      <span>Want this answering your own calls, in your brand voice?</span>
+      <a class="hud-btn hud-btn-primary" href="mailto:ceo@stark-bot.com?subject=AI%20Voice%20Receptionist%20Demo%20%E2%80%94%20Enquiry&amp;body=Hi%20StaRK%20Systems%2C%0A%0AI%20heard%20the%20AI%20receptionist%20demos%20and%20I%27m%20interested%20in%20one%20for%20my%20business.%0A%0ABusiness%20%2F%20website%3A%0A%0AWhat%20calls%20should%20it%20handle%3A%0A" data-cta="demo-voice-enquiry">Get your own AI receptionist &rarr;</a>
+    </div>
+  </div>
+
   <p class="pkg-note">Monthly plans cover hosting, monitoring and ongoing tuning. Third-party costs such as phone numbers or platform accounts, where needed, are confirmed during scoping. Custom quant tools are for information and automation only and are not financial advice.</p>
 </section>
 
@@ -281,6 +331,20 @@
     nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
   }
+  var demoAudios = Array.prototype.slice.call(document.querySelectorAll("#voice-demos audio"));
+  demoAudios.forEach(function (au) {
+    var track = au.closest(".demo-track");
+    au.addEventListener("play", function () {
+      demoAudios.forEach(function (o) { if (o !== au && !o.paused) o.pause(); });
+      if (track) track.classList.add("playing");
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture("services_demo_play", { demo: au.getAttribute("data-demo") });
+      }
+    });
+    ["pause", "ended"].forEach(function (ev) {
+      au.addEventListener(ev, function () { if (track) track.classList.remove("playing"); });
+    });
+  });
   document.querySelectorAll("[data-cta]").forEach(function (a) {
     a.addEventListener("click", function () {
       if (window.posthog && typeof window.posthog.capture === "function") {

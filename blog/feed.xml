@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>StaRK Systems Blog</title>
+    <link>https://stark-bot.com/blog/</link>
+    <atom:link href="https://stark-bot.com/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Build-in-public playbooks from StaRK Systems: how we build crypto quant tools, AI voice agents and content pipelines, plus honest launch numbers.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 22 Dec 2026 00:45:00 +0530</lastBuildDate>
+    <item>
+      <title>How We Built a $0/mo Crypto Quant Tools &amp; Real-Time Alerts Stack (Full Architecture &amp; Pipeline)</title>
+      <link>https://stark-bot.com/blog/zero-dollar-crypto-quant-stack/</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/zero-dollar-crypto-quant-stack/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:35:00 +0530</pubDate>
+      <description>A course-style build log of the $0/month StaRK Systems quant stack: static Cloudflare Pages scanners, a Python Telegram alert bot with SQLite and MongoDB Atlas sync, the conversion funnel and a deployment checklist.</description>
+    </item>
+    <item>
+      <title>The Solo Builder’s $7,700+ AI &amp; Cloud Grants Playbook (Cartesia, MongoDB Atlas &amp; Zero-Burn Stack)</title>
+      <link>https://stark-bot.com/blog/solo-builder-ai-grants-playbook/</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/solo-builder-ai-grants-playbook/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:34:00 +0530</pubDate>
+      <description>The AI and cloud grants active at StaRK Systems (Cartesia Startups, MongoDB for Startups), how solo pre-incorporation builders can qualify, a $0 billing-cap security checklist, and wiring grants into products and services.</description>
+    </item>
+    <item>
+      <title>Day 1–2 Real Launch Numbers: 199 Pageviews, 17.4K YouTube Views, $0 Revenue — And the Exact Funnel Fix We Shipped</title>
+      <link>https://stark-bot.com/blog/launch-stats-and-conversion-teardown/</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/launch-stats-and-conversion-teardown/</guid>
+      <pubDate>Tue, 22 Dec 2026 00:33:00 +0530</pubDate>
+      <description>Honest Day 1-2 launch stats for StaRK Systems: 199 tools pageviews, 62 visitors, 17,459 YouTube views, 12 X followers and $0 Gumroad revenue, plus the four-part conversion fix we shipped.</description>
+    </item>
+  </channel>
+</rss>
