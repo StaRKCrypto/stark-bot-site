@@ -6,7 +6,14 @@
     <atom:link href="https://stark-bot.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Build-in-public playbooks from StaRK Systems: how we build crypto quant tools, AI voice agents and content pipelines, plus honest launch numbers.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:45:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 19:00:00 +0530</lastBuildDate>
+    <item>
+      <title>I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck &amp; ClauseGuard</title>
+      <link>https://stark-bot.com/blog/local-first-pro-tools-launch.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/local-first-pro-tools-launch.html</guid>
+      <pubDate>Wed, 23 Dec 2026 19:00:00 +0530</pubDate>
+      <description>Four local-first StaRK tools: PerpLedger (perp DEX PnL and IRS Form 8949 tax ledger), WhalePulse (live Hyperliquid funding and whale radar with self-hosted Telegram/Discord alerts), DealDeck (agency proposal builder and white-label PDF) and ClauseGuard (local contract and NDA red-flag scanner).</description>
+    </item>
     <item>
       <title>Why I Built SafeShare, VoiceDrop &amp; 50+ Free Browser Tools (Zero Uploads, Zero Subscriptions)</title>
       <link>https://stark-bot.com/blog/privacy-browser-tools.html</link>

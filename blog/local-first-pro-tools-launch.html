@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck &amp; ClauseGuard &middot; StaRK Systems</title>
+<meta name="description" content="Launching four local-first, self-hostable StaRK tools: PerpLedger (perp DEX PnL &amp; IRS Form 8949 tax ledger), WhalePulse (live Hyperliquid funding &amp; whale radar with self-hosted Telegram/Discord alerts), DealDeck (agency proposal builder &amp; white-label PDF) and ClauseGuard (local contract &amp; NDA red-flag scanner). Free to start, lifetime Pro paid once in USDC on Base." />
+<link rel="canonical" href="https://stark-bot.com/blog/local-first-pro-tools-launch.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#04070d" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-23T19:00:00+05:30" />
+<meta property="article:tag" content="local-first" />
+<meta name="keywords" content="Hyperliquid PnL tracker, perp DEX tax report, IRS Form 8949 crypto, Hyperliquid funding rates, whale tracker, agency proposal builder, proposal PDF, contract red flag scanner, NDA review, local-first tools" />
+<meta property="og:site_name" content="StaRK Systems" />
+<meta property="og:url" content="https://stark-bot.com/blog/local-first-pro-tools-launch.html" />
+<meta property="og:title" content="I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck &amp; ClauseGuard" />
+<meta property="og:description" content="Launching four local-first, self-hostable StaRK tools: PerpLedger (perp DEX PnL &amp; IRS Form 8949 tax ledger), WhalePulse (live Hyperliquid funding &amp; whale radar with self-hosted Telegram/Discord alerts), DealDeck (agency proposal builder &amp; white-label PDF) and ClauseGuard (local contract &amp; NDA red-flag scanner). Free to start, lifetime Pro paid once in USDC on Base." />
+<meta property="og:image" content="https://perpledger.stark-bot.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="PerpLedger by StaRK Systems: perp DEX PnL and tax export" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@StaRKCryptoBots" />
+<meta name="twitter:title" content="I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck &amp; ClauseGuard" />
+<meta name="twitter:description" content="Launching four local-first, self-hostable StaRK tools: PerpLedger (perp DEX PnL &amp; IRS Form 8949 tax ledger), WhalePulse (live Hyperliquid funding &amp; whale radar with self-hosted Telegram/Discord alerts), DealDeck (agency proposal builder &amp; white-label PDF) and ClauseGuard (local contract &amp; NDA red-flag scanner). Free to start, lifetime Pro paid once in USDC on Base." />
+<meta name="twitter:image" content="https://perpledger.stark-bot.com/og.png" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/hud.css?v=20261222a" />
+<link rel="stylesheet" href="../css/services.css?v=20261222a" />
+<link rel="stylesheet" href="../css/blog.css?v=20261222a" />
+<script src="../config.js?v=20261220a"></script>
+<!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+    api_host: "https://us.i.posthog.com",
+    person_profiles: "identified_only",
+    capture_pageview: true
+  });
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck & ClauseGuard",
+  "description": "Launching four local-first, self-hostable StaRK tools: PerpLedger (perp DEX PnL & IRS Form 8949 tax ledger), WhalePulse (live Hyperliquid funding & whale radar with self-hosted Telegram/Discord alerts), DealDeck (agency proposal builder & white-label PDF) and ClauseGuard (local contract & NDA red-flag scanner). Free to start, lifetime Pro paid once in USDC on Base.",
+  "url": "https://stark-bot.com/blog/local-first-pro-tools-launch.html",
+  "mainEntityOfPage": "https://stark-bot.com/blog/local-first-pro-tools-launch.html",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "image": "https://perpledger.stark-bot.com/og.png",
+  "keywords": "local-first, self-hosted, perp DEX, Hyperliquid, tax, proposals, contracts, indie hacker",
+  "author": { "@type": "Organization", "name": "StaRK Systems", "url": "https://stark-bot.com/" },
+  "publisher": { "@type": "Organization", "name": "StaRK Systems", "url": "https://stark-bot.com/" },
+  "mentions": [
+    { "@type": "WebApplication", "name": "PerpLedger", "url": "https://perpledger.stark-bot.com" },
+    { "@type": "WebApplication", "name": "WhalePulse", "url": "https://whalepulse.stark-bot.com" },
+    { "@type": "WebApplication", "name": "DealDeck", "url": "https://dealdeck.stark-bot.com" },
+    { "@type": "WebApplication", "name": "ClauseGuard", "url": "https://clauseguard.stark-bot.com" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. PerpLedger, DealDeck and ClauseGuard process your CSVs, briefs and contracts inside your browser. WhalePulse reads Hyperliquid's public API directly from your browser, and its alert scripts run on your own machine." } },
+    { "@type": "Question", "name": "Do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "No. All four tools work without signing up." } },
+    { "@type": "Question", "name": "Is Pro a subscription?", "acceptedAnswer": { "@type": "Answer", "text": "No. Pro is a one-time lifetime purchase: $79 for PerpLedger and DealDeck, $49 for WhalePulse and ClauseGuard, paid in USDC on Base." } },
+    { "@type": "Question", "name": "Can I self-host the alert bot?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. WhalePulse Pro generates a ready-to-run Python or Node.js script for Telegram or Discord alerts that runs on your own computer or server, so your webhook keys never touch StaRK servers." } }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../" id="logo" aria-label="StaRK Systems home">
+      <span class="brand-mark" aria-hidden="true">S//</span>
+      <span class="brand-text">StaRK <strong>Systems</strong></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nav-link" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
+      <a class="nav-link" href="../desks/">Desks</a>
+      <a class="nav-link" href="../services/">Services</a>
+      <a class="nav-link current" href="./" aria-current="page">Blog</a>
+      <a class="btn-outline" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots &nearr;</a>
+    </nav>
+  </div>
+</header>
+
+<article>
+<header class="wrap post-hero">
+  <div class="crumbs"><a href="../">Home</a> <span aria-hidden="true">//</span> <a href="./">Blog</a> <span aria-hidden="true">//</span> Launch</div>
+  <div class="hud-eyebrow"><span class="hud-live-dot" aria-hidden="true"></span>LAUNCH <span class="hud-sep">//</span> LOCAL-FIRST PRO TOOLS</div>
+  <h1 style="margin-top:16px">I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck &amp; ClauseGuard</h1>
+  <p class="deck">PerpLedger turns perp DEX trade history into a PnL dashboard and IRS Form 8949 export. WhalePulse watches live Hyperliquid funding and whale wallets and generates a self-hosted alert bot. DealDeck turns a messy client brief into a boardroom-ready proposal PDF. ClauseGuard scans contracts and NDAs for red flags. Your files stay on your device.</p>
+  <div class="post-meta"><span>By <b>StaRK Systems</b></span><span>Dec 23, 2026</span><span><b>7 min</b> read</span><span>Launch</span></div>
+</header>
+
+<div class="wrap article-layout">
+  <nav class="toc" aria-label="On this page">
+    <span class="toc-h">On this page</span>
+    <ol>
+      <li><a href="#why">Why local-first, again</a></li>
+      <li><a href="#perpledger">PerpLedger: perp DEX PnL &amp; tax ledger</a></li>
+      <li><a href="#whalepulse">WhalePulse: funding &amp; whale radar</a></li>
+      <li><a href="#dealdeck">DealDeck: agency proposal builder</a></li>
+      <li><a href="#clauseguard">ClauseGuard: contract &amp; NDA scanner</a></li>
+      <li><a href="#pricing">Pricing: free, or Pro once</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ol>
+  </nav>
+  <div class="prose">
+<p class="lead">Some files are nobody else&rsquo;s business: your full trading history, a client&rsquo;s unsigned contract, the brief behind a proposal you haven&rsquo;t sent yet. Most web tools ask you to upload exactly those files to their servers and then charge you every month. Today I&rsquo;m launching four tools that take the opposite approach. They run <strong>in your browser</strong> or on <strong>your own machine</strong>, need no account, and unlock Pro with a single lifetime payment.</p>
+
+<div class="callout"><span class="callout-h">The short version</span>
+<p><a href="https://perpledger.stark-bot.com" target="_blank" rel="noopener noreferrer"><strong>PerpLedger</strong></a> builds a PnL dashboard and tax-ready IRS Form 8949 CSV from Hyperliquid, Lighter, Nado and dYdX exports ($79 lifetime Pro). <a href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer"><strong>WhalePulse</strong></a> is a live Hyperliquid funding and whale radar with a self-hosted Telegram/Discord alert script generator ($49). <a href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer"><strong>DealDeck</strong></a> turns a messy brief into a structured agency proposal and white-label PDF ($79). <a href="https://clauseguard.stark-bot.com" target="_blank" rel="noopener noreferrer"><strong>ClauseGuard</strong></a> scans freelance contracts and NDAs for red flags and drafts your pushback email ($49). All four are free to start, with no sign-up.</p></div>
+
+<h2 id="why"><span class="mod">01</span>Why local-first, again</h2>
+<p>After launching SafeShare and VoiceDrop, the same request kept coming back: &ldquo;Can you do this for my trading history / my contracts / my proposals, without uploading them?&rdquo; So the four new tools follow the same three rules:</p>
+<ul class="checklist">
+  <li><strong>Your files stay with you.</strong> CSVs, contracts and briefs are parsed on your device. The only network calls are for loading the page, public market data, and verifying a Pro payment.</li>
+  <li><strong>No accounts, no subscriptions.</strong> Open the page and start. Pro is a one-time lifetime unlock paid in USDC on Base, verified on-chain automatically.</li>
+  <li><strong>Self-host where it matters.</strong> WhalePulse Pro writes you a ready-to-run alert bot, so your Telegram or Discord webhook keys never touch our servers.</li>
+</ul>
+
+<h2 id="perpledger"><span class="mod">02</span>PerpLedger: perp DEX PnL &amp; tax ledger</h2>
+<p><a href="https://perpledger.stark-bot.com" target="_blank" rel="noopener noreferrer"><strong>PerpLedger</strong></a> is for anyone who trades perpetuals on more than one DEX and dreads tax season. Drop your trade and funding history from Hyperliquid, Lighter, Nado, dYdX or any generic perp CSV (multiple files are fine), and it auto-detects the columns and builds:</p>
+<ul>
+  <li><strong>An instant PnL dashboard:</strong> net realized PnL (realized + funding &minus; fees), funding paid or earned, fees, win rate, profit factor, long vs short, monthly PnL bars and a per-asset breakdown, with a tax-year filter.</li>
+  <li><strong>Funding and liquidations separated</strong> and included in net PnL, so totals match your exchange history.</li>
+  <li><strong>An accountant-ready IRS Form 8949 CSV</strong> with standard 8949 columns and no watermark.</li>
+  <li><strong>A printable audit PDF report</strong> with the summary, monthly and asset tables, the full ledger and methodology notes.</li>
+</ul>
+<p>Each closing fill is reported as a disposal on the fill date. Proceeds are the closing notional and cost basis is proceeds minus realized PnL, so proceeds &minus; basis equals the gain or loss, and funding is listed separately.</p>
+<div class="callout amber"><span class="callout-h">Not tax advice</span><p>PerpLedger prepares reports for you and your accountant. Confirm how perpetual futures and funding are treated in your jurisdiction with a qualified tax professional.</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>PerpLedger</th><th>Free</th><th>Lifetime Pro &middot; $79 once</th></tr></thead>
+<tbody>
+<tr><td>Full dashboard preview, all venues, auto column detection</td><td>&#10003;</td><td>&#10003;</td></tr>
+<tr><td>Monthly chart &amp; per-asset table</td><td>&#10003;</td><td>&#10003;</td></tr>
+<tr><td>Ledger CSV export</td><td>First 20 rows</td><td>Unlimited rows</td></tr>
+<tr><td>IRS Form 8949 / tax CSV</td><td>&mdash;</td><td>&#10003;</td></tr>
+<tr><td>Printable audit PDF, no watermark</td><td>&mdash;</td><td>&#10003;</td></tr>
+</tbody></table></div>
+<div class="inline-cta"><div><span class="t">Try PerpLedger free</span><span class="d">Load the sample ledger to see the dashboard in one click.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://perpledger.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-perpledger">Open PerpLedger &nearr;</a></div></div>
+
+<h2 id="whalepulse"><span class="mod">03</span>WhalePulse: live Hyperliquid funding &amp; whale radar</h2>
+<p><a href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer"><strong>WhalePulse</strong></a> shows where Hyperliquid perps are crowded before funding flips. It reads Hyperliquid&rsquo;s public API straight from your browser and refreshes every 60 seconds across 170+ markets:</p>
+<ul>
+  <li><strong>Funding &amp; OI radar:</strong> hourly funding, annualized carry (APR), open interest, 24h volume and bias for every pair, with separate lists of extreme positive funding (crowded longs) and extreme negative funding (crowded shorts).</li>
+  <li><strong>Whale wallet lookup:</strong> paste any EVM address to see its live Hyperliquid perp positions: side, size, leverage, entry, unrealized PnL and liquidation price. No wallet connection needed. Three sample whales are one click away.</li>
+  <li><strong>Self-hosted alert bot (Pro):</strong> set funding thresholds, minimum open interest, pairs and whale wallets, then download a ready-to-run <strong>Python or Node.js</strong> script that pings your <strong>Telegram or Discord</strong> when a rule triggers or a whale opens, closes or flips a position.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>WhalePulse</th><th>Free</th><th>Lifetime Pro &middot; $49 once</th></tr></thead>
+<tbody>
+<tr><td>Top 15 pairs by funding extremity, extreme positive &amp; negative radar</td><td>&#10003;</td><td>&#10003;</td></tr>
+<tr><td>Whale wallet lookups</td><td>1</td><td>Unlimited</td></tr>
+<tr><td>Full all-pairs radar (170+ markets)</td><td>&mdash;</td><td>&#10003;</td></tr>
+<tr><td>Saved whale watchlist</td><td>&mdash;</td><td>&#10003;</td></tr>
+<tr><td>CSV &amp; JSON export</td><td>Preview</td><td>&#10003;</td></tr>
+<tr><td>Telegram / Discord alert script generator</td><td>&mdash;</td><td>&#10003;</td></tr>
+</tbody></table></div>
+<div class="inline-cta"><div><span class="t">Try WhalePulse free</span><span class="d">Open the live radar or look up a sample whale. No wallet connect.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-whalepulse">Open WhalePulse &nearr;</a></div></div>
+
+<h2 id="dealdeck"><span class="mod">04</span>DealDeck: agency proposal &amp; scope builder</h2>
+<p><a href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer"><strong>DealDeck</strong></a> turns &ldquo;messy brief in&rdquo; into &ldquo;boardroom proposal out&rdquo;. Paste a rambling client email or a voice-note transcript, and it structures it into an executive summary, deliverables, out-of-scope items, three pricing tiers, a milestone timeline and a payment block, in a live split-pane editor with the preview updating as you type. You can edit everything afterwards.</p>
+<ul>
+  <li><strong>Live split-pane builder</strong> with USD, EUR, GBP, INR, AUD, CAD and USDC pricing.</li>
+  <li><strong>Print / save as a crisp 2-page A4 PDF</strong>, or copy the proposal as Markdown.</li>
+  <li><strong>Pro:</strong> white-label PDF and HTML exports with no DealDeck branding, custom accent color, unlimited saved client templates and a standalone shareable HTML proposal.</li>
+  <li><strong>Sample:</strong> load the $8,500 agency proposal to see a finished deck.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead><tr><th>DealDeck</th><th>Free</th><th>Lifetime Pro &middot; $79 once</th></tr></thead>
+<tbody>
+<tr><td>Full live proposal builder</td><td>&#10003;</td><td>&#10003;</td></tr>
+<tr><td>Print / PDF export, copy as Markdown</td><td>&#10003;</td><td>&#10003;</td></tr>
+<tr><td>White-label PDF (no DealDeck footer)</td><td>Small footer</td><td>&#10003;</td></tr>
+<tr><td>Custom accent color, unlimited client templates</td><td>&mdash;</td><td>&#10003;</td></tr>
+<tr><td>Standalone shareable HTML export</td><td>&mdash;</td><td>&#10003;</td></tr>
+</tbody></table></div>
+<div class="inline-cta"><div><span class="t">Try DealDeck free</span><span class="d">Load the sample agency proposal and edit it live.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-dealdeck">Open DealDeck &nearr;</a></div></div>
+
+<h2 id="clauseguard"><span class="mod">05</span>ClauseGuard: local contract &amp; NDA red-flag scanner</h2>
+<p><a href="https://clauseguard.stark-bot.com" target="_blank" rel="noopener noreferrer"><strong>ClauseGuard</strong></a> is for freelancers, agencies and small teams who sign MSAs, NDAs and service agreements without a lawyer on speed dial. Paste the text or drop a .pdf, .txt or .md file, and it scans <strong>100% locally</strong> with 26 deterministic clause detectors, gives an overall Risk Score with a severity breakdown, highlights each issue in the contract, and writes pushback wording you can send back. On the built-in sample &ldquo;Risky Freelance MSA&rdquo; it flags two dozen red flags.</p>
+<ul>
+  <li><strong>IP &amp; prior-invention traps:</strong> broad IP assignment, work-for-hire overreach, background tools, moral-rights waivers, portfolio restrictions.</li>
+  <li><strong>Non-compete / non-solicit:</strong> post-term non-competes, client and employee non-solicitation, perpetual confidentiality.</li>
+  <li><strong>Payment traps:</strong> Net-60/90 windows, pay-when-paid, discretionary acceptance, late-payment penalties, no late interest.</li>
+  <li><strong>Lock-in, liability and exit:</strong> auto-renewal, uncapped liability, one-way indemnity, termination for convenience without a kill fee, exclusivity, unilateral amendments.</li>
+</ul>
+<div class="callout amber"><span class="callout-h">Not legal advice</span><p>ClauseGuard is an informational review tool. It can miss issues or flag acceptable clauses, so consult a qualified lawyer before signing important contracts.</p></div>
+<div class="table-wrap"><table>
+<thead><tr><th>ClauseGuard</th><th>Free</th><th>Lifetime Pro &middot; $49 once</th></tr></thead>
+<tbody>
+<tr><td>Full Risk Score &amp; severity breakdown, highlighted contract</td><td>&#10003;</td><td>&#10003;</td></tr>
+<tr><td>Red flags with explanations and redline pushback</td><td>Top 3</td><td>All detected</td></tr>
+<tr><td>Full clean redline pushback email export</td><td>&mdash;</td><td>&#10003;</td></tr>
+<tr><td>Printable audit PDF report, no watermark</td><td>&mdash;</td><td>&#10003;</td></tr>
+</tbody></table></div>
+<div class="inline-cta"><div><span class="t">Try ClauseGuard free</span><span class="d">Load the sample risky MSA and see what it catches.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://clauseguard.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-clauseguard">Open ClauseGuard &nearr;</a></div></div>
+
+<h2 id="pricing"><span class="mod">06</span>Pricing: free, or Pro once</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Product</th><th>Free</th><th>Lifetime Pro</th><th>How to pay</th></tr></thead>
+<tbody>
+<tr><td><a href="https://perpledger.stark-bot.com" target="_blank" rel="noopener noreferrer">PerpLedger</a></td><td>$0</td><td class="num">$79 once</td><td>USDC on Base, auto-verified</td></tr>
+<tr><td><a href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer">WhalePulse</a></td><td>$0</td><td class="num">$49 once</td><td>USDC on Base, auto-verified</td></tr>
+<tr><td><a href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer">DealDeck</a></td><td>$0</td><td class="num">$79 once</td><td>USDC on Base, auto-verified</td></tr>
+<tr><td><a href="https://clauseguard.stark-bot.com" target="_blank" rel="noopener noreferrer">ClauseGuard</a></td><td>$0</td><td class="num">$49 once</td><td>USDC on Base, auto-verified</td></tr>
+</tbody></table></div>
+<p>To unlock Pro, send the amount in USDC on the Base network to the address shown in the app&rsquo;s Pro dialog, then paste the transaction hash. The payment is verified on-chain and Pro is saved in that browser. These are launch prices.</p>
+
+<h2 id="faq"><span class="mod">07</span>FAQ</h2>
+<h3>Are my files uploaded to a server?</h3>
+<p>No. PerpLedger, DealDeck and ClauseGuard process your CSVs, briefs and contracts inside your browser. WhalePulse reads Hyperliquid&rsquo;s public API directly from your browser, and its alert scripts run on your own machine.</p>
+<h3>Do I need an account?</h3>
+<p>No. All four tools work without signing up.</p>
+<h3>Is Pro a subscription?</h3>
+<p>No. Pro is a one-time lifetime purchase: $79 for PerpLedger and DealDeck, $49 for WhalePulse and ClauseGuard.</p>
+<h3>Can I self-host the alert bot?</h3>
+<p>Yes. WhalePulse Pro generates a ready-to-run Python or Node.js script for Telegram or Discord alerts that runs on your own computer or server, so your webhook keys never touch StaRK servers.</p>
+<p class="disclaimer">PerpLedger is not tax advice, ClauseGuard is not legal advice, and WhalePulse and the other tools are not financial advice. Market data changes constantly and past readings do not predict future results.</p>
+    <div class="inline-cta"><div><span class="t">Start with the free version</span><span class="d">Pick the tool that fits what you are doing today.</span></div>
+    <div class="btns"><a class="hud-btn hud-btn-primary" href="https://perpledger.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-perpledger">PerpLedger &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-whalepulse">WhalePulse &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-dealdeck">DealDeck &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://clauseguard.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-clauseguard">ClauseGuard &nearr;</a></div></div>
+  </div>
+</div>
+</article>
+
+<section class="wrap sec" id="more" aria-labelledby="more-h">
+  <div class="sec-head">
+    <div><span class="kicker">MORE PLAYBOOKS</span><h2 id="more-h">Continue reading</h2></div>
+    <a class="sec-note" href="./" data-cta="all-playbooks" style="text-decoration:none">ALL PLAYBOOKS &rarr;</a>
+  </div>
+  <div class="next-grid">
+    <a class="next-card" href="privacy-browser-tools.html" data-cta="next-launch"><span class="k">Launch &middot; 6 min read</span><span class="h">Why I Built SafeShare, VoiceDrop &amp; 50+ Free Browser Tools</span></a>
+    <a class="next-card" href="launch-stats-and-conversion-teardown/" data-cta="next-03"><span class="k">Playbook 03 &middot; 4 min read</span><span class="h">Day 1&ndash;2 Launch Numbers &amp; Conversion Teardown</span></a>
+  </div>
+</section>
+
+<section class="wrap sec" id="contact" aria-labelledby="contact-h">
+  <div class="svc-contact">
+    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
+    <div>
+      <span class="kicker">NEXT STEP // PUT IT TO WORK</span>
+      <h2 id="contact-h">Try the new tools, or tell us what to build next.</h2>
+      <p>PerpLedger, WhalePulse, DealDeck and ClauseGuard are free to start, with no account. Questions or feedback? Email us.</p>
+      <div class="hud-cta-row" style="margin:20px 0 0">
+        <a class="hud-btn hud-btn-primary" href="https://perpledger.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="contact-perpledger">Try PerpLedger free &nearr;</a>
+        <a class="hud-btn hud-btn-ghost" href="https://clauseguard.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="contact-clauseguard">Try ClauseGuard free &nearr;</a>
+      </div>
+    </div>
+    <div class="contact-list">
+      <a class="contact-item" href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="contact-list-whalepulse"><span><span class="lbl">Live Hyperliquid funding &amp; whales</span><br /><span class="val">whalepulse.stark-bot.com</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="contact-list-dealdeck"><span><span class="lbl">Agency proposals in 30 seconds</span><br /><span class="val">dealdeck.stark-bot.com</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer" data-cta="contact-list-x"><span><span class="lbl">Build in public on X</span><br /><span class="val">@StaRKCryptoBots</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="mailto:ceo@stark-bot.com?subject=AI%20Services%20Enquiry%20%E2%80%94%20StaRK%20Systems" data-cta="contact-list-email"><span><span class="lbl">Email</span><br /><span class="val">ceo@stark-bot.com</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="fbrand"><span class="brand-mark" aria-hidden="true">S//</span><span class="brand-text">StaRK <strong>Systems</strong></span></div>
+      <p>Build-in-public playbooks, done-for-you AI services and autonomous quant infrastructure.</p>
+      <p style="margin-top:6px">Not financial advice. $STARKBOT is not issued.</p>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="./">Blog</a>
+      <a href="../services/">Services</a>
+      <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a href="../desks/">Live Desks</a>
+      <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on X</a>
+      <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Telegram &middot; @Starkquantalerts_bot</a>
+      <a href="https://github.com/StaRKCrypto" target="_blank" rel="me noopener noreferrer">GitHub &middot; StaRKCrypto</a>
+      <a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a>
+    </nav>
+  </div>
+  <div class="fbottom"><span>STARK SYSTEMS // stark-bot.com/blog/local-first-pro-tools-launch</span><span>&copy; 2026</span></div>
+</div></footer>
+
+<script>
+(function () {
+  var menu = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  if (menu && nav) {
+    var set = function (o) { nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); menu.textContent = o ? "Close" : "Menu"; };
+    menu.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  }
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture("blog_cta_click", { cta: a.getAttribute("data-cta"), page: location.pathname });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
