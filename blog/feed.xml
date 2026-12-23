@@ -6,7 +6,14 @@
     <atom:link href="https://stark-bot.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Build-in-public playbooks from StaRK Systems: how we build crypto quant tools, AI voice agents and content pipelines, plus honest launch numbers.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 19:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 20:30:00 +0530</lastBuildDate>
+    <item>
+      <title>Building StaRK Systems in Public: 6 Local-First Pro Tools, Base USDC Payments, Free Grants &amp; What's Next</title>
+      <link>https://stark-bot.com/blog/building-stark-systems-in-public.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/building-stark-systems-in-public.html</guid>
+      <pubDate>Wed, 23 Dec 2026 20:30:00 +0530</pubDate>
+      <description>The full StaRK Systems build-in-public log: six local-first browser apps, Base USDC lifetime Pro checkout, the PostHog rollout, verified free grant and credit statuses, honest launch numbers, and the roadmap.</description>
+    </item>
     <item>
       <title>I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck &amp; ClauseGuard</title>
       <link>https://stark-bot.com/blog/local-first-pro-tools-launch.html</link>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Building StaRK Systems in Public: 6 Local-First Pro Tools, Base USDC Payments, Free Grants &amp; What's Next &middot; StaRK Systems</title>
+<meta name="description" content="The full StaRK Systems build-in-public log: six local-first browser apps (SafeShare, VoiceDrop, PerpLedger, WhalePulse, DealDeck, ClauseGuard), Base USDC lifetime Pro checkout, PostHog rollout, verified free grant and credit statuses, honest launch numbers, and the roadmap." />
+<link rel="canonical" href="https://stark-bot.com/blog/building-stark-systems-in-public.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#04070d" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-23T20:30:00+05:30" />
+<meta property="article:tag" content="build in public" />
+<meta name="keywords" content="build in public, indie hacker, local-first tools, USDC on Base, startup grants, free AI credits, SafeShare, VoiceDrop, PerpLedger, WhalePulse, DealDeck, ClauseGuard" />
+<meta property="og:site_name" content="StaRK Systems" />
+<meta property="og:url" content="https://stark-bot.com/blog/building-stark-systems-in-public.html" />
+<meta property="og:title" content="Building StaRK Systems in Public: 6 Local-First Pro Tools, Base USDC Payments, Free Grants &amp; What&#x27;s Next" />
+<meta property="og:description" content="The full StaRK Systems build-in-public log: six local-first browser apps (SafeShare, VoiceDrop, PerpLedger, WhalePulse, DealDeck, ClauseGuard), Base USDC lifetime Pro checkout, PostHog rollout, verified free grant and credit statuses, honest launch numbers, and the roadmap." />
+<meta property="og:image" content="https://dealdeck.stark-bot.com/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="StaRK Systems build-in-public log" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@StaRKCryptoBots" />
+<meta name="twitter:title" content="Building StaRK Systems in Public: 6 Local-First Pro Tools, Base USDC Payments, Free Grants &amp; What&#x27;s Next" />
+<meta name="twitter:description" content="The full StaRK Systems build-in-public log: six local-first browser apps (SafeShare, VoiceDrop, PerpLedger, WhalePulse, DealDeck, ClauseGuard), Base USDC lifetime Pro checkout, PostHog rollout, verified free grant and credit statuses, honest launch numbers, and the roadmap." />
+<meta name="twitter:image" content="https://dealdeck.stark-bot.com/og.png" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/hud.css?v=20261222a" />
+<link rel="stylesheet" href="../css/services.css?v=20261222a" />
+<link rel="stylesheet" href="../css/blog.css?v=20261222a" />
+<script src="../config.js?v=20261220a"></script>
+<!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+    api_host: "https://us.i.posthog.com",
+    person_profiles: "identified_only",
+    capture_pageview: true
+  });
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Building StaRK Systems in Public: 6 Local-First Pro Tools, Base USDC Payments, Free Grants & What's Next",
+  "description": "The full StaRK Systems build-in-public log: six local-first browser apps (SafeShare, VoiceDrop, PerpLedger, WhalePulse, DealDeck, ClauseGuard), Base USDC lifetime Pro checkout, PostHog rollout, verified free grant and credit statuses, honest launch numbers, and the roadmap.",
+  "url": "https://stark-bot.com/blog/building-stark-systems-in-public.html",
+  "mainEntityOfPage": "https://stark-bot.com/blog/building-stark-systems-in-public.html",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "image": "https://dealdeck.stark-bot.com/og.png",
+  "keywords": "build in public, local-first, indie hacker, USDC on Base, startup grants",
+  "author": {
+    "@type": "Organization",
+    "name": "StaRK Systems",
+    "url": "https://stark-bot.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StaRK Systems",
+    "url": "https://stark-bot.com/"
+  },
+  "mentions": [
+    {
+      "@type": "WebApplication",
+      "name": "SafeShare",
+      "url": "https://safeshare.stark-bot.com"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "VoiceDrop",
+      "url": "https://voicedrop.stark-bot.com"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "PerpLedger",
+      "url": "https://perpledger.stark-bot.com"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "WhalePulse",
+      "url": "https://whalepulse.stark-bot.com"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "DealDeck",
+      "url": "https://dealdeck.stark-bot.com"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "ClauseGuard",
+      "url": "https://clauseguard.stark-bot.com"
+    }
+  ]
+}
+</script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../" id="logo" aria-label="StaRK Systems home">
+      <span class="brand-mark" aria-hidden="true">S//</span>
+      <span class="brand-text">StaRK <strong>Systems</strong></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nav-link" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
+      <a class="nav-link" href="../desks/">Desks</a>
+      <a class="nav-link" href="../services/">Services</a>
+      <a class="nav-link current" href="./" aria-current="page">Blog</a>
+      <a class="btn-outline" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots &nearr;</a>
+    </nav>
+  </div>
+</header>
+
+<article>
+<header class="wrap post-hero">
+  <div class="crumbs"><a href="../">Home</a> <span aria-hidden="true">//</span> <a href="./">Blog</a> <span aria-hidden="true">//</span> Build in Public</div>
+  <div class="hud-eyebrow"><span class="hud-live-dot" aria-hidden="true"></span>BUILD IN PUBLIC <span class="hud-sep">//</span> FROM START TO NOW</div>
+  <h1 style="margin-top:16px">Building StaRK Systems in Public: 6 Local-First Pro Tools, Base USDC Payments, Free Grants &amp; What's Next</h1>
+  <p class="deck">From free quant calculators to six standalone browser apps in a few days: what I built, how it runs, which grants actually came through, the honest launch numbers, and what ships next.</p>
+  <div class="post-meta"><span>By <b>Avnish &middot; StaRK Systems</b></span><span>Dec 23, 2026</span><span><b>9 min</b> read</span><span>Build in public</span></div>
+</header>
+
+<div class="wrap article-layout">
+  <nav class="toc" aria-label="On this page">
+    <span class="toc-h">On this page</span>
+    <ol>
+      <li><a href="#start">From start to now</a></li>
+      <li><a href="#apps">All 6 live standalone apps</a></li>
+      <li><a href="#infra">Infra &amp; tools update</a></li>
+      <li><a href="#grants">Free grants &amp; cloud credits</a></li>
+      <li><a href="#numbers">Honest launch numbers &amp; lessons</a></li>
+      <li><a href="#roadmap">Future apps &amp; roadmap</a></li>
+    </ol>
+  </nav>
+  <div class="prose">
+<p class="lead">I'm a solo builder from Ahmedabad, India. I write code with AI tools every day, I trade perps, and over the last few days I went from shipping free crypto calculators to launching <strong>six standalone, local-first apps</strong>, each on its own <code>*.stark-bot.com</code> subdomain, each free to start, with no sign-up. This is the full log: where it started, what each app does, how the infrastructure works, which free grants and credits are actually live versus still pending, what the launch numbers really look like, and what comes next.</p>
+<div class="callout"><span class="callout-h">TL;DR</span>
+<ul>
+<li><strong>6 live apps:</strong> <a href="https://safeshare.stark-bot.com" target="_blank" rel="noopener noreferrer">SafeShare</a>, <a href="https://voicedrop.stark-bot.com" target="_blank" rel="noopener noreferrer">VoiceDrop</a>, <a href="https://perpledger.stark-bot.com" target="_blank" rel="noopener noreferrer">PerpLedger</a>, <a href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer">WhalePulse</a>, <a href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer">DealDeck</a>, <a href="https://clauseguard.stark-bot.com" target="_blank" rel="noopener noreferrer">ClauseGuard</a>.</li>
+<li><strong>Local-first:</strong> files are processed in the browser. No accounts, no subscriptions.</li>
+<li><strong>Payments:</strong> one-time lifetime Pro, paid in <strong>USDC on Base</strong> and verified on-chain automatically.</li>
+<li><strong>Today:</strong> VoiceDrop got a big upgrade straight from Reddit feedback, and PostHog analytics went live on all 6 apps.</li>
+<li><strong>Grants:</strong> Cartesia, MongoDB for Startups, PostHog for Startups and now PyAI for Startups are confirmed. Most other applications are still pending.</li>
+<li><strong>Numbers:</strong> traffic is small and there are no paid Pro unlocks to report yet. I'd rather say that than inflate anything.</li>
+</ul></div>
+<h2 id="start"><span class="mod">01</span>From Start to Now</h2>
+<p>Most of my earlier work was trading and quant tooling: support/resistance bots, funding-rate and liquidation scanners, a Polymarket weather bot, Telegram alert bots. That work turned into <strong><a href="https://tools.stark-bot.com" target="_blank" rel="noopener noreferrer">tools.stark-bot.com</a></strong>, a hub of free crypto, perp, DeFi and Polymarket calculators plus live scanners, and the open-source <a href="https://github.com/StaRKCrypto/crypto-quant-calculators" target="_blank" rel="noopener noreferrer">crypto-quant-calculators</a> on GitHub.</p>
+<p>Around Dec 20–22 I also went through a big sweep of AI startup grants and free credit programs, and wrote up the architecture of the $0/month stack on the <a href="https://stark-bot.com/blog/" target="_blank" rel="noopener noreferrer">blog</a>.</p>
+<p>On Dec 23 the focus shifted from tools <em>for me</em> to tools <em>anyone</em> can open in a browser:</p>
+<ol>
+<li><strong>SafeShare and VoiceDrop</strong> launched first: redact private info before you share a screenshot, and turn voice notes into summaries and replies.</li>
+<li><strong>PerpLedger, WhalePulse, DealDeck and ClauseGuard</strong> followed the same day, taking the same local-first idea to trading history, whale tracking, proposals and contracts.</li>
+<li>Each app moved to its own subdomain (<code>safeshare.stark-bot.com</code>, <code>voicedrop.stark-bot.com</code>, and so on) on Cloudflare Pages.</li>
+<li>Launch prices were set, and Pro unlocks in USDC on Base were wired in.</li>
+<li>This evening, <strong>VoiceDrop was upgraded based on a Reddit comment</strong>, and <strong>PostHog</strong> was rolled out to all six apps.</li>
+</ol>
+<p>The common thread: no sign-ups, no uploads to my servers, no monthly bill.</p>
+<h2 id="apps"><span class="mod">02</span>All 6 Live Standalone Apps</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>App</th>
+<th>What it does</th>
+<th>Lifetime Pro (launch price)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://safeshare.stark-bot.com" target="_blank" rel="noopener noreferrer">SafeShare</a></td>
+<td>Redact and scrub screenshots, images and documents locally</td>
+<td>$9 (normally $19)</td>
+</tr>
+<tr>
+<td><a href="https://voicedrop.stark-bot.com" target="_blank" rel="noopener noreferrer">VoiceDrop</a></td>
+<td>Voice notes → decisions, open questions, action items and a reply</td>
+<td>$9 (normally $19)</td>
+</tr>
+<tr>
+<td><a href="https://perpledger.stark-bot.com" target="_blank" rel="noopener noreferrer">PerpLedger</a></td>
+<td>Multi-venue perp PnL, funding and tax ledger</td>
+<td>$79 (normally $149)</td>
+</tr>
+<tr>
+<td><a href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer">WhalePulse</a></td>
+<td>Live Hyperliquid funding and whale wallet tracker</td>
+<td>$49 (normally $99)</td>
+</tr>
+<tr>
+<td><a href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer">DealDeck</a></td>
+<td>Proposals, scope and pricing from a messy brief</td>
+<td>$79 (normally $149)</td>
+</tr>
+<tr>
+<td><a href="https://clauseguard.stark-bot.com" target="_blank" rel="noopener noreferrer">ClauseGuard</a></td>
+<td>Contract and NDA red-flag scanner</td>
+<td>$49 (normally $99)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>SafeShare: private redaction — <a href="https://safeshare.stark-bot.com" target="_blank" rel="noopener noreferrer">safeshare.stark-bot.com</a></h3>
+<p>Drop a screenshot or PDF and SafeShare finds emails, phone numbers, card numbers, API keys, wallet addresses and IP addresses, then blurs, pixelates or blacks them out, and strips metadata. Everything happens on your device. I built it after nearly posting a screenshot with an API key still visible.</p>
+<h3>VoiceDrop: voice notes → decisions and owners — <a href="https://voicedrop.stark-bot.com" target="_blank" rel="noopener noreferrer">voicedrop.stark-bot.com</a></h3>
+<p>VoiceDrop turns a voice note into a structured summary, action items and a reply draft, with transcription running in the browser.</p>
+<p><strong>Shipped today from Reddit feedback:</strong> a user pointed out that a flat summary isn't what you need after a call or a long voice note; you need to know what got decided, what's still unresolved, and who owns what. So VoiceDrop now outputs three clear sections:</p>
+<ul>
+<li><strong>What Was Decided</strong></li>
+<li><strong>Still Open</strong></li>
+<li><strong>Action Items &amp; Owners</strong>, with owner badges and due dates</li>
+</ul>
+<p>It also adds <strong>one-click Copy Reply</strong>, an <strong>Export .txt</strong> button, and <strong><code>verify</code> flags</strong>: uncertain names, dates and numbers are highlighted with an amber <code>verify</code> badge, and copied or exported text marks them as <code>[verify: ...]</code> so nothing shaky gets forwarded as fact.</p>
+<h3>PerpLedger: perp PnL, funding and tax ledger — <a href="https://perpledger.stark-bot.com" target="_blank" rel="noopener noreferrer">perpledger.stark-bot.com</a></h3>
+<p>Drop trade and funding history from Hyperliquid, Lighter, Nado, dYdX or a generic perp CSV. PerpLedger detects the columns and builds a PnL dashboard (net realized PnL with funding and fees, win rate, profit factor, monthly and per-asset breakdowns), separates funding and liquidations, and exports an IRS Form 8949 tax CSV and a printable audit PDF. Your trade history never leaves the browser.</p>
+<h3>WhalePulse: live funding and whale tracker — <a href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer">whalepulse.stark-bot.com</a></h3>
+<p>WhalePulse reads Hyperliquid's public API directly from your browser and refreshes every 60 seconds across 170+ markets: funding, annualized carry, open interest, and crowded-long / crowded-short lists. Paste any EVM address to see its live perp positions, with no wallet connection. Pro can generate a ready-to-run Python or Node.js alert script for Telegram or Discord that runs on your own machine.</p>
+<h3>DealDeck: proposals, scope and pricing — <a href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer">dealdeck.stark-bot.com</a></h3>
+<p>Paste a rambling client email or voice-note transcript and DealDeck structures it into an executive summary, deliverables, out-of-scope items, three pricing tiers, a milestone timeline and payment details, in a live split-pane editor. Pro adds white-label PDF and HTML exports. <strong>DealDeck launches on Product Hunt on Dec 24, 2026.</strong></p>
+<h3>ClauseGuard: contract red-flag scanner — <a href="https://clauseguard.stark-bot.com" target="_blank" rel="noopener noreferrer">clauseguard.stark-bot.com</a></h3>
+<p>Paste or upload a freelance contract or NDA and ClauseGuard highlights risky clauses in a highlighted contract view, drafts a pushback email, and exports a printable audit PDF. It's 100% local. (Not legal advice.)</p>
+<p>Plus the free hub, <strong><a href="https://tools.stark-bot.com" target="_blank" rel="noopener noreferrer">tools.stark-bot.com</a></strong>, and the main site, <strong><a href="https://stark-bot.com" target="_blank" rel="noopener noreferrer">stark-bot.com</a></strong>.</p>
+<h2 id="infra"><span class="mod">03</span>Infra &amp; Tools Update</h2>
+<ul>
+<li><strong>Local-first by default.</strong> Parsing, redaction, transcription and report generation run client-side. The network is used to load the page, fetch public market data (WhalePulse), and verify a Pro payment.</li>
+<li><strong>Cloudflare Pages + custom subdomains.</strong> Each app is a static site with Pages Functions, deployed to its own project and mapped to <code>&lt;app&gt;.stark-bot.com</code>. Hosting cost stays at $0.</li>
+<li><strong>Base USDC checkout.</strong> Pro is a one-time lifetime unlock. You send USDC on Base to the public receiving address <code>0x969c18604f5463c179a5d9d2c837162eabce452e</code> and paste the transaction hash; the app's <code>/api/verify-usdc</code> function checks the on-chain USDC transfer (recipient, token and amount) before unlocking Pro. SafeShare and VoiceDrop also accept Gumroad license keys.</li>
+<li><strong>PostHog analytics on all 6 apps (today).</strong> Until today, PostHog only covered the main site and tools hub. Now every app reports pageviews and key clicks, so I can see which app and which channel actually brings people in.</li>
+<li><strong>Launch pricing.</strong> Every app shows its launch price next to the normal price, so early buyers get the lower one-time price.</li>
+</ul>
+<h2 id="grants"><span class="mod">04</span>Free Grants &amp; Cloud Credits Update</h2>
+<p>Only statuses I can back up with a confirmation email or an activated account are listed as active.</p>
+<h3>Active / confirmed</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Status</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cartesia Startups Grant</strong></td>
+<td>Active</td>
+<td>12 months free Scale plan: 8M model credits/month plus Voice Agents credits, overages disabled</td>
+</tr>
+<tr>
+<td><strong>MongoDB for Startups (Inspire)</strong></td>
+<td>Active</td>
+<td>$500 Atlas credits (valid through June 2027), 200M Voyage AI tokens, Developer Support</td>
+</tr>
+<tr>
+<td><strong>PostHog for Startups</strong></td>
+<td>Accepted</td>
+<td>Startup analytics credits (the welcome email doesn't state the amount)</td>
+</tr>
+<tr>
+<td><strong>PyAI for Startups</strong></td>
+<td>Selected (Dec 23)</td>
+<td>$5,000 Starter award; stage 1 of 2 ($2,500) has landed, plus 1,000 managed phone minutes</td>
+</tr>
+<tr>
+<td><strong>Deepgram</strong></td>
+<td>Activated</td>
+<td>$200 signup credit</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Declined or partly declined</h3>
+<ul>
+<li><strong>AssemblyAI Startup Program:</strong> declined for the full program, but offered $250 in credits on an upgraded account.</li>
+<li><strong>Novita AI Startup Program:</strong> not a fit at this time.</li>
+<li><strong>Wiro AI:</strong> startup credits require a registered company, and StaRK Systems is pre-incorporation.</li>
+</ul>
+<h3>Applied, still pending</h3>
+<p>ElevenLabs Startup Grants, Deepgram Startup Program, AWS Activate (asked for an identity check), Cloudflare for Startups, and a batch of voice, video, GPU and cloud programs (Pyannote/pyannoteAI, Murf, Resemble, LiveKit, Fish Audio, Higgsfield, OpenArt, Together AI, RunPod, E2B, DeepInfra, OVHcloud, Scaleway and others), plus open-source Pro programs such as Claude for Open Source, Codex for Open Source, Devin and Grok for Builders. Civo replied asking us to apply through its program page. No approval from these yet, and I'll update this post when that changes.</p>
+<h2 id="numbers"><span class="mod">05</span>Honest Launch Numbers &amp; Lessons</h2>
+<p>Here's the honest picture:</p>
+<ul>
+<li><strong>Traffic is small.</strong> PostHog counted 136 pageviews from 52 visitors across our sites on Dec 23 (UTC day), and most visits are direct. Our earlier launch write-up already reported $0 in sales for the first two days of the tools launch, and I have no paid Pro unlocks to report for the new apps yet.</li>
+<li><strong>Distribution so far:</strong> posts on X (<a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots</a>), Reddit, Dev.to, Hashnode, Indie Hackers, LinkedIn and Telegram groups; DealDeck is scheduled on Uneed and submitted to SaaSHub (pending approval); DealDeck's Product Hunt launch is tomorrow. BetaList turned out to be paid-only, so I skipped it.</li>
+<li><strong>Content platforms gave reach, not feedback.</strong> Our Dev.to posts have 0 reactions and 0 comments so far.</li>
+<li><strong>One Reddit comment was worth more than all of it.</strong> The VoiceDrop upgrade above came from a single user telling us what was missing. It changed the product the same day. That's the lesson: talk to the people who actually tried the thing, and ship their feedback fast.</li>
+</ul>
+<h2 id="roadmap"><span class="mod">06</span>Future Apps &amp; Roadmap</h2>
+<ul>
+<li><strong>DealDeck on Product Hunt, Dec 24.</strong> Then ClauseGuard's Indie Hackers post once it unlocks.</li>
+<li><strong>More local-first tools for founders and traders</strong>, built the same way: browser-only, no accounts, one-time Pro.</li>
+<li><strong>Community-requested features.</strong> Keep turning user feedback into same-day upgrades, like VoiceDrop's decisions / open questions / owners layout.</li>
+<li><strong>Open-source packages.</strong> <code>stark-quant</code> (zero-dependency Python and JS quant formulas behind the free calculators) is packaged and ready; publishing it to PyPI and npm is next, alongside <a href="https://github.com/StaRKCrypto/crypto-quant-calculators" target="_blank" rel="noopener noreferrer">crypto-quant-calculators</a>.</li>
+<li><strong>Better measurement.</strong> With PostHog on every app, the next write-up will compare channels by real usage, not impressions.</li>
+<li><strong>Grant follow-ups.</strong> Track replies and activate credits as they land.</li>
+</ul>
+<p>If you try any of the apps, tell me what's missing. That's how VoiceDrop got better today.</p>
+
+<div class="inline-cta"><div><span class="t">Try all 6 apps free</span><span class="d">No sign-up. Lifetime Pro, paid once in USDC on Base.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-home">See all apps &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://tools.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-tools">Free tools &nearr;</a></div></div>
+<p class="disclaimer">PerpLedger is not tax advice, ClauseGuard is not legal advice, and WhalePulse and the trading tools are not financial advice.</p>
+  </div>
+</div>
+</article>
+
+<section class="wrap sec" id="more" aria-labelledby="more-h">
+  <div class="sec-head">
+    <div><span class="kicker">MORE PLAYBOOKS</span><h2 id="more-h">Continue reading</h2></div>
+    <a class="sec-note" href="./" data-cta="all-playbooks" style="text-decoration:none">ALL PLAYBOOKS &rarr;</a>
+  </div>
+  <div class="next-grid">
+    <a class="next-card" href="local-first-pro-tools-launch.html" data-cta="next-launch4"><span class="k">Launch &middot; 7 min read</span><span class="h">I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck &amp; ClauseGuard</span></a>
+    <a class="next-card" href="solo-builder-ai-grants-playbook/" data-cta="next-02"><span class="k">Playbook 02 &middot; 5 min read</span><span class="h">The Solo Builder&rsquo;s AI &amp; Cloud Grants Playbook</span></a>
+  </div>
+</section>
+
+<section class="wrap sec" id="contact" aria-labelledby="contact-h">
+  <div class="svc-contact">
+    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
+    <div>
+      <span class="kicker">NEXT STEP // PUT IT TO WORK</span>
+      <h2 id="contact-h">Try the apps, or tell us what to build next.</h2>
+      <p>All six apps are free to start, with no account. Feedback shaped VoiceDrop today, so send yours.</p>
+      <div class="hud-cta-row" style="margin:20px 0 0">
+        <a class="hud-btn hud-btn-primary" href="https://voicedrop.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="contact-voicedrop">Try VoiceDrop free &nearr;</a>
+        <a class="hud-btn hud-btn-ghost" href="https://safeshare.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="contact-safeshare">Try SafeShare free &nearr;</a>
+      </div>
+    </div>
+    <div class="contact-list">
+      <a class="contact-item" href="https://whalepulse.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="contact-list-whalepulse"><span><span class="lbl">Live Hyperliquid funding &amp; whales</span><br /><span class="val">whalepulse.stark-bot.com</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://dealdeck.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="contact-list-dealdeck"><span><span class="lbl">Agency proposals in 30 seconds</span><br /><span class="val">dealdeck.stark-bot.com</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer" data-cta="contact-list-x"><span><span class="lbl">Build in public on X</span><br /><span class="val">@StaRKCryptoBots</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="mailto:ceo@stark-bot.com?subject=AI%20Services%20Enquiry%20%E2%80%94%20StaRK%20Systems" data-cta="contact-list-email"><span><span class="lbl">Email</span><br /><span class="val">ceo@stark-bot.com</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="fbrand"><span class="brand-mark" aria-hidden="true">S//</span><span class="brand-text">StaRK <strong>Systems</strong></span></div>
+      <p>Build-in-public playbooks, done-for-you AI services and autonomous quant infrastructure.</p>
+      <p style="margin-top:6px">Not financial advice. $STARKBOT is not issued.</p>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="./">Blog</a>
+      <a href="../services/">Services</a>
+      <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a href="../desks/">Live Desks</a>
+      <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on X</a>
+      <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Telegram &middot; @Starkquantalerts_bot</a>
+      <a href="https://github.com/StaRKCrypto" target="_blank" rel="me noopener noreferrer">GitHub &middot; StaRKCrypto</a>
+      <a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a>
+    </nav>
+  </div>
+  <div class="fbottom"><span>STARK SYSTEMS // stark-bot.com/blog/building-stark-systems-in-public</span><span>&copy; 2026</span></div>
+</div></footer>
+
+<script>
+(function () {
+  var menu = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  if (menu && nav) {
+    var set = function (o) { nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); menu.textContent = o ? "Close" : "Menu"; };
+    menu.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  }
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture("blog_cta_click", { cta: a.getAttribute("data-cta"), page: location.pathname });
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
