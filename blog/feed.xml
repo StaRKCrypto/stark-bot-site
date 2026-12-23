@@ -6,7 +6,14 @@
     <atom:link href="https://stark-bot.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Build-in-public playbooks from StaRK Systems: how we build crypto quant tools, AI voice agents and content pipelines, plus honest launch numbers.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 20:30:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 23:55:00 +0530</lastBuildDate>
+    <item>
+      <title>Wave 3 Launch: WhaleMirror, LaunchLoop and AlphaShorts (Now 9 Live StaRK Apps)</title>
+      <link>https://stark-bot.com/blog/wave-3-whalemirror-launchloop-alphashorts.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/wave-3-whalemirror-launchloop-alphashorts.html</guid>
+      <pubDate>Wed, 23 Dec 2026 23:55:00 +0530</pubDate>
+      <description>Three new StaRK apps: WhaleMirror (real-time Hyperliquid whale tracker with Discord, Telegram and webhook alerts), LaunchLoop (12-point launch readiness audit, 54-directory tracker, launch copy and UTM builder) and AlphaShorts (9:16 vertical video studio with kinetic captions), plus the full list of all 9 live apps.</description>
+    </item>
     <item>
       <title>Building StaRK Systems in Public: 6 Local-First Pro Tools, Base USDC Payments, Free Grants &amp; What's Next</title>
       <link>https://stark-bot.com/blog/building-stark-systems-in-public.html</link>
