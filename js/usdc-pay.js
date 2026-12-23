@@ -94,6 +94,7 @@
   '.su-app.wp:hover{border-color:#8b7cff;box-shadow:0 12px 36px rgba(139,124,255,.14)}' +
   '.su-app.dd:hover{border-color:#ff6b9d;box-shadow:0 12px 36px rgba(255,107,157,.12)}' +
   '.su-app.pl .su-open{background:#10e58c}.su-app.wp .su-open{background:#8b7cff;color:#0b0620}.su-app.dd .su-open{background:#ff6b9d;color:#1a0510}' +
+  '.su-app.wm .su-app-ic{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.4)}.su-app.ll .su-app-ic{background:rgba(251,146,60,.12);border-color:rgba(251,146,60,.4)}.su-app.as_ .su-app-ic{background:rgba(232,121,249,.12);border-color:rgba(232,121,249,.4)}.su-app.wm:hover{border-color:#38bdf8;box-shadow:0 12px 36px rgba(56,189,248,.14)}.su-app.ll:hover{border-color:#fb923c;box-shadow:0 12px 36px rgba(251,146,60,.14)}.su-app.as_:hover{border-color:#e879f9;box-shadow:0 12px 36px rgba(232,121,249,.14)}.su-app.wm .su-open{background:#38bdf8}.su-app.ll .su-open{background:#fb923c;color:#1a0c00}.su-app.as_ .su-open{background:#e879f9;color:#1a051c}' +
   '@media (min-width:1024px){.su-apps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}' +
   '@media (max-width:980px){.arm-feature .buy{flex-wrap:wrap}.arm-feature .buy .su-btn{margin-left:0}}' +
   '@media (max-width:720px){.su-apps-grid{grid-template-columns:1fr}.su-fab{right:12px;bottom:12px;padding:10px 13px}.su-beersec{padding:20px}}' +
