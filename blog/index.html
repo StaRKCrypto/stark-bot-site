@@ -1,278 +1,304 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Build-in-Public Playbooks &middot; StaRK Systems Blog</title>
-<meta name="description" content="Course-grade build-in-public playbooks from StaRK Systems: our $0/month crypto quant stack, the solo builder AI grants playbook, and honest Day 1-2 launch stats with the conversion fix we shipped." />
-<link rel="canonical" href="https://stark-bot.com/blog/" />
-<link rel="alternate" type="application/rss+xml" title="StaRK Systems Blog" href="https://stark-bot.com/blog/feed.xml" />
-<meta name="robots" content="index, follow" />
-<meta name="theme-color" content="#04070d" />
-<meta name="color-scheme" content="dark" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="StaRK Systems" />
-<meta property="og:url" content="https://stark-bot.com/blog/" />
-<meta property="og:title" content="Build-in-Public Playbooks &middot; StaRK Systems Blog" />
-<meta property="og:description" content="Course-grade build-in-public playbooks from StaRK Systems: our $0/month crypto quant stack, the solo builder AI grants playbook, and honest Day 1-2 launch stats with the conversion fix we shipped." />
-<meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
-<meta property="og:image:width" content="1600" />
-<meta property="og:image:height" content="900" />
-<meta property="og:image:alt" content="StaRK Systems" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content="@StaRKCryptoBots" />
-<meta name="twitter:title" content="Build-in-Public Playbooks &middot; StaRK Systems Blog" />
-<meta name="twitter:description" content="Course-grade build-in-public playbooks from StaRK Systems: our $0/month crypto quant stack, the solo builder AI grants playbook, and honest Day 1-2 launch stats with the conversion fix we shipped." />
-<meta name="twitter:image" content="https://stark-bot.com/brand/01-hero.jpg" />
-<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/hud.css?v=20261222a" />
-<link rel="stylesheet" href="../css/services.css?v=20261222a" />
-<link rel="stylesheet" href="../css/blog.css?v=20261222a" />
-<script src="../config.js?v=20261220a"></script>
-<!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
-<script>
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-  posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
-    api_host: "https://us.i.posthog.com",
-    person_profiles: "identified_only",
-    capture_pageview: true
-  });
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Blog",
-  "name": "StaRK Systems Build-in-Public Playbooks",
-  "url": "https://stark-bot.com/blog/",
-  "publisher": {
-    "@type": "Organization",
-    "name": "StaRK Systems",
-    "url": "https://stark-bot.com/"
-  },
-  "blogPost": [
-    {
-      "@type": "BlogPosting",
-      "headline": "How We Built a $0/mo Crypto Quant Tools & Real-Time Alerts Stack (Full Architecture & Pipeline)",
-      "url": "https://stark-bot.com/blog/zero-dollar-crypto-quant-stack/",
-      "datePublished": "2026-12-22"
-    },
-    {
-      "@type": "BlogPosting",
-      "headline": "The Solo Builder’s $7,700+ AI & Cloud Grants Playbook (Cartesia, MongoDB Atlas & Zero-Burn Stack)",
-      "url": "https://stark-bot.com/blog/solo-builder-ai-grants-playbook/",
-      "datePublished": "2026-12-22"
-    },
-    {
-      "@type": "BlogPosting",
-      "headline": "Day 1–2 Real Launch Numbers: 199 Pageviews, 17.4K YouTube Views, $0 Revenue — And the Exact Funnel Fix We Shipped",
-      "url": "https://stark-bot.com/blog/launch-stats-and-conversion-teardown/",
-      "datePublished": "2026-12-22"
-    }
-  ]
-}
-</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog, Playbooks & Research Logs — StaRK Systems</title>
+  <meta name="description" content="Build-in-public engineering logs, live scanner teardowns, and quant architecture playbooks from StaRK Systems." />
+  <link rel="canonical" href="https://stark-bot.com/blog/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Blog, Playbooks & Research Logs — StaRK Systems" />
+  <meta property="og:description" content="Build-in-public engineering logs, live scanner teardowns, and quant architecture playbooks from StaRK Systems." />
+  <meta property="og:url" content="https://stark-bot.com/blog/" />
+  <meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@StaRKCryptoBots" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/flagship-v2.css?v=20261226a" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+      api_host: "https://us.i.posthog.com",
+      person_profiles: "identified_only",
+      capture_pageview: true
+    });
+  </script>
+  <link rel="alternate" type="application/rss+xml" title="StaRK Systems Blog RSS" href="https://stark-bot.com/blog/feed.xml" />
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
 
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="../" id="logo" aria-label="StaRK Systems home">
-      <span class="brand-mark" aria-hidden="true">S//</span>
-      <span class="brand-text">StaRK <strong>Systems</strong></span>
-    </a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Primary">
-      <a class="nav-link" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
-      <a class="nav-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
-      <a class="nav-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
-      <a class="nav-link" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
-      <a class="nav-link" href="../desks/">Desks</a>
-      <a class="nav-link" href="../services/">Services</a>
-      <a class="nav-link current" href="./" aria-current="page">Blog</a>
-      <a class="btn-outline" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots &nearr;</a>
-    </nav>
-  </div>
-</header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
 
-<main id="main">
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps &amp; Scanners</a>
+        <a href="/desks/">Desks</a>
+        <a href="/services/">Services</a>
+        <a href="/blog/" class="active" aria-current="page">Blog</a>
+        <a href="/me/">Founder</a>
+      </nav>
 
-<section class="wrap blog-hero" id="top" aria-labelledby="blog-h">
-  <div class="hud-eyebrow"><span class="hud-live-dot" aria-hidden="true"></span>STARK SYSTEMS <span class="hud-sep">//</span> BUILD IN PUBLIC</div>
-  <h1 id="blog-h">Playbooks from building <span class="hud-accent">StaRK Systems in public</span></h1>
-  <p class="hero-sub">Course-grade write-ups of what we built, how the pipeline works and the real numbers since launch. Only verified figures, including the ones that did not go our way.</p>
-  <div class="hub-stats">
-    <span class="hub-stat"><strong>9</strong> Articles</span>
-    <span class="hub-stat"><strong>$0/mo</strong> Hosting stack</span>
-    <span class="hub-stat"><strong>Real</strong> Launch stats only</span>
-  </div>
-</section>
+      <div class="nav-actions">
+        <a class="nav-x" href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots &#8599;</a>
+        <a class="nav-cta" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Free Tools &rarr;</a>
+      </div>
 
-<section class="wrap sec" id="playbooks" aria-labelledby="pb-h">
-  <div class="sec-head">
-    <div><span class="kicker">PLAYBOOKS // START HERE</span><h2 id="pb-h">Three deep dives</h2></div>
-    <span class="sec-note">UPDATED DEC 26, 2026</span>
-  </div>
-  <div class="post-grid">
-    <article class="post-card" aria-labelledby="card-fund">
-      <div class="post-top"><span class="post-id">LAUNCH</span><span class="post-kind">FundingArb Terminal &middot; 6 Venues</span></div>
-      <h2 id="card-fund"><a href="funding-arb-terminal-six-venues.html" data-cta="hub-title-fund">Six venues, one hourly rate: building a live funding-rate arbitrage scanner on Cloudflare Pages</a></h2>
-      <p>FundingArb Terminal pulls perpetual funding from Hyperliquid, Lighter, dYdX v4, Binance Futures, Bybit and BingX, normalizes every rate to one hour, and ranks delta-neutral pairs. How it handles funding intervals, ticker collisions, geo-blocked venues and stale data.</p>
-      <ul class="tags" aria-label="Tags"><li>Funding Rates</li><li>Delta Neutral</li><li>Hyperliquid</li><li>Lighter</li><li>Perps</li></ul>
-      <div class="post-meta"><span><b>5 min</b> read</span><span>Launch</span><span>Dec 26, 2026</span></div>
-      <a class="hud-btn hud-btn-primary" href="funding-arb-terminal-six-venues.html" data-cta="hub-read-fund">Read the launch post &rarr;</a>
-    </article>
-    <article class="post-card" aria-labelledby="card-ink">
-      <div class="post-top"><span class="post-id">LAUNCH</span><span class="post-kind">Ink Terminal &middot; Ink Mainnet</span></div>
-      <h2 id="card-ink"><a href="ink-terminal-live-radar.html" data-cta="hub-title-ink">Building a live Ink Mainnet radar on Cloudflare Pages, inside the Workers subrequest limit</a></h2>
-      <p>Ink Terminal reads Ink Mainnet (chain 57073) straight from the public RPC: a pool radar across Ink DEXs and launchpads, a whale and large-transfer feed, and a wallet activity checker. How batched log queries, v4 pool ID resolution and Multicall3 keep it inside the Workers subrequest limit.</p>
-      <ul class="tags" aria-label="Tags"><li>Ink Mainnet</li><li>Pool Radar</li><li>Uniswap V4</li><li>Cloudflare Workers</li><li>On-chain API</li></ul>
-      <div class="post-meta"><span><b>5 min</b> read</span><span>Launch</span><span>Dec 26, 2026</span></div>
-      <a class="hud-btn hud-btn-primary" href="ink-terminal-live-radar.html" data-cta="hub-read-ink">Read the launch post &rarr;</a>
-    </article>
-    <article class="post-card" aria-labelledby="card-wave3">
-      <div class="post-top"><span class="post-id">LAUNCH</span><span class="post-kind">Wave 3 &middot; 9 Live Apps</span></div>
-      <h2 id="card-wave3"><a href="wave-3-whalemirror-launchloop-alphashorts.html" data-cta="hub-title-wave3">Wave 3 Launch: WhaleMirror, LaunchLoop and AlphaShorts (Now 9 Live StaRK Apps)</a></h2>
-      <p>WhaleMirror tracks Hyperliquid whale wallets live and alerts Discord, Telegram or a webhook, LaunchLoop scores any product URL on a 12-point launch audit and tracks 54 launch directories, and AlphaShorts turns live crypto movers or notes into 9:16 shorts with kinetic captions. All free to start, with Pro paid in USDC on Base.</p>
-      <ul class="tags" aria-label="Tags"><li>Launch</li><li>Hyperliquid</li><li>Whale Tracking</li><li>Indie Hacker</li><li>Short-Form Video</li></ul>
-      <div class="post-meta"><span><b>4 min</b> read</span><span>Launch</span><span>Dec 23, 2026</span></div>
-      <a class="hud-btn hud-btn-primary" href="wave-3-whalemirror-launchloop-alphashorts.html" data-cta="hub-read-wave3">Read the launch post &rarr;</a>
-    </article>
-    <article class="post-card" aria-labelledby="card-bip">
-      <div class="post-top"><span class="post-id">BUILD LOG</span><span class="post-kind">From Start to Now</span></div>
-      <h2 id="card-bip"><a href="building-stark-systems-in-public.html" data-cta="hub-title-bip">Building StaRK Systems in Public: 6 Local-First Pro Tools, Base USDC Payments, Free Grants &amp; What's Next</a></h2>
-      <p>The full build-in-public log: how six local-first apps (SafeShare, VoiceDrop, PerpLedger, WhalePulse, DealDeck, ClauseGuard) shipped, how Base USDC lifetime Pro checkout and PostHog work, which free grants and credits are confirmed vs pending, the honest launch numbers, and the roadmap.</p>
-      <ul class="tags" aria-label="Tags"><li>Build in Public</li><li>Local-First</li><li>USDC on Base</li><li>Grants</li><li>Indie Hacker</li></ul>
-      <div class="post-meta"><span><b>9 min</b> read</span><span>Build log</span><span>Dec 23, 2026</span></div>
-      <a class="hud-btn hud-btn-primary" href="building-stark-systems-in-public.html" data-cta="hub-read-bip">Read the build log &rarr;</a>
-    </article>
-    <article class="post-card" aria-labelledby="card-launch4">
-      <div class="post-top"><span class="post-id">LAUNCH</span><span class="post-kind">Local-First Pro Tools</span></div>
-      <h2 id="card-launch4"><a href="local-first-pro-tools-launch.html" data-cta="hub-title-launch4">I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck &amp; ClauseGuard</a></h2>
-      <p>PerpLedger turns perp DEX history into a PnL dashboard and IRS Form 8949 export, WhalePulse watches live Hyperliquid funding and whales and generates a self-hosted alert bot, DealDeck builds agency proposals and white-label PDFs, and ClauseGuard scans contracts and NDAs for red flags. All local-first, free to start, lifetime Pro paid once in USDC on Base.</p>
-      <ul class="tags" aria-label="Tags"><li>Local-First</li><li>Hyperliquid</li><li>Tax</li><li>Proposals</li><li>Contracts</li><li>Indie Hacker</li></ul>
-      <div class="post-meta"><span><b>7 min</b> read</span><span>Launch</span><span>Dec 23, 2026</span></div>
-      <a class="hud-btn hud-btn-primary" href="local-first-pro-tools-launch.html" data-cta="hub-read-launch4">Read the launch post &rarr;</a>
-    </article>
-    <article class="post-card" aria-labelledby="card-launch">
-      <div class="post-top"><span class="post-id">LAUNCH</span><span class="post-kind">Privacy-First Browser Tools</span></div>
-      <h2 id="card-launch"><a href="privacy-browser-tools.html" data-cta="hub-title-launch">Why I Built SafeShare, VoiceDrop &amp; 50+ Free Browser Tools (Zero Uploads, Zero Subscriptions)</a></h2>
-      <p>SafeShare redacts screenshots before you share them, VoiceDrop turns voice notes into summaries, action items and replies, and StaRK Tools offers 40+ free quant calculators and live scanners. All browser-only, with no accounts and no subscriptions.</p>
-      <ul class="tags" aria-label="Tags"><li>Privacy</li><li>SafeShare</li><li>VoiceDrop</li><li>Productivity</li><li>Indie Hacker</li></ul>
-      <div class="post-meta"><span><b>6 min</b> read</span><span>Launch</span><span>Dec 23, 2026</span></div>
-      <a class="hud-btn hud-btn-primary" href="privacy-browser-tools.html" data-cta="hub-read-launch">Read the launch post &rarr;</a>
-    </article>
-    <article class="post-card" aria-labelledby="card-01">
-      <div class="post-top"><span class="post-id">PLAYBOOK 01</span><span class="post-kind">Course &middot; 4 Modules</span></div>
-      <h2 id="card-01"><a href="zero-dollar-crypto-quant-stack/" data-cta="hub-title-01">How We Built a $0/mo Crypto Quant Tools &amp; Real-Time Alerts Stack (Full Architecture &amp; Pipeline)</a></h2>
-      <p>The full architecture behind stark-bot.com, tools.stark-bot.com and @Starkquantalerts_bot: static scanners on free hosting, a Python Telegram bot with SQLite and MongoDB Atlas sync, the affiliate and Pro funnel, and the deployment checklist.</p>
-      <ul class="tags" aria-label="Tags"><li>Architecture</li><li>Cloudflare Pages</li><li>Telegram Bot</li><li>MongoDB Atlas</li></ul>
-      <div class="post-meta"><span><b>10 min</b> read</span><span>Intermediate</span><span>Dec 22, 2026</span></div>
-      <a class="hud-btn hud-btn-primary" href="zero-dollar-crypto-quant-stack/" data-cta="hub-read-01">Read playbook &rarr;</a>
-    </article>
-    <article class="post-card" aria-labelledby="card-02">
-      <div class="post-top"><span class="post-id">PLAYBOOK 02</span><span class="post-kind">Course &middot; 5 Parts</span></div>
-      <h2 id="card-02"><a href="solo-builder-ai-grants-playbook/" data-cta="hub-title-02">The Solo Builder&rsquo;s $7,700+ AI &amp; Cloud Grants Playbook (Cartesia, MongoDB Atlas &amp; Zero-Burn Stack)</a></h2>
-      <p>The grants we actually have active, how a solo pre-incorporation builder can approach them, the $0 billing-cap security checklist, and how we wired the credits into live products and client services.</p>
-      <ul class="tags" aria-label="Tags"><li>Grants</li><li>Cartesia</li><li>MongoDB Atlas</li><li>Security</li><li>B2B</li></ul>
-      <div class="post-meta"><span><b>5 min</b> read</span><span>Beginner</span><span>Dec 22, 2026</span></div>
-      <a class="hud-btn hud-btn-primary" href="solo-builder-ai-grants-playbook/" data-cta="hub-read-02">Read playbook &rarr;</a>
-    </article>
-    <article class="post-card" aria-labelledby="card-03">
-      <div class="post-top"><span class="post-id">PLAYBOOK 03</span><span class="post-kind amber">Build in Public</span></div>
-      <h2 id="card-03"><a href="launch-stats-and-conversion-teardown/" data-cta="hub-title-03">Day 1&ndash;2 Real Launch Numbers: 199 Pageviews, 17.4K YouTube Views, $0 Revenue &mdash; And the Exact Funnel Fix We Shipped</a></h2>
-      <p>Every launch metric, including zero sales, why passive traffic leaked to zero conversions, and the four-part conversion overhaul we deployed live.</p>
-      <ul class="tags" aria-label="Tags"><li>Build in Public</li><li>Launch Stats</li><li>Conversion</li><li>PostHog</li></ul>
-      <div class="post-meta"><span><b>4 min</b> read</span><span>All levels</span><span>Dec 22, 2026</span></div>
-      <a class="hud-btn hud-btn-primary" href="launch-stats-and-conversion-teardown/" data-cta="hub-read-03">Read playbook &rarr;</a>
-    </article>
-  </div>
-</section>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
 
-<section class="wrap sec" id="stats" aria-labelledby="st-h">
-  <div class="sec-head">
-    <div><span class="kicker">LAUNCH STATS // DEC 21, 2026</span><h2 id="st-h">The numbers behind the playbooks</h2></div>
-    <span class="sec-note">DAY 1&ndash;2 AFTER LAUNCH</span>
-  </div>
-  <div class="stat-strip">
-    <div><span class="n">199</span><span class="l">tools.stark-bot.com pageviews in 24h (62 unique visitors)</span></div>
-    <div><span class="n">248</span><span class="l">active cross-venue funding-arb pairs tracked live</span></div>
-    <div><span class="n">17,459</span><span class="l">YouTube views on StaRK Systems (27 subscribers)</span></div>
-    <div><span class="n zero">$0</span><span class="l">Gumroad revenue on Day 1&ndash;2, and the leak we fixed</span></div>
-  </div>
-</section>
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <div class="drawer-top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="Mobile links">
+        <a href="/"><span>Home</span><span class="drawer-meta">01</span></a>
+        <a href="/apps/"><span>Apps &amp; Scanners</span><span class="drawer-meta">14 Live</span></a>
+        <a href="/desks/"><span>Autonomous Desks</span><span class="drawer-meta">Fleet</span></a>
+        <a href="/services/"><span>Custom Engineering</span><span class="drawer-meta">Build</span></a>
+        <a href="/blog/" class="active" aria-current="page"><span>Blog &amp; Research</span><span class="drawer-meta">Logs</span></a>
+        <a href="/me/"><span>Founder &amp; CV</span><span class="drawer-meta">/me</span></a>
+        <a href="/about/"><span>About</span><span class="drawer-meta">Info</span></a>
+        <a href="/contact/"><span>Contact</span><span class="drawer-meta">Reach</span></a>
+      </nav>
 
-<section class="wrap sec" id="contact" aria-labelledby="contact-h">
-  <div class="svc-contact">
-    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
-    <div>
-      <span class="kicker">NEXT STEP // PUT IT TO WORK</span>
-      <h2 id="contact-h">Try the stack, or have us build yours.</h2>
-      <p>Use the free scanners and alerts yourself, or have us build the same kind of system for your business or project.</p>
-      <div class="hud-cta-row" style="margin:20px 0 0">
-        <a class="hud-btn hud-btn-primary" href="https://t.me/Starkquantalerts_bot?start=blog" target="_blank" rel="noopener noreferrer" data-cta="contact-bot">Free Telegram alerts &nearr;</a>
-        <a class="hud-btn hud-btn-ghost" href="../services/" data-cta="contact-services">Done-for-you services &rarr;</a>
+      <div class="drawer-ctas">
+        <a class="btn btn-primary" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Open 40+ Free Quant Tools &rarr;</a>
+        <a class="btn btn-secondary" href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Launch 60s Telegram Alerts</a>
+        <div class="drawer-socials">
+          <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots</a>
+          <a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://t.me/starkcrypto_555" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
       </div>
     </div>
-    <div class="contact-list">
-      <a class="contact-item" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer" data-cta="contact-list-tools"><span><span class="lbl">Free tools &amp; live scanners</span><br /><span class="val">tools.stark-bot.com</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
-      <a class="contact-item" href="https://t.me/Starkquantalerts_bot?start=blog" target="_blank" rel="noopener noreferrer" data-cta="contact-list-bot"><span><span class="lbl">Telegram alerts</span><br /><span class="val">@Starkquantalerts_bot</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
-      <a class="contact-item" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer" data-cta="contact-list-x"><span><span class="lbl">Build in public on X</span><br /><span class="val">@StaRKCryptoBots</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
-      <a class="contact-item" href="mailto:ceo@stark-bot.com?subject=AI%20Services%20Enquiry%20%E2%80%94%20StaRK%20Systems" data-cta="contact-list-email"><span><span class="lbl">Email</span><br /><span class="val">ceo@stark-bot.com</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
-    </div>
   </div>
-</section>
 
-</main>
+  <div class="page-shell">
+    <section class="sub-hero">
+      <div class="container">
+        <span class="eyebrow">Build-in-Public // Research &amp; Engineering</span>
+        <h1>Playbooks, launch logs &amp; architecture</h1>
+        <p class="lead">Technical deep-dives on building live Polymarket &amp; perp funding scanners, Ink Mainnet indexers, local-first apps, and zero-burn quant infrastructure.</p>
+      </div>
+    </section>
 
-<footer class="footer"><div class="wrap">
-  <div class="fgrid">
-    <div>
-      <div class="fbrand"><span class="brand-mark" aria-hidden="true">S//</span><span class="brand-text">StaRK <strong>Systems</strong></span></div>
-      <p>Build-in-public playbooks, done-for-you AI services and autonomous quant infrastructure.</p>
-      <p style="margin-top:6px">Not financial advice. $STARKBOT is not issued.</p>
-    </div>
-    <nav class="flinks" aria-label="Footer">
-      <a href="../">Home</a>
-      <a href="./" aria-current="page">Blog</a>
-      <a href="../services/">Services</a>
-      <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
-      <a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
-      <a href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
-      <a href="../desks/">Live Desks</a>
-      <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on X</a>
-      <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Telegram &middot; @Starkquantalerts_bot</a>
-      <a href="https://github.com/StaRKCrypto" target="_blank" rel="me noopener noreferrer">GitHub &middot; StaRKCrypto</a>
-      <a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a>
-    <a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms</a></nav>
+    <section class="section">
+      <div class="container">
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Launch · Dev.to</span>
+              <span class="card-price">Dec 26, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">How I Built a Live Polymarket Arbitrage & Certainty Yield Scanner Across 21,354 Markets</h3>
+            <p>Scanning 1,200 events, 21,354 markets, and 9,700 live CLOB order books with zero mock data — including a live 4% sum-to-one arb spotted at launch.</p>
+            <div class="card-foot">
+              <a class="card-link" href="https://dev.to/starksystems/how-i-built-a-live-polymarket-arbitrage-certainty-yield-scanner-across-21354-markets-with-zero-kd1" target="_blank" rel="noopener noreferrer">Read on Dev.to ↗</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Engineering · Hashnode</span>
+              <span class="card-price">Dec 26, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">Polymarket Edge Scanner Architecture & Real-Time CLOB Feed (Hashnode)</h3>
+            <p>Full breakdown of our Cloudflare Pages Functions architecture, order-book batching, and Base USDC Pro unlock.</p>
+            <div class="card-foot">
+              <a class="card-link" href="https://starksystems.hashnode.dev/how-i-built-a-live-polymarket-arbitrage-certainty-yield-scanner-across-21-354-markets-with-zero-mock-data" target="_blank" rel="noopener noreferrer">Read on Hashnode ↗</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Launch Post</span>
+              <span class="card-price">Dec 26, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">Six venues, one hourly rate: building a live funding-rate arbitrage scanner on Cloudflare Pages</h3>
+            <p>How FundingArb Terminal normalizes funding intervals across 6 perpetual exchanges into one clean hourly spread matrix.</p>
+            <div class="card-foot">
+              <a class="card-link" href="/blog/funding-arb-terminal-six-venues.html">Read article →</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Launch Post</span>
+              <span class="card-price">Dec 26, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">Building a live Ink Mainnet radar on Cloudflare Pages, inside the Workers subrequest limit</h3>
+            <p>Indexing 600+ Ink Mainnet pools and streaming block-level whale transactions while staying fast and free on Cloudflare Workers.</p>
+            <div class="card-foot">
+              <a class="card-link" href="/blog/ink-terminal-live-radar.html">Read article →</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Launch Post</span>
+              <span class="card-price">Dec 25, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">Wave 3 Launch: WhaleMirror, LaunchLoop and AlphaShorts</h3>
+            <p>Shipping three new standalone production apps in one sprint: real-time Hyperliquid whale alerts, a 54-directory launch auditor, and a 9:16 crypto video studio.</p>
+            <div class="card-foot">
+              <a class="card-link" href="/blog/wave-3-whalemirror-launchloop-alphashorts.html">Read article →</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Build Log</span>
+              <span class="card-price">Dec 24, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">Building StaRK Systems in Public: Local-First Pro Tools, Base USDC Payments & What's Next</h3>
+            <p>Why we moved to standalone domains, zero-upload local browser architecture, and instant on-chain USDC Pro unlocks.</p>
+            <div class="card-foot">
+              <a class="card-link" href="/blog/building-stark-systems-in-public.html">Read build log →</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Launch Post</span>
+              <span class="card-price">Dec 23, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck & ClauseGuard</h3>
+            <p>How we shipped four privacy-first browser apps for perp traders, agencies, and founders with zero backend storage of user files.</p>
+            <div class="card-foot">
+              <a class="card-link" href="/blog/local-first-pro-tools-launch.html">Read article →</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Launch Post</span>
+              <span class="card-price">Dec 22, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">Why I Built SafeShare, VoiceDrop & 40+ Free Browser Tools (Zero Uploads, Zero Subscriptions)</h3>
+            <p>Shipping fast client-side tools that respect user privacy and work instantly without account walls.</p>
+            <div class="card-foot">
+              <a class="card-link" href="/blog/privacy-browser-tools.html">Read article →</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Playbook</span>
+              <span class="card-price">Dec 21, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">How We Built a $0/mo Crypto Quant Tools & Real-Time Alerts Stack</h3>
+            <p>Full architecture and pipeline behind tools.stark-bot.com and our 60-second Telegram alert engine.</p>
+            <div class="card-foot">
+              <a class="card-link" href="/blog/zero-dollar-crypto-quant-stack/">Read playbook →</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Playbook</span>
+              <span class="card-price">Dec 20, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">The Solo Builder's $7,700+ AI & Cloud Grants Playbook</h3>
+            <p>How solo founders can stack cloud, database, and AI startup credits to ship production apps at near-zero burn.</p>
+            <div class="card-foot">
+              <a class="card-link" href="/blog/solo-builder-ai-grants-playbook/">Read playbook →</a>
+            </div>
+          </article>
+          <article class="card reveal">
+            <div class="card-top">
+              <span class="badge-tag">Teardown</span>
+              <span class="card-price">Dec 20, 2026</span>
+            </div>
+            <h3 style="margin:0; font-family:var(--font-display); font-size:1.18rem; line-height:1.3; letter-spacing:-0.02em;">Day 1–2 Real Launch Numbers: 199 Pageviews, 17.4K YouTube Views & Funnel Fixes</h3>
+            <p>Unfiltered early traffic metrics, conversion bottlenecks, and the exact funnel fixes we shipped.</p>
+            <div class="card-foot">
+              <a class="card-link" href="/blog/launch-stats-and-conversion-teardown/">Read teardown →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </div>
-  <div class="fbottom"><span>STARK SYSTEMS // stark-bot.com/blog</span><span>&copy; 2026</span></div>
-</div></footer>
 
-<script>
-(function () {
-  var menu = document.getElementById("menu-btn"), nav = document.getElementById("nav");
-  if (menu && nav) {
-    var set = function (o) { nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); menu.textContent = o ? "Close" : "Menu"; };
-    menu.addEventListener("click", function () { set(!nav.classList.contains("open")); });
-    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
-  }
-  document.querySelectorAll("[data-cta]").forEach(function (a) {
-    a.addEventListener("click", function () {
-      if (window.posthog && typeof window.posthog.capture === "function") {
-        window.posthog.capture("blog_cta_click", { cta: a.getAttribute("data-cta"), page: location.pathname });
-      }
-    });
-  });
-})();
-</script>
-<link rel="stylesheet" href="../css/stark-flagship.css?v=f2" />
-<script src="../js/stark-flagship.js?v=f2" defer></script>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/" style="margin-bottom: 12px;">
+            <span class="brand-mark" aria-hidden="true">S//</span>
+            <span>StaRK Systems</span>
+          </a>
+          <p style="margin: 0; max-width: 300px; font-size: 0.9rem; color: var(--text-2); line-height: 1.6;">
+            Autonomous quant infrastructure, live crypto &amp; prediction-market scanners, and local-first browser apps built in public.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/apps/">Apps &amp; Scanners (14)</a></li>
+            <li><a href="/desks/">Autonomous Desks</a></li>
+            <li><a href="/services/">Custom Engineering</a></li>
+            <li><a href="/blog/">Blog &amp; Research</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Flagship Live Apps</h4>
+          <ul>
+            <li><a href="https://stark-poly-edge.pages.dev/" target="_blank" rel="noopener noreferrer">Polymarket Edge Scanner</a></li>
+            <li><a href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer">FundingArb Terminal</a></li>
+            <li><a href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer">Ink Terminal</a></li>
+            <li><a href="https://perpledger.stark-bot.com/" target="_blank" rel="noopener noreferrer">PerpLedger</a></li>
+            <li><a href="https://whalemirror.stark-bot.com/" target="_blank" rel="noopener noreferrer">WhaleMirror</a></li>
+            <li><a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Quant Tools</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul>
+            <li><a href="/me/">Founder Hub &amp; CV</a></li>
+            <li><a href="/about/">About StaRK</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">X (@StaRKCryptoBots)</a></li>
+            <li><a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 StaRK Systems &middot; Built by Avnish Patel (<a href="https://x.com/_Starkcrypto" target="_blank" rel="noopener noreferrer" style="color:var(--text-2);">@_Starkcrypto</a>)</span>
+        <span>Not financial advice. Market data &amp; scanners are informational tools only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/flagship-v2.js?v=20261226a" defer></script>
+
 </body>
 </html>

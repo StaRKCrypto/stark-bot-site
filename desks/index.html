@@ -1,189 +1,269 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Live desks · How the StaRK Systems trading desks work</title>
-<meta name="description" content="Volume, fills, maker share, points and status for the StaRK desks, read from one file. Unpublished numbers show a dash. Not financial advice." />
-<link rel="canonical" href="https://stark-bot.com/desks/" />
-<meta name="robots" content="index, follow" />
-<meta name="theme-color" content="#04070d" />
-<meta name="color-scheme" content="dark" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="StaRK Bots" />
-<meta property="og:url" content="https://stark-bot.com/desks/" />
-<meta property="og:title" content="Live desks · StaRK Bots" />
-<meta property="og:description" content="Volume, fills, maker share, points and status for the StaRK desks. Unpublished numbers show a dash." />
-<meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
-<meta property="og:image:width" content="1600" />
-<meta property="og:image:height" content="900" />
-<meta property="og:image:alt" content="Hands over a glass trading desk, the StaRK Bots hero still." />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:site" content="@StaRKCryptoBots" />
-<meta name="twitter:title" content="Live desks · StaRK Bots" />
-<meta name="twitter:description" content="Automated desks with real, dated numbers. Not financial advice." />
-<meta name="twitter:image" content="https://stark-bot.com/brand/01-hero.jpg" />
-<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../css/meme.css?v=20261220a" />
-<link rel="stylesheet" href="../css/desks-hud.css?v=20261221a" />
-<script src="../config.js?v=20261220a"></script>
-<!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
-<script>
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-  posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
-    api_host: "https://us.i.posthog.com",
-    person_profiles: "identified_only",
-    capture_pageview: true
-  });
-</script>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous Trading Desks & Fleet Architecture — StaRK Systems</title>
+  <meta name="description" content="How StaRK Systems runs its systematic S/R, Perp Funding Arb, Polymarket Certainty, and Profit Taking desks." />
+  <link rel="canonical" href="https://stark-bot.com/desks/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Autonomous Trading Desks & Fleet Architecture — StaRK Systems" />
+  <meta property="og:description" content="How StaRK Systems runs its systematic S/R, Perp Funding Arb, Polymarket Certainty, and Profit Taking desks." />
+  <meta property="og:url" content="https://stark-bot.com/desks/" />
+  <meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@StaRKCryptoBots" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/flagship-v2.css?v=20261226a" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+      api_host: "https://us.i.posthog.com",
+      person_profiles: "identified_only",
+      capture_pageview: true
+    });
+  </script>
+
 </head>
 <body>
-<a class="skip" href="#main">skip to content</a>
-<header class="hdr"><div class="bar">
-  <a class="brand" href="../" id="logo"><span class="brand-mark" aria-hidden="true">S//</span><span>StaRK <b>Systems</b></span></a>
-  <nav class="nav" id="nav" aria-label="Primary"><a class="hub" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub ↗</a><a href="../#launch">$starkbot</a><a href="./" aria-current="page">desks</a><a href="../services/">services</a><a href="../blog/">blog</a><a href="../#bots">bots</a><a href="../#proof">proof</a><a href="../#community">community</a><a href="../#faq">faq</a><a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">x ↗</a></nav>
-  <button class="snd" id="sound-btn" type="button" aria-pressed="true" aria-label="Mute background music"><span class="dot"></span><span id="sound-label">sound on</span></button>
-  <button class="menu" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">menu</button>
-</div></header>
-<main id="main">
-<section id="receipts" class="pagetop"><div class="wrap">
-  <h2 class="cap sm">the receipts <small>45 days · updated Oct 21, 2026</small></h2>
-  <p class="note" id="period">period: 2026-09-06 to 2026-10-21 · points are owner-stated · unknown numbers say "tracking soon", we don't make stuff up</p>
-  <div class="bigstats">
-    <div class="big y"><small>combined volume <em>mixed: arcus + nado 45d, lighter rh lifetime</em></small><b data-stat="vol">$2,472,896</b></div>
-    <div class="big g"><small>combined 45d fills <em>arcus + nado only</em></small><b data-stat="fills">24,486</b></div>
-    <div class="big p"><small>combined points <em>owner-stated, mixed: arcus + nado 30d, lighter rh lifetime</em></small><b data-stat="points">117.86</b></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps &amp; Scanners</a>
+        <a href="/desks/" class="active" aria-current="page">Desks</a>
+        <a href="/services/">Services</a>
+        <a href="/blog/">Blog</a>
+        <a href="/me/">Founder</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-x" href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots &#8599;</a>
+        <a class="nav-cta" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Free Tools &rarr;</a>
+      </div>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <div class="drawer-top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="Mobile links">
+        <a href="/"><span>Home</span><span class="drawer-meta">01</span></a>
+        <a href="/apps/"><span>Apps &amp; Scanners</span><span class="drawer-meta">14 Live</span></a>
+        <a href="/desks/" class="active" aria-current="page"><span>Autonomous Desks</span><span class="drawer-meta">Fleet</span></a>
+        <a href="/services/"><span>Custom Engineering</span><span class="drawer-meta">Build</span></a>
+        <a href="/blog/"><span>Blog &amp; Research</span><span class="drawer-meta">Logs</span></a>
+        <a href="/me/"><span>Founder &amp; CV</span><span class="drawer-meta">/me</span></a>
+        <a href="/about/"><span>About</span><span class="drawer-meta">Info</span></a>
+        <a href="/contact/"><span>Contact</span><span class="drawer-meta">Reach</span></a>
+      </nav>
+
+      <div class="drawer-ctas">
+        <a class="btn btn-primary" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Open 40+ Free Quant Tools &rarr;</a>
+        <a class="btn btn-secondary" href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Launch 60s Telegram Alerts</a>
+        <div class="drawer-socials">
+          <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots</a>
+          <a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://t.me/starkcrypto_555" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="desks">
-    <article class="win"><div class="tb"><span>arcus.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>arcus</h3><dl>
-        <div><dt>45d volume</dt><dd data-d="arcus.volume_usd">$1,203,305</dd></div>
-        <div><dt>fills</dt><dd data-d="arcus.fills">22,825</dd></div>
-        <div><dt>maker</dt><dd data-d="arcus.maker_pct">79.8%</dd></div>
-        <div><dt>points <em>owner-stated</em></dt><dd data-d="arcus.points">22</dd></div></dl></div></article>
-    <article class="win"><div class="tb"><span>nado.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>nado</h3><dl>
-        <div><dt>45d volume</dt><dd data-d="nado.volume_usd">$309,591</dd></div>
-        <div><dt>fills</dt><dd data-d="nado.fills">1,661</dd></div>
-        <div><dt>maker</dt><dd data-d="nado.maker_pct">84.2%</dd></div>
-        <div><dt>points <em>owner-stated</em></dt><dd data-d="nado.points">52</dd></div></dl></div></article>
-    <article class="win"><div class="tb"><span>lighter_rh.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>lighter rh</h3><dl>
-        <div><dt>trades, lifetime</dt><dd>169</dd></div>
-        <div><dt>volume <em>lifetime, owner-stated, Oct 21, 2026</em></dt><dd data-d="lighter-rh.volume_usd">$960,000</dd></div>
-        <div><dt>points <em>lifetime, owner-stated, Oct 21, 2026</em></dt><dd data-d="lighter-rh.points">43.86</dd></div></dl></div></article>
-    <article class="win"><div class="tb"><span>profit_taking.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>profit taking</h3><dl>
-        <div><dt>take-profit sells</dt><dd>9</dd></div>
-        <div><dt>tokens watched</dt><dd>1</dd></div></dl></div></article>
-    <article class="win"><div class="tb"><span>youtube.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>youtube <em>owner-stated</em></h3><dl>
-        <div><dt>views</dt><dd>6.1K</dd></div>
-        <div><dt>watch hours</dt><dd>29.2</dd></div>
-        <div><dt>subscribers</dt><dd>15</dd></div></dl></div></article>
-    <article class="win"><div class="tb"><span>the_rest.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>everyone else</h3><dl>
-        <div><dt>mochee &amp; yochee</dt><dd class="soon">tracking soon</dd></div>
-        <div><dt>jarvis · api fixer · trader</dt><dd class="soon">tracking soon</dd></div></dl></div></article>
+
+  <div class="page-shell">
+    <section class="sub-hero">
+      <div class="container">
+        <span class="eyebrow"><span class="live-dot"></span> Autonomous Fleet // Desk Architecture</span>
+        <h1>Autonomous trading desks</h1>
+        <p class="lead">How StaRK Systems structures its systematic crypto trading, funding-arbitrage, and prediction-market research desks &mdash; with strict risk limits and public receipts.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Core Strategies</span>
+            <h2>How the desks operate</h2>
+            <p>Each desk runs isolated capital, deterministic signal logic, and hard kill-switches.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card reveal">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <h3>S/R Bot &middot; Support &amp; Resistance</h3>
+                <span class="card-domain">Systematic Perp Execution</span>
+              </div>
+              <span class="badge-live"><span class="live-dot"></span> Active</span>
+            </div>
+            <p>Identifies multi-timeframe structural support and resistance zones with volume confirmation, scaling into high-R/R entries and trimming systematically at target levels.</p>
+            <ul class="feature-list">
+              <li>Deterministic zone detection</li>
+              <li>Scaled entries &amp; exits</li>
+              <li>Hard stop invalidation</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <h3>Perp Funding Arb Desk</h3>
+                <span class="card-domain">Arcus &middot; Nado &middot; Lighter &middot; Hyperliquid</span>
+              </div>
+              <span class="badge-live"><span class="live-dot"></span> Active</span>
+            </div>
+            <p>Monitors hourly funding-rate dislocations across 6 perpetual DEX venues to capture positive carry while minimizing directional beta exposure.</p>
+            <ul class="feature-list">
+              <li>Cross-venue spread matrix</li>
+              <li>Zero-fee venue routing</li>
+              <li>Live FundingArb Terminal</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <h3>Polymarket Certainty &amp; Weather Desk</h3>
+                <span class="card-domain">Prediction-Market Quant (Nimbus)</span>
+              </div>
+              <span class="badge-live"><span class="live-dot"></span> Active</span>
+            </div>
+            <p>Scans 21,354+ Polymarket markets and live CLOB order books for structural mispricings, multi-outcome sum-to-one arbitrage, and high-certainty resolution yields.</p>
+            <ul class="feature-list">
+              <li>Live CLOB order books</li>
+              <li>Sum-to-one arb detection</li>
+              <li>Weather forecast edge</li>
+            </ul>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-top">
+              <div class="card-title-wrap">
+                <h3>Profit Taking &amp; Risk Engine</h3>
+                <span class="card-domain">Staged Exits &amp; Drawdown Guard</span>
+              </div>
+              <span class="badge-tag">Risk Control</span>
+            </div>
+            <p>Enforces staged take-profit ladders, trailing stops, and isolated wallet custody so no single strategy or venue issue can compromise core capital.</p>
+            <ul class="feature-list">
+              <li>Isolated venue keys</li>
+              <li>Staged profit ladders</li>
+              <li>Automated failover</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Want the live scanners powering these desks?</h2>
+            <p>We open-sourced the frontend terminals so any trader can inspect live Polymarket edges, 6-venue funding spreads, and whale positions for free.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="/apps/">Open Live Scanners &rarr;</a>
+            <a class="btn btn-secondary" href="https://t.me/starkquantfeed" target="_blank" rel="noopener noreferrer">Telegram Feed &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
-  <p class="note" id="load-note" role="status">figures read from <a href="../data/stats.json?v=20261021b">data/stats.json</a>. <a href="../#bots">how each bot works</a></p>
-</div></section>
-<section id="how-desks-work"><div class="wrap">
-  <style>
-    .desk-prose{max-width:860px}
-    .desk-prose p,.desk-prose li{color:#b8c7dc;line-height:1.7;font-size:.98rem}
-    .desk-prose h3{margin:0 0 10px}
-    .desk-prose h4{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#00e5ff;margin:16px 0 6px}
-    .desk-prose ul,.desk-prose ol{padding-left:20px;margin:6px 0 10px}
-    .desk-prose li{margin:4px 0}
-    .desk-prose strong{color:#eef5ff}
-    .desk-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:18px}
-    .desk-cards .win .wb p{margin:0 0 8px}
-    .desk-rules{margin-top:22px}
-    @media (max-width:820px){.desk-cards{grid-template-columns:1fr}}
-  </style>
-  <h2 class="cap sm">how the desks work <small>strategies · risk rules · what we publish</small></h2>
-  <div class="desk-prose">
-    <p>A <strong>desk</strong> at StaRK Systems is one automated strategy with its own rules, its own limits and its own log. Each desk watches a market, decides whether its setup is present, and either acts inside limits the owner sets or records what it would have done. The receipts above are the dated output of those desks. This section explains what each desk is trying to do, how it decides, and where the risk sits, so the numbers above can be read in context.</p>
-    <p>The desks fall into two groups. The <strong>volume desks</strong> (Arcus, Nado and Lighter RH) quote on perpetual exchanges to build trading volume for points programs, and they are the source of the volume, fills and maker share in the receipts. The <strong>strategy desks</strong> below focus on a specific edge or on protecting gains: support and resistance trading, perpetual funding-rate arbitrage, Polymarket weather and certainty research, and staged profit taking.</p>
-  </div>
-  <div class="desk-cards">
-    <article class="win desk-prose"><div class="tb"><span>sr_bot.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>S/R Bot · support and resistance</h3>
-      <p>The S/R Bot trades around price levels where the market has repeatedly turned before. Support is a zone where buyers have stepped in and stopped a fall; resistance is a zone where sellers have capped a rise. The bot maps those zones from recent price history, then waits for price to come back to them instead of chasing moves in the middle of a range.</p>
-      <h4>how it decides</h4>
-      <ul>
-        <li>Builds support and resistance zones from swing highs and lows and from levels that price has tested more than once.</li>
-        <li>Looks for a reaction at the zone, such as a rejection wick or a stall, rather than entering on the first touch alone.</li>
-        <li>Scales in with planned pieces instead of one full-size entry, and scales out in steps as price moves toward the opposite zone.</li>
-        <li>Treats a clean break through a zone as a failed setup and exits, rather than averaging down without a plan.</li>
-      </ul>
-      <h4>main risk</h4>
-      <p>Levels fail, especially in strong trends and around news. The desk relies on predefined exits and position sizing; a level that held many times can still break on the next test.</p>
-    </article>
-    <article class="win desk-prose"><div class="tb"><span>funding_arb.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>Perp Funding Arb · funding-rate spreads</h3>
-      <p>Perpetual futures use a funding payment between longs and shorts to keep the contract price near the spot price. When funding is positive, longs pay shorts; when it is negative, shorts pay longs. Different venues often quote different funding rates for the same asset, and that gap is what a funding arbitrage desk looks for.</p>
-      <h4>how it decides</h4>
-      <ul>
-        <li>Reads live funding rates for the same perpetual across venues such as Hyperliquid, Lighter, Binance, Bybit and dYdX.</li>
-        <li>Compares the rates after normalising them to the same time interval, because venues settle funding on different schedules.</li>
-        <li>Looks for a delta-neutral pair: short the side that receives the higher funding and long the side that pays less, so price moves largely cancel out.</li>
-        <li>Subtracts trading fees, spread and expected slippage, and only flags a spread that stays positive after those costs.</li>
-      </ul>
-      <h4>main risk</h4>
-      <p>Funding rates change every interval, so a spread can shrink or flip. Each leg can also be liquidated on its own if margin is thin, even when the pair is neutral overall. The free <a href="https://tools.stark-bot.com/">StaRK Tools</a> funding and liquidation calculators let anyone check these numbers before acting.</p>
-    </article>
-    <article class="win desk-prose"><div class="tb"><span>polymarket_weather.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>Polymarket Weather and Certainty · prediction-market research</h3>
-      <p>Polymarket lists markets that resolve to YES or NO, including daily temperature markets for specific cities. A share priced at 40 cents implies roughly a 40% chance. The weather desk, called Nimbus, compares those implied probabilities with independent weather data, and the certainty scanner looks for markets whose outcome is close to settled but whose price has not fully caught up.</p>
-      <h4>how it decides</h4>
-      <ul>
-        <li>Pulls the market question, the resolution source and the current order book for each temperature bracket.</li>
-        <li>Compares the bracket prices with forecasts and observed station readings, such as METAR reports, for the same location and day.</li>
-        <li>Estimates a probability for each bracket and records the gap between that estimate and the market price.</li>
-        <li>The certainty side filters for markets near resolution where the remaining uncertainty is small, and checks liquidity and the exact resolution rules before treating a gap as real.</li>
-      </ul>
-      <h4>main risk</h4>
-      <p>Forecasts miss, resolution sources can differ from the station a trader expects, and thin order books make a quoted price hard to fill. Research output is logged and reviewed; it is not a promise of profit.</p>
-    </article>
-    <article class="win desk-prose"><div class="tb"><span>profit_taking.log</span><i aria-hidden="true">_ □ x</i></div><div class="wb">
-      <h3>Profit Taking · staged exits</h3>
-      <p>The Profit Taking desk watches open positions across chains and sells in planned steps once a position has gained enough, so that gains are locked in by rule instead of by mood. The receipts above show its take-profit sells and the number of tokens it watches.</p>
-      <h4>how it decides</h4>
-      <ul>
-        <li>Tracks each watched position against its entry price.</li>
-        <li>Flags a position when it reaches the first target, such as 2× the entry.</li>
-        <li>Sells a planned slice at each step of the ladder, leaving a remainder that can keep running.</li>
-        <li>Logs every step with its time and size so the owner can review what was sold and why.</li>
-      </ul>
-      <h4>main risk</h4>
-      <p>Taking profit early can leave upside on the table, and taking it late can give gains back. Slippage and low liquidity on smaller tokens can also make a planned exit fill at a worse price.</p>
-    </article>
-  </div>
-  <div class="desk-prose desk-rules">
-    <h3>Rules every desk follows</h3>
-    <ul>
-      <li><strong>Limits come first.</strong> Size, leverage and risk limits are set by the owner. A desk does not raise them on its own.</li>
-      <li><strong>Keys stay private.</strong> Signing keys and wallet secrets are never shown on this site, and this site never asks anyone to connect a wallet.</li>
-      <li><strong>Dated, sourced numbers.</strong> Published figures carry the window they cover. Owner-stated figures are labelled, and anything not yet measured says "tracking soon".</li>
-      <li><strong>Logs over claims.</strong> Each desk keeps a log of its decisions and fills so results can be checked against what actually happened.</li>
-    </ul>
-    <h3>How to read the receipts</h3>
-    <p><strong>Volume</strong> is the total value traded, <strong>fills</strong> are the number of executed orders, and <strong>maker share</strong> is the portion of volume filled by resting orders rather than by crossing the spread. A high maker share usually means lower trading costs. <strong>Points</strong> are venue reward points reported by the owner; they are not cash and their value is uncertain. The window and update date are printed at the top of the page, and older windows are not carried forward as if they were current.</p>
-    <p>For hands-on checks, the <a href="https://tools.stark-bot.com/">free StaRK Tools hub</a> has calculators for position sizing, liquidation price, funding arbitrage and Polymarket edge, and the <a href="https://t.me/starkquantfeed" target="_blank" rel="noopener noreferrer">@starkquantfeed Telegram channel</a> posts funding and market setups. Questions about how a desk works can go to <a href="../contact/">the contact page</a>.</p>
-  </div>
-</div></section>
-<section><div class="wrap"><p class="warn"><b>not financial advice.</b> short owner-reported window. this site shows no wallets, balances, equity or pnl. $STARKBOT is not issued.</p></div></section>
-</main>
-<footer class="foot"><div class="wrap fgrid"><div><b>stark bots</b><br />not financial advice. $STARKBOT is not issued.</div><nav aria-label="Footer"><a href="../">home</a><a href="https://tools.stark-bot.com" target="_blank" rel="noopener noreferrer">free tools</a><a href="../services/">services</a><a href="../blog/">blog</a><a href="https://www.youtube.com/channel/UCi-9BjAX73Gxa7ySSx6x-_Q" target="_blank" rel="me noopener noreferrer">youtube shorts</a><a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots</a><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms</a></nav></div></footer>
-<script src="../js/meme.js?v=20261220a" defer></script>
-<link rel="stylesheet" href="../css/stark-flagship.css?v=f2" />
-<script src="../js/stark-flagship.js?v=f2" defer></script>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/" style="margin-bottom: 12px;">
+            <span class="brand-mark" aria-hidden="true">S//</span>
+            <span>StaRK Systems</span>
+          </a>
+          <p style="margin: 0; max-width: 300px; font-size: 0.9rem; color: var(--text-2); line-height: 1.6;">
+            Autonomous quant infrastructure, live crypto &amp; prediction-market scanners, and local-first browser apps built in public.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/apps/">Apps &amp; Scanners (14)</a></li>
+            <li><a href="/desks/">Autonomous Desks</a></li>
+            <li><a href="/services/">Custom Engineering</a></li>
+            <li><a href="/blog/">Blog &amp; Research</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Flagship Live Apps</h4>
+          <ul>
+            <li><a href="https://stark-poly-edge.pages.dev/" target="_blank" rel="noopener noreferrer">Polymarket Edge Scanner</a></li>
+            <li><a href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer">FundingArb Terminal</a></li>
+            <li><a href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer">Ink Terminal</a></li>
+            <li><a href="https://perpledger.stark-bot.com/" target="_blank" rel="noopener noreferrer">PerpLedger</a></li>
+            <li><a href="https://whalemirror.stark-bot.com/" target="_blank" rel="noopener noreferrer">WhaleMirror</a></li>
+            <li><a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Quant Tools</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul>
+            <li><a href="/me/">Founder Hub &amp; CV</a></li>
+            <li><a href="/about/">About StaRK</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">X (@StaRKCryptoBots)</a></li>
+            <li><a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 StaRK Systems &middot; Built by Avnish Patel (<a href="https://x.com/_Starkcrypto" target="_blank" rel="noopener noreferrer" style="color:var(--text-2);">@_Starkcrypto</a>)</span>
+        <span>Not financial advice. Market data &amp; scanners are informational tools only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/flagship-v2.js?v=20261226a" defer></script>
+
 </body>
 </html>
