@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Funding Rate Arbitrage Scanner &amp; Perp Funding Arb Calculator | StaRK Systems</title>
+  <meta name="description" content="Live crypto funding rate arbitrage scanner across Hyperliquid, Lighter, dYdX v4, Binance, Bybit and BingX. Hourly-normalized spreads, net APR after fees, and a perp funding arb position simulator." />
+  <link rel="canonical" href="https://stark-bot.com/crypto-funding-rate-arbitrage/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Crypto Funding Rate Arbitrage Scanner &amp; Perp Funding Arb Calculator | StaRK Systems" />
+  <meta property="og:description" content="Live crypto funding rate arbitrage scanner across Hyperliquid, Lighter, dYdX v4, Binance, Bybit and BingX. Hourly-normalized spreads, net APR after fees, and a perp funding arb position simulator." />
+  <meta property="og:url" content="https://stark-bot.com/crypto-funding-rate-arbitrage/" />
+  <meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta property="og:site_name" content="StaRK Systems" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crypto Funding Rate Arbitrage Scanner &amp; Perp Funding Arb Calculator | StaRK Systems" />
+  <meta name="twitter:description" content="Live crypto funding rate arbitrage scanner across Hyperliquid, Lighter, dYdX v4, Binance, Bybit and BingX. Hourly-normalized spreads, net APR after fees, and a perp funding arb position simulator." />
+  <meta name="twitter:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/flagship-v2.css?v=20261226a" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+      api_host: "https://us.i.posthog.com",
+      person_profiles: "identified_only",
+      capture_pageview: true
+    });
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://stark-bot.com/crypto-funding-rate-arbitrage/#app",
+      "name": "FundingArb Terminal",
+      "url": "https://stark-funding-arb.pages.dev/",
+      "description": "Cross-venue perpetual funding-rate arbitrage scanner that normalizes funding from Hyperliquid, Lighter, dYdX v4, Binance Futures, Bybit and BingX to an hourly rate and ranks fee-adjusted delta-neutral spreads.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "StaRK Systems",
+        "url": "https://stark-bot.com/"
+      },
+      "mainEntityOfPage": "https://stark-bot.com/crypto-funding-rate-arbitrage/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://stark-bot.com/crypto-funding-rate-arbitrage/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is crypto funding rate arbitrage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a delta-neutral trade that collects the difference in perpetual funding between venues: long the perp on the venue paying the lowest or most negative funding, and short the same token on the venue paying the highest. Price exposure offsets, and the position earns the funding spread while it lasts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which venues does the funding rate arbitrage scanner cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Six: Hyperliquid, Lighter, dYdX v4, Binance Futures, Bybit and BingX. Binance and Bybit rates are read directly when possible and otherwise relayed from Lighter's public funding-rates feed, which is marked in the API response."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why normalize funding rates to one hour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Venues quote funding on different intervals, sometimes 1 hour and sometimes 8 hours. Comparing a raw 8-hour rate with a raw hourly rate would overstate the 8-hour venue by about eight times, so every rate is converted to a 1-hour rate first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between spread APR and net APR?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Spread APR is the hourly funding spread × 24 × 365. Net APR subtracts round-trip taker fees on both legs, for opening and closing, amortized over a 30-day hold."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is funding arbitrage risk-free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Funding changes every interval, and the trade carries exchange, liquidation, basis and execution risk. The scanner is an informational tool, not financial advice."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stark-bot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Apps & Scanners",
+          "item": "https://stark-bot.com/apps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Crypto Funding Rate Arbitrage",
+          "item": "https://stark-bot.com/crypto-funding-rate-arbitrage/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps &amp; Scanners</a>
+        <a href="/desks/">Desks</a>
+        <a href="/services/">Services</a>
+        <a href="/blog/">Blog</a>
+        <a href="/me/">Founder</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-x" href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots &#8599;</a>
+        <a class="nav-cta" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Free Tools &rarr;</a>
+      </div>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <div class="drawer-top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="Mobile links">
+        <a href="/"><span>Home</span><span class="drawer-meta">01</span></a>
+        <a href="/apps/"><span>Apps &amp; Scanners</span><span class="drawer-meta">14 Live</span></a>
+        <a href="/desks/"><span>Autonomous Desks</span><span class="drawer-meta">Fleet</span></a>
+        <a href="/services/"><span>Custom Engineering</span><span class="drawer-meta">Build</span></a>
+        <a href="/blog/"><span>Blog &amp; Research</span><span class="drawer-meta">Logs</span></a>
+        <a href="/me/"><span>Founder &amp; CV</span><span class="drawer-meta">/me</span></a>
+        <a href="/about/"><span>About</span><span class="drawer-meta">Info</span></a>
+        <a href="/contact/"><span>Contact</span><span class="drawer-meta">Reach</span></a>
+      </nav>
+
+      <div class="drawer-ctas">
+        <a class="btn btn-primary" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Open 40+ Free Quant Tools &rarr;</a>
+        <a class="btn btn-secondary" href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Launch 60s Telegram Alerts</a>
+        <div class="drawer-socials">
+          <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots</a>
+          <a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://t.me/starkcrypto_555" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <section class="sub-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-3); margin-bottom:18px;">
+          <a href="/" style="color:var(--text-2);">Home</a> / <a href="/apps/" style="color:var(--text-2);">Apps &amp; Scanners</a> / <span>Crypto Funding Rate Arbitrage</span>
+        </nav>
+        <span class="eyebrow"><span class="live-dot"></span> Cross-Venue Perp Funding // Live</span>
+        <h1>Crypto funding rate arbitrage scanner across six venues</h1>
+        <p class="lead">FundingArb Terminal pulls live perpetual funding from Hyperliquid, Lighter, dYdX v4, Binance Futures, Bybit and BingX, converts every venue to the same hourly rate, and ranks delta-neutral pairs: long the perp where funding is lowest, short the same token where funding is highest.</p>
+        <div class="hero-actions" style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://stark-funding-arb.pages.dev/?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=seo-funding" target="_blank" rel="noopener noreferrer">Open the live FundingArb Terminal &rarr;</a>
+          <a class="btn btn-secondary" href="/apps/">See all 14 live apps</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="metrics-strip">
+      <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-cell"><span class="metric-val">6</span><span class="metric-label">Venues compared</span></div>
+        <div class="metric-cell"><span class="metric-val">1h</span><span class="metric-label">Common funding basis</span></div>
+        <div class="metric-cell"><span class="metric-val">30d</span><span class="metric-label">Fee amortization for net APR</span></div>
+        <div class="metric-cell"><span class="metric-val">JSON</span><span class="metric-label">Public API</span></div>
+      </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">How the ranking works</span>
+            <h2>Same token, same hour, real spread</h2>
+            <p>Raw funding rates are quoted on different intervals. Comparing them directly makes an 8-hour venue look far better than it is.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Hourly normalization</h3></div></div>
+            <p>Hyperliquid and dYdX are already hourly. Lighter, and the Binance and Bybit rates relayed through Lighter, are divided by 8. BingX reports its own interval per symbol, so each rate is divided by that interval.</p>
+            <ul class="feature-list"><li>Hyperliquid</li><li>Lighter · dYdX v4</li><li>Binance · Bybit · BingX</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Spread APR and net APR</h3></div></div>
+            <p>Spread APR is (short hourly − long hourly) × 24 × 365, simple and not compounded. Net APR subtracts round-trip taker fees on both legs, opening and closing, spread over a 30-day hold.</p>
+            <ul class="feature-list"><li>Spread APR</li><li>Net APR after fees</li><li>Breakeven hours</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Ticker collision filter</h3></div></div>
+            <p>Two venues can list the same ticker for different assets, or quote a token per 1,000 units. Listings whose unit price is more than 8% from the token median are dropped before a pair is ranked.</p>
+            <ul class="feature-list"><li>Multiplier prefixes folded</li><li>8% median check</li><li>16% second pass</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="prose">
+          <h2>Perp funding arb calculator</h2>
+          <p>The position simulator estimates funding yield for a chosen pair at $1k, $10k or $50k notional per leg. The API also returns the breakeven time in hours and the funding a $10,000-per-leg position would collect per day and per month at the current spread. Pro adds custom fees, leverage per leg, holding period, and a choice of taker or maker fees.</p>
+          <p>These are snapshots. Funding changes every interval, and a spread that looks large right now can close within hours. Funding arbitrage also carries exchange, liquidation, basis and execution risk.</p>
+          <h2>Rate matrix and JSON API</h2>
+          <p>The rate matrix shows hourly funding for each token on each venue side by side. The same data is available as JSON, which is useful if you want to feed the spreads into your own bot or sheet. When Binance or Bybit reject requests from the edge, the scanner fills those venues from Lighter's public funding-rates feed and marks the source in the response.</p>
+          <h2>Where to go next</h2>
+          <p>Read the full build log, <a href="/blog/funding-arb-terminal-six-venues.html">Six venues, one hourly rate</a>, or track the PnL of the positions you open with the <a href="/hyperliquid-pnl-tracker/">Hyperliquid PnL tracker</a>. All live tools are listed on the <a href="/apps/">apps page</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>See the best funding spreads right now</h2>
+            <p>Open FundingArb Terminal for the live delta-neutral ranking, the rate matrix and the position simulator.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="https://stark-funding-arb.pages.dev/?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=seo-funding" target="_blank" rel="noopener noreferrer">Open the live FundingArb Terminal &rarr;</a>
+            <a class="btn btn-secondary" href="/blog/funding-arb-terminal-six-venues.html">Read the build log</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h2>Funding rate arbitrage FAQ</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">What is crypto funding rate arbitrage?</h3>
+            <p style="margin:0;">It is a delta-neutral trade that collects the difference in perpetual funding between venues: long the perp on the venue paying the lowest or most negative funding, and short the same token on the venue paying the highest. Price exposure offsets, and the position earns the funding spread while it lasts.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Which venues does the funding rate arbitrage scanner cover?</h3>
+            <p style="margin:0;">Six: Hyperliquid, Lighter, dYdX v4, Binance Futures, Bybit and BingX. Binance and Bybit rates are read directly when possible and otherwise relayed from Lighter&#x27;s public funding-rates feed, which is marked in the API response.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Why normalize funding rates to one hour?</h3>
+            <p style="margin:0;">Venues quote funding on different intervals, sometimes 1 hour and sometimes 8 hours. Comparing a raw 8-hour rate with a raw hourly rate would overstate the 8-hour venue by about eight times, so every rate is converted to a 1-hour rate first.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">What is the difference between spread APR and net APR?</h3>
+            <p style="margin:0;">Spread APR is the hourly funding spread × 24 × 365. Net APR subtracts round-trip taker fees on both legs, for opening and closing, amortized over a 30-day hold.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Is funding arbitrage risk-free?</h3>
+            <p style="margin:0;">No. Funding changes every interval, and the trade carries exchange, liquidation, basis and execution risk. The scanner is an informational tool, not financial advice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Keep exploring</span>
+            <h2>Related scanners and guides</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a class="jump-card reveal" href="/polymarket-arbitrage-scanner/"><span class="jump-num">01</span><h3>Polymarket Arbitrage Scanner</h3><p>Certainty yield, spread radar and sum-to-100% arbitrage on live Polymarket books.</p></a>
+          <a class="jump-card reveal" href="/hyperliquid-pnl-tracker/"><span class="jump-num">02</span><h3>Hyperliquid PnL Tracker</h3><p>Perp DEX PnL dashboard and IRS Form 8949 export, parsed in your browser.</p></a>
+          <a class="jump-card reveal" href="/whale-wallet-tracker/"><span class="jump-num">03</span><h3>Whale Wallet Tracker</h3><p>Live Hyperliquid whale positions, PnL and 15-second change alerts.</p></a>
+          <a class="jump-card reveal" href="/blog/funding-arb-terminal-six-venues.html"><span class="jump-num">04</span><h3>FundingArb build log</h3><p>Hourly normalization, ticker collisions and geo-blocks, explained.</p></a>
+          <a class="jump-card reveal" href="/apps/"><span class="jump-num">05</span><h3>All StaRK apps</h3><p>The full catalog of live scanners and local-first tools.</p></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/" style="margin-bottom: 12px;">
+            <span class="brand-mark" aria-hidden="true">S//</span>
+            <span>StaRK Systems</span>
+          </a>
+          <p style="margin: 0; max-width: 300px; font-size: 0.9rem; color: var(--text-2); line-height: 1.6;">
+            Autonomous quant infrastructure, live crypto &amp; prediction-market scanners, and local-first browser apps built in public.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/apps/">Apps &amp; Scanners (14)</a></li>
+            <li><a href="/desks/">Autonomous Desks</a></li>
+            <li><a href="/services/">Custom Engineering</a></li>
+            <li><a href="/blog/">Blog &amp; Research</a></li>
+            <li><a href="/polymarket-arbitrage-scanner/">Polymarket Arbitrage Scanner</a></li>
+            <li><a href="/crypto-funding-rate-arbitrage/">Crypto Funding Rate Arbitrage</a></li>
+            <li><a href="/hyperliquid-pnl-tracker/">Hyperliquid PnL Tracker</a></li>
+            <li><a href="/whale-wallet-tracker/">Whale Wallet Tracker</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Flagship Live Apps</h4>
+          <ul>
+            <li><a href="https://stark-poly-edge.pages.dev/" target="_blank" rel="noopener noreferrer">Polymarket Edge Scanner</a></li>
+            <li><a href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer">FundingArb Terminal</a></li>
+            <li><a href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer">Ink Terminal</a></li>
+            <li><a href="https://perpledger.stark-bot.com/" target="_blank" rel="noopener noreferrer">PerpLedger</a></li>
+            <li><a href="https://whalemirror.stark-bot.com/" target="_blank" rel="noopener noreferrer">WhaleMirror</a></li>
+            <li><a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Quant Tools</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul>
+            <li><a href="/me/">Founder Hub &amp; CV</a></li>
+            <li><a href="/about/">About StaRK</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">X (@StaRKCryptoBots)</a></li>
+            <li><a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 StaRK Systems &middot; Built by Avnish Patel (<a href="https://x.com/_Starkcrypto" target="_blank" rel="noopener noreferrer" style="color:var(--text-2);">@_Starkcrypto</a>)</span>
+        <span>Not financial advice. Market data &amp; scanners are informational tools only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/flagship-v2.js?v=20261226a" defer></script>
+
+</body>
+</html>

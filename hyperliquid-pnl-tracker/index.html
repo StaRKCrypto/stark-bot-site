@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hyperliquid PnL Tracker &amp; Perp DEX Trade Journal | PerpLedger — StaRK Systems</title>
+  <meta name="description" content="Hyperliquid PnL tracker and perp DEX PnL ledger for Hyperliquid, Lighter, Nado and dYdX. Drop your trade and funding CSVs for a PnL dashboard, crypto perp trade journal and IRS Form 8949 export. Parsed locally." />
+  <link rel="canonical" href="https://stark-bot.com/hyperliquid-pnl-tracker/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hyperliquid PnL Tracker &amp; Perp DEX Trade Journal | PerpLedger — StaRK Systems" />
+  <meta property="og:description" content="Hyperliquid PnL tracker and perp DEX PnL ledger for Hyperliquid, Lighter, Nado and dYdX. Drop your trade and funding CSVs for a PnL dashboard, crypto perp trade journal and IRS Form 8949 export. Parsed locally." />
+  <meta property="og:url" content="https://stark-bot.com/hyperliquid-pnl-tracker/" />
+  <meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta property="og:site_name" content="StaRK Systems" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hyperliquid PnL Tracker &amp; Perp DEX Trade Journal | PerpLedger — StaRK Systems" />
+  <meta name="twitter:description" content="Hyperliquid PnL tracker and perp DEX PnL ledger for Hyperliquid, Lighter, Nado and dYdX. Drop your trade and funding CSVs for a PnL dashboard, crypto perp trade journal and IRS Form 8949 export. Parsed locally." />
+  <meta name="twitter:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/flagship-v2.css?v=20261226a" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+      api_host: "https://us.i.posthog.com",
+      person_profiles: "identified_only",
+      capture_pageview: true
+    });
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://stark-bot.com/hyperliquid-pnl-tracker/#app",
+      "name": "PerpLedger",
+      "url": "https://perpledger.stark-bot.com/",
+      "description": "Local-first perp DEX PnL tracker and trade journal. Imports Hyperliquid, Lighter, Nado, dYdX and generic perp CSVs in the browser and builds a PnL dashboard, IRS Form 8949 CSV and printable audit report.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "StaRK Systems",
+        "url": "https://stark-bot.com/"
+      },
+      "mainEntityOfPage": "https://stark-bot.com/hyperliquid-pnl-tracker/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://stark-bot.com/hyperliquid-pnl-tracker/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I track my Hyperliquid PnL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Export your Trade History and Funding History CSVs from Hyperliquid Portfolio and drop them into PerpLedger. It detects the columns and builds net realized PnL, funding, fees, win rate, monthly PnL and a per-asset breakdown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which exchanges does PerpLedger support?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hyperliquid, Lighter, Nado and dYdX exports, plus generic perp CSVs that include a time and at least PnL, price or funding columns. Multiple files can be loaded together."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my trading data uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. CSV parsing, PnL calculations and exports all happen inside your browser. The only network requests for a payment are checking a Gumroad license key or verifying a USDC transaction hash."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it as a crypto perp trade journal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every fill is kept in one ledger with fees and funding, and the monthly, long vs short and per-asset views show which trades made money after costs across venues."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Pro cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pro is a one-time $79 lifetime purchase, paid by card, PayPal or USDC on Base. It unlocks unlimited ledger rows, the IRS Form 8949 CSV and the printable audit PDF. PerpLedger is not tax advice."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stark-bot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Apps & Scanners",
+          "item": "https://stark-bot.com/apps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Hyperliquid PnL Tracker",
+          "item": "https://stark-bot.com/hyperliquid-pnl-tracker/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps &amp; Scanners</a>
+        <a href="/desks/">Desks</a>
+        <a href="/services/">Services</a>
+        <a href="/blog/">Blog</a>
+        <a href="/me/">Founder</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-x" href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots &#8599;</a>
+        <a class="nav-cta" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Free Tools &rarr;</a>
+      </div>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <div class="drawer-top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="Mobile links">
+        <a href="/"><span>Home</span><span class="drawer-meta">01</span></a>
+        <a href="/apps/"><span>Apps &amp; Scanners</span><span class="drawer-meta">14 Live</span></a>
+        <a href="/desks/"><span>Autonomous Desks</span><span class="drawer-meta">Fleet</span></a>
+        <a href="/services/"><span>Custom Engineering</span><span class="drawer-meta">Build</span></a>
+        <a href="/blog/"><span>Blog &amp; Research</span><span class="drawer-meta">Logs</span></a>
+        <a href="/me/"><span>Founder &amp; CV</span><span class="drawer-meta">/me</span></a>
+        <a href="/about/"><span>About</span><span class="drawer-meta">Info</span></a>
+        <a href="/contact/"><span>Contact</span><span class="drawer-meta">Reach</span></a>
+      </nav>
+
+      <div class="drawer-ctas">
+        <a class="btn btn-primary" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Open 40+ Free Quant Tools &rarr;</a>
+        <a class="btn btn-secondary" href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Launch 60s Telegram Alerts</a>
+        <div class="drawer-socials">
+          <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots</a>
+          <a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://t.me/starkcrypto_555" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <section class="sub-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-3); margin-bottom:18px;">
+          <a href="/" style="color:var(--text-2);">Home</a> / <a href="/apps/" style="color:var(--text-2);">Apps &amp; Scanners</a> / <span>Hyperliquid PnL Tracker</span>
+        </nav>
+        <span class="eyebrow"><span class="live-dot"></span> PerpLedger // 100% Client-Side</span>
+        <h1>Hyperliquid PnL tracker and perp DEX trade journal</h1>
+        <p class="lead">PerpLedger turns your perp trade and funding history into a PnL dashboard and a tax-ready ledger. Drop CSVs from Hyperliquid, Lighter, Nado, dYdX or any perp exchange. Columns are detected automatically, and the files are parsed in your browser, so your trade history never leaves your device.</p>
+        <div class="hero-actions" style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://perpledger.stark-bot.com/?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=seo-perpledger" target="_blank" rel="noopener noreferrer">Open PerpLedger free &rarr;</a>
+          <a class="btn btn-secondary" href="/apps/">See all 14 live apps</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="metrics-strip">
+      <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-cell"><span class="metric-val">4+</span><span class="metric-label">Perp venues + generic CSV</span></div>
+        <div class="metric-cell"><span class="metric-val">Local</span><span class="metric-label">No uploads, parsed in-browser</span></div>
+        <div class="metric-cell"><span class="metric-val">8949</span><span class="metric-label">IRS Form CSV export</span></div>
+        <div class="metric-cell"><span class="metric-val">$79</span><span class="metric-label">Lifetime Pro, one-time</span></div>
+      </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">What you get from your CSVs</span>
+            <h2>A PnL ledger built for perp traders</h2>
+            <p>Multiple files are fine, for example trades plus funding history. Timestamps, symbols, sides, sizes, prices, realized PnL, fees and funding are mapped automatically.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>PnL dashboard</h3></div></div>
+            <p>Net realized PnL, funding paid or earned, fees, win rate, profit factor, long vs short, monthly bars and a per-asset breakdown. Filter by year.</p>
+            <ul class="feature-list"><li>Win rate & profit factor</li><li>Monthly net PnL</li><li>Per-asset summary</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Funding &amp; liquidations</h3></div></div>
+            <p>Funding payments and liquidation losses are separated and included in net PnL, so the totals line up with your exchange history.</p>
+            <ul class="feature-list"><li>Funding separated</li><li>Liquidation losses</li><li>Net = realized + funding − fees</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Tax-ready exports</h3></div></div>
+            <p>An accountant-ready IRS Form 8949 CSV with standard 8949 columns, a full ledger CSV, and a printable audit PDF with monthly and asset tables.</p>
+            <ul class="feature-list"><li>Form 8949 CSV</li><li>Ledger CSV</li><li>Audit PDF</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="prose">
+          <h2>Using it as a crypto perp trade journal</h2>
+          <p>Because every closing fill lands in one ledger with its fees and funding, the monthly and per-asset views work as a trade journal across venues. You can see which assets and which side, long or short, actually made money after costs, instead of reading each exchange's history separately.</p>
+          <h2>Where to export your CSV</h2>
+          <ul>
+            <li>Hyperliquid: open Portfolio, then Trade History or Funding History, and export CSV.</li>
+            <li>Lighter, dYdX and Nado: use the history export on your account or portfolio page.</li>
+            <li>Other perp exchanges: generic CSVs work if they include a time and at least PnL, price or funding columns.</li>
+          </ul>
+          <p>No file handy? Load the sample Hyperliquid/Lighter ledger to see the dashboard in one click.</p>
+          <h2>Free vs Pro</h2>
+          <p>Free includes the full dashboard preview, all venues, the monthly chart, the per-asset table and a ledger CSV of the first 20 rows. Pro is $79 lifetime, paid by card, PayPal or USDC on Base, and unlocks unlimited ledger rows, the IRS Form 8949 CSV and the audit PDF with no watermark.</p>
+          <h2>How the 8949 numbers are computed</h2>
+          <p>Each closing fill is reported as a disposal dated on the fill date, marked short-term with acquisition date unknown. Proceeds are the closing notional, and cost basis is proceeds minus realized PnL, so proceeds minus basis equals the gain or loss. Funding is listed separately. PerpLedger is not tax advice; confirm how perpetual futures and funding are treated in your jurisdiction with a qualified tax professional.</p>
+          <p>Related: the <a href="/whale-wallet-tracker/">whale wallet tracker</a> for watching Hyperliquid positions live, and the <a href="/blog/local-first-pro-tools-launch.html">PerpLedger launch post</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>Turn your perp history into a PnL ledger</h2>
+            <p>Drop your Hyperliquid, Lighter, Nado or dYdX CSVs into PerpLedger. Nothing is uploaded.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="https://perpledger.stark-bot.com/?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=seo-perpledger" target="_blank" rel="noopener noreferrer">Open PerpLedger free &rarr;</a>
+            <a class="btn btn-secondary" href="/blog/local-first-pro-tools-launch.html">Read the launch post</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h2>Hyperliquid PnL tracker FAQ</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">How do I track my Hyperliquid PnL?</h3>
+            <p style="margin:0;">Export your Trade History and Funding History CSVs from Hyperliquid Portfolio and drop them into PerpLedger. It detects the columns and builds net realized PnL, funding, fees, win rate, monthly PnL and a per-asset breakdown.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Which exchanges does PerpLedger support?</h3>
+            <p style="margin:0;">Hyperliquid, Lighter, Nado and dYdX exports, plus generic perp CSVs that include a time and at least PnL, price or funding columns. Multiple files can be loaded together.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Is my trading data uploaded?</h3>
+            <p style="margin:0;">No. CSV parsing, PnL calculations and exports all happen inside your browser. The only network requests for a payment are checking a Gumroad license key or verifying a USDC transaction hash.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Can I use it as a crypto perp trade journal?</h3>
+            <p style="margin:0;">Yes. Every fill is kept in one ledger with fees and funding, and the monthly, long vs short and per-asset views show which trades made money after costs across venues.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">What does Pro cost?</h3>
+            <p style="margin:0;">Pro is a one-time $79 lifetime purchase, paid by card, PayPal or USDC on Base. It unlocks unlimited ledger rows, the IRS Form 8949 CSV and the printable audit PDF. PerpLedger is not tax advice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Keep exploring</span>
+            <h2>Related scanners and guides</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a class="jump-card reveal" href="/polymarket-arbitrage-scanner/"><span class="jump-num">01</span><h3>Polymarket Arbitrage Scanner</h3><p>Certainty yield, spread radar and sum-to-100% arbitrage on live Polymarket books.</p></a>
+          <a class="jump-card reveal" href="/crypto-funding-rate-arbitrage/"><span class="jump-num">02</span><h3>Crypto Funding Rate Arbitrage</h3><p>Delta-neutral funding spreads across six perp venues, normalized hourly.</p></a>
+          <a class="jump-card reveal" href="/whale-wallet-tracker/"><span class="jump-num">03</span><h3>Whale Wallet Tracker</h3><p>Live Hyperliquid whale positions, PnL and 15-second change alerts.</p></a>
+          <a class="jump-card reveal" href="/blog/local-first-pro-tools-launch.html"><span class="jump-num">04</span><h3>PerpLedger launch post</h3><p>PerpLedger, WhalePulse, DealDeck and ClauseGuard, and how local-first Pro works.</p></a>
+          <a class="jump-card reveal" href="/apps/"><span class="jump-num">05</span><h3>All StaRK apps</h3><p>The full catalog of live scanners and local-first tools.</p></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/" style="margin-bottom: 12px;">
+            <span class="brand-mark" aria-hidden="true">S//</span>
+            <span>StaRK Systems</span>
+          </a>
+          <p style="margin: 0; max-width: 300px; font-size: 0.9rem; color: var(--text-2); line-height: 1.6;">
+            Autonomous quant infrastructure, live crypto &amp; prediction-market scanners, and local-first browser apps built in public.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/apps/">Apps &amp; Scanners (14)</a></li>
+            <li><a href="/desks/">Autonomous Desks</a></li>
+            <li><a href="/services/">Custom Engineering</a></li>
+            <li><a href="/blog/">Blog &amp; Research</a></li>
+            <li><a href="/polymarket-arbitrage-scanner/">Polymarket Arbitrage Scanner</a></li>
+            <li><a href="/crypto-funding-rate-arbitrage/">Crypto Funding Rate Arbitrage</a></li>
+            <li><a href="/hyperliquid-pnl-tracker/">Hyperliquid PnL Tracker</a></li>
+            <li><a href="/whale-wallet-tracker/">Whale Wallet Tracker</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Flagship Live Apps</h4>
+          <ul>
+            <li><a href="https://stark-poly-edge.pages.dev/" target="_blank" rel="noopener noreferrer">Polymarket Edge Scanner</a></li>
+            <li><a href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer">FundingArb Terminal</a></li>
+            <li><a href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer">Ink Terminal</a></li>
+            <li><a href="https://perpledger.stark-bot.com/" target="_blank" rel="noopener noreferrer">PerpLedger</a></li>
+            <li><a href="https://whalemirror.stark-bot.com/" target="_blank" rel="noopener noreferrer">WhaleMirror</a></li>
+            <li><a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Quant Tools</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul>
+            <li><a href="/me/">Founder Hub &amp; CV</a></li>
+            <li><a href="/about/">About StaRK</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">X (@StaRKCryptoBots)</a></li>
+            <li><a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 StaRK Systems &middot; Built by Avnish Patel (<a href="https://x.com/_Starkcrypto" target="_blank" rel="noopener noreferrer" style="color:var(--text-2);">@_Starkcrypto</a>)</span>
+        <span>Not financial advice. Market data &amp; scanners are informational tools only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/flagship-v2.js?v=20261226a" defer></script>
+
+</body>
+</html>

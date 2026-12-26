@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polymarket Arbitrage Scanner — Live Certainty Yield &amp; Edge | StaRK Systems</title>
+  <meta name="description" content="Free Polymarket arbitrage scanner and edge scanner. Live certainty yield on 85–99% outcomes, spread and depth radar, and multi-outcome sum-to-100% arbitrage from real Polymarket order books." />
+  <link rel="canonical" href="https://stark-bot.com/polymarket-arbitrage-scanner/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Polymarket Arbitrage Scanner — Live Certainty Yield &amp; Edge | StaRK Systems" />
+  <meta property="og:description" content="Free Polymarket arbitrage scanner and edge scanner. Live certainty yield on 85–99% outcomes, spread and depth radar, and multi-outcome sum-to-100% arbitrage from real Polymarket order books." />
+  <meta property="og:url" content="https://stark-bot.com/polymarket-arbitrage-scanner/" />
+  <meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta property="og:site_name" content="StaRK Systems" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Polymarket Arbitrage Scanner — Live Certainty Yield &amp; Edge | StaRK Systems" />
+  <meta name="twitter:description" content="Free Polymarket arbitrage scanner and edge scanner. Live certainty yield on 85–99% outcomes, spread and depth radar, and multi-outcome sum-to-100% arbitrage from real Polymarket order books." />
+  <meta name="twitter:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/flagship-v2.css?v=20261226a" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+      api_host: "https://us.i.posthog.com",
+      person_profiles: "identified_only",
+      capture_pageview: true
+    });
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://stark-bot.com/polymarket-arbitrage-scanner/#app",
+      "name": "Polymarket Edge Scanner",
+      "url": "https://stark-poly-edge.pages.dev/",
+      "description": "Live Polymarket arbitrage and certainty-yield scanner that reads Polymarket Gamma events and CLOB order books to rank high-probability outcomes, spreads and multi-outcome sum-to-100% mispricings.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "StaRK Systems",
+        "url": "https://stark-bot.com/"
+      },
+      "mainEntityOfPage": "https://stark-bot.com/polymarket-arbitrage-scanner/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://stark-bot.com/polymarket-arbitrage-scanner/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a Polymarket arbitrage scanner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a tool that compares live Polymarket prices for mispricings. Polymarket Edge Scanner checks neg-risk multi-outcome events: if the best asks on every YES outcome sum to less than 0.99, buying all of them costs under $1 for a $1 payout, and if the best bids sum to more than 1.01, selling all of them returns over $1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is Polymarket certainty yield calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For outcomes priced 85–99%, entry is the live best ask and yield is (1 − entry) / entry. APR is yield × 365 / days to resolution. Markets that resolve very soon show inflated APRs, so the default sort favors setups resolving in a day or more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the data live?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The scanner pulls events and markets from Polymarket and reads live CLOB order books for the executable bid and ask. Nothing is pre-sampled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Polymarket edge scanner free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The live scan is free with no sign-up. Pro is a one-time $19 in USDC on Base and adds unlimited CSV export, the full arbitrage view with all legs and depth, and custom APR alerts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a high certainty yield mean a guaranteed return?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A 97% outcome can still resolve against you and the loss is the full entry. Spreads, depth and resolution timing all affect whether a quoted yield is actually executable. This is not financial advice."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stark-bot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Apps & Scanners",
+          "item": "https://stark-bot.com/apps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Polymarket Arbitrage Scanner",
+          "item": "https://stark-bot.com/polymarket-arbitrage-scanner/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps &amp; Scanners</a>
+        <a href="/desks/">Desks</a>
+        <a href="/services/">Services</a>
+        <a href="/blog/">Blog</a>
+        <a href="/me/">Founder</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-x" href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots &#8599;</a>
+        <a class="nav-cta" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Free Tools &rarr;</a>
+      </div>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <div class="drawer-top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="Mobile links">
+        <a href="/"><span>Home</span><span class="drawer-meta">01</span></a>
+        <a href="/apps/"><span>Apps &amp; Scanners</span><span class="drawer-meta">14 Live</span></a>
+        <a href="/desks/"><span>Autonomous Desks</span><span class="drawer-meta">Fleet</span></a>
+        <a href="/services/"><span>Custom Engineering</span><span class="drawer-meta">Build</span></a>
+        <a href="/blog/"><span>Blog &amp; Research</span><span class="drawer-meta">Logs</span></a>
+        <a href="/me/"><span>Founder &amp; CV</span><span class="drawer-meta">/me</span></a>
+        <a href="/about/"><span>About</span><span class="drawer-meta">Info</span></a>
+        <a href="/contact/"><span>Contact</span><span class="drawer-meta">Reach</span></a>
+      </nav>
+
+      <div class="drawer-ctas">
+        <a class="btn btn-primary" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Open 40+ Free Quant Tools &rarr;</a>
+        <a class="btn btn-secondary" href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Launch 60s Telegram Alerts</a>
+        <div class="drawer-socials">
+          <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots</a>
+          <a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://t.me/starkcrypto_555" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <section class="sub-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-3); margin-bottom:18px;">
+          <a href="/" style="color:var(--text-2);">Home</a> / <a href="/apps/" style="color:var(--text-2);">Apps &amp; Scanners</a> / <span>Polymarket Arbitrage Scanner</span>
+        </nav>
+        <span class="eyebrow"><span class="live-dot"></span> Live Polymarket Quant Desk // Gamma + CLOB</span>
+        <h1>Polymarket arbitrage scanner with live certainty yield</h1>
+        <p class="lead">Polymarket Edge Scanner reads live Polymarket events and order books, then ranks three kinds of edge: high-probability outcomes priced 85–99%, wide or one-sided spreads, and multi-outcome events whose YES prices do not add up to $1. Every number comes from the live book, not a cached sample.</p>
+        <div class="hero-actions" style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://stark-poly-edge.pages.dev/?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=seo-polymarket" target="_blank" rel="noopener noreferrer">Open the live Polymarket Edge Scanner &rarr;</a>
+          <a class="btn btn-secondary" href="/apps/">See all 14 live apps</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="metrics-strip">
+      <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-cell"><span class="metric-val">85–99%</span><span class="metric-label">Certainty band scanned</span></div>
+        <div class="metric-cell"><span class="metric-val">3</span><span class="metric-label">Edge views: yield, spread, arb</span></div>
+        <div class="metric-cell"><span class="metric-val">Live</span><span class="metric-label">Best bid and ask from the CLOB</span></div>
+        <div class="metric-cell"><span class="metric-val">$0</span><span class="metric-label">Free tier, no sign-up</span></div>
+      </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">What the scanner checks</span>
+            <h2>Three edges, one live scan</h2>
+            <p>Each view uses the executable price on the book, so the yield you see is the yield you could actually take.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Certainty yield</h3></div></div>
+            <p>Outcomes priced between 85% and 99%. Entry is the live best ask. Yield is (1 − entry) / entry, and APR is that yield × 365 / days to resolution.</p>
+            <ul class="feature-list"><li>Best-ask entry</li><li>Yield and APR</li><li>Days to resolution</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Spread &amp; depth radar</h3></div></div>
+            <p>Bid-ask spread plus bid and ask depth within 2¢ of the touch. Books are flagged wide at 5¢ or more, tight at 1¢ or less, or one-sided.</p>
+            <ul class="feature-list"><li>Wide ≥ 5¢</li><li>Tight ≤ 1¢</li><li>Depth ≤ 2¢</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Sum-to-100% arbitrage</h3></div></div>
+            <p>Neg-risk events where exactly one outcome resolves YES. If the best asks sum below 0.99, buying every YES costs under $1. If the best bids sum above 1.01, selling every YES returns over $1.</p>
+            <ul class="feature-list"><li>Buy-all-YES < 0.99</li><li>Sell-all-YES > 1.01</li><li>Neg-risk events</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="prose">
+          <h2>How Polymarket certainty yield is calculated</h2>
+          <p>A share that resolves YES pays $1. If the best ask on a 96% outcome is $0.96, the yield to resolution is (1 − 0.96) / 0.96, about 4.2%. Annualizing that number is useful for comparing setups, but it exaggerates anything that resolves within hours, so the default sort puts markets resolving in a day or more first, then markets resolving in six hours or more.</p>
+          <p>Certainty is not certainty of profit. A 97% outcome can still resolve the other way, and the loss is the full entry price. The scanner shows the probability, the spread and the liquidity next to the yield so the risk is visible before you size anything.</p>
+          <h2>Filters that matter</h2>
+          <ul>
+            <li>Category, minimum 24h volume and minimum liquidity, to drop thin books.</li>
+            <li>Minimum APR and a resolution window from 1 day to 90 days.</li>
+            <li>Search across the scanned market universe.</li>
+            <li>CSV export of the current scan.</li>
+          </ul>
+          <h2>Polymarket edge scanner Pro</h2>
+          <p>Pro is a one-time $19 payment in USDC on Base. It unlocks unlimited CSV export, the full arbitrage view with every leg and its depth, and custom APR alerts that run in your browser and fire a desktop notification when a setup crosses your threshold. The free tier covers the live scan itself.</p>
+          <p>For the build notes behind the scanner, see the <a href="/blog/">StaRK blog</a> and the full <a href="/apps/">apps catalog</a>. Funding traders can pair it with the <a href="/crypto-funding-rate-arbitrage/">crypto funding rate arbitrage</a> guide.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>Scan live Polymarket books now</h2>
+            <p>Open the scanner and see the current certainty, spread and arbitrage setups. No account needed.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="https://stark-poly-edge.pages.dev/?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=seo-polymarket" target="_blank" rel="noopener noreferrer">Open the live Polymarket Edge Scanner &rarr;</a>
+            <a class="btn btn-secondary" href="/apps/">Browse all apps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h2>Polymarket arbitrage scanner FAQ</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">What is a Polymarket arbitrage scanner?</h3>
+            <p style="margin:0;">It is a tool that compares live Polymarket prices for mispricings. Polymarket Edge Scanner checks neg-risk multi-outcome events: if the best asks on every YES outcome sum to less than 0.99, buying all of them costs under $1 for a $1 payout, and if the best bids sum to more than 1.01, selling all of them returns over $1.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">How is Polymarket certainty yield calculated?</h3>
+            <p style="margin:0;">For outcomes priced 85–99%, entry is the live best ask and yield is (1 − entry) / entry. APR is yield × 365 / days to resolution. Markets that resolve very soon show inflated APRs, so the default sort favors setups resolving in a day or more.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Is the data live?</h3>
+            <p style="margin:0;">Yes. The scanner pulls events and markets from Polymarket and reads live CLOB order books for the executable bid and ask. Nothing is pre-sampled.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Is the Polymarket edge scanner free?</h3>
+            <p style="margin:0;">The live scan is free with no sign-up. Pro is a one-time $19 in USDC on Base and adds unlimited CSV export, the full arbitrage view with all legs and depth, and custom APR alerts.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Does a high certainty yield mean a guaranteed return?</h3>
+            <p style="margin:0;">No. A 97% outcome can still resolve against you and the loss is the full entry. Spreads, depth and resolution timing all affect whether a quoted yield is actually executable. This is not financial advice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Keep exploring</span>
+            <h2>Related scanners and guides</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a class="jump-card reveal" href="/crypto-funding-rate-arbitrage/"><span class="jump-num">01</span><h3>Crypto Funding Rate Arbitrage</h3><p>Delta-neutral funding spreads across six perp venues, normalized hourly.</p></a>
+          <a class="jump-card reveal" href="/hyperliquid-pnl-tracker/"><span class="jump-num">02</span><h3>Hyperliquid PnL Tracker</h3><p>Perp DEX PnL dashboard and IRS Form 8949 export, parsed in your browser.</p></a>
+          <a class="jump-card reveal" href="/whale-wallet-tracker/"><span class="jump-num">03</span><h3>Whale Wallet Tracker</h3><p>Live Hyperliquid whale positions, PnL and 15-second change alerts.</p></a>
+          <a class="jump-card reveal" href="/blog/funding-arb-terminal-six-venues.html"><span class="jump-num">04</span><h3>FundingArb build log</h3><p>How six venue funding rates are normalized to one hourly basis.</p></a>
+          <a class="jump-card reveal" href="/apps/"><span class="jump-num">05</span><h3>All StaRK apps</h3><p>The full catalog of live scanners and local-first tools.</p></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/" style="margin-bottom: 12px;">
+            <span class="brand-mark" aria-hidden="true">S//</span>
+            <span>StaRK Systems</span>
+          </a>
+          <p style="margin: 0; max-width: 300px; font-size: 0.9rem; color: var(--text-2); line-height: 1.6;">
+            Autonomous quant infrastructure, live crypto &amp; prediction-market scanners, and local-first browser apps built in public.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/apps/">Apps &amp; Scanners (14)</a></li>
+            <li><a href="/desks/">Autonomous Desks</a></li>
+            <li><a href="/services/">Custom Engineering</a></li>
+            <li><a href="/blog/">Blog &amp; Research</a></li>
+            <li><a href="/polymarket-arbitrage-scanner/">Polymarket Arbitrage Scanner</a></li>
+            <li><a href="/crypto-funding-rate-arbitrage/">Crypto Funding Rate Arbitrage</a></li>
+            <li><a href="/hyperliquid-pnl-tracker/">Hyperliquid PnL Tracker</a></li>
+            <li><a href="/whale-wallet-tracker/">Whale Wallet Tracker</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Flagship Live Apps</h4>
+          <ul>
+            <li><a href="https://stark-poly-edge.pages.dev/" target="_blank" rel="noopener noreferrer">Polymarket Edge Scanner</a></li>
+            <li><a href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer">FundingArb Terminal</a></li>
+            <li><a href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer">Ink Terminal</a></li>
+            <li><a href="https://perpledger.stark-bot.com/" target="_blank" rel="noopener noreferrer">PerpLedger</a></li>
+            <li><a href="https://whalemirror.stark-bot.com/" target="_blank" rel="noopener noreferrer">WhaleMirror</a></li>
+            <li><a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Quant Tools</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul>
+            <li><a href="/me/">Founder Hub &amp; CV</a></li>
+            <li><a href="/about/">About StaRK</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">X (@StaRKCryptoBots)</a></li>
+            <li><a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 StaRK Systems &middot; Built by Avnish Patel (<a href="https://x.com/_Starkcrypto" target="_blank" rel="noopener noreferrer" style="color:var(--text-2);">@_Starkcrypto</a>)</span>
+        <span>Not financial advice. Market data &amp; scanners are informational tools only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/flagship-v2.js?v=20261226a" defer></script>
+
+</body>
+</html>

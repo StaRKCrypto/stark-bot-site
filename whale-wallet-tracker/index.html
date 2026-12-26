@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Whale Wallet Tracker — Hyperliquid Smart Money Alerts | WhaleMirror</title>
+  <meta name="description" content="Crypto whale wallet tracker for Hyperliquid smart money. WhaleMirror shows any whale wallet&#x27;s live positions, PnL, leverage and 24h fills, and sends Discord, Telegram or webhook alerts when it opens, closes, flips or resizes." />
+  <link rel="canonical" href="https://stark-bot.com/whale-wallet-tracker/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Crypto Whale Wallet Tracker — Hyperliquid Smart Money Alerts | WhaleMirror" />
+  <meta property="og:description" content="Crypto whale wallet tracker for Hyperliquid smart money. WhaleMirror shows any whale wallet&#x27;s live positions, PnL, leverage and 24h fills, and sends Discord, Telegram or webhook alerts when it opens, closes, flips or resizes." />
+  <meta property="og:url" content="https://stark-bot.com/whale-wallet-tracker/" />
+  <meta property="og:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta property="og:site_name" content="StaRK Systems" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Crypto Whale Wallet Tracker — Hyperliquid Smart Money Alerts | WhaleMirror" />
+  <meta name="twitter:description" content="Crypto whale wallet tracker for Hyperliquid smart money. WhaleMirror shows any whale wallet&#x27;s live positions, PnL, leverage and 24h fills, and sends Discord, Telegram or webhook alerts when it opens, closes, flips or resizes." />
+  <meta name="twitter:image" content="https://stark-bot.com/brand/01-hero.jpg" />
+  <meta name="theme-color" content="#05070d" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/flagship-v2.css?v=20261226a" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+  <script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+      api_host: "https://us.i.posthog.com",
+      person_profiles: "identified_only",
+      capture_pageview: true
+    });
+  </script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://stark-bot.com/whale-wallet-tracker/#app",
+      "name": "WhaleMirror",
+      "url": "https://whalemirror.stark-bot.com/",
+      "description": "Real-time Hyperliquid whale wallet tracker. Follows any wallet's live positions, PnL, leverage and 24h fills, diffs clearinghouse state every 15 seconds, and alerts on Discord, Telegram or webhook.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web browser",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "StaRK Systems",
+        "url": "https://stark-bot.com/"
+      },
+      "mainEntityOfPage": "https://stark-bot.com/whale-wallet-tracker/"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://stark-bot.com/whale-wallet-tracker/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a crypto whale wallet tracker?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A tool that follows large traders' wallets and shows their positions and trades. WhaleMirror tracks Hyperliquid wallets and shows each one's live positions, PnL, leverage and fills from the last 24 hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast are WhaleMirror alerts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "WhaleMirror diffs each watched wallet's Hyperliquid clearinghouse state every 15 seconds and sends an alert when the wallet opens, closes, flips or resizes a position."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can alerts be sent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Discord, Telegram or any HTTPS webhook. A 24/7 worker export can keep monitoring running outside the browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does WhaleMirror track Base wallets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. WhaleMirror tracks Hyperliquid wallets. Base is used only for paying for Pro in USDC. For Ink Mainnet whale transfers, StaRK Systems has Ink Terminal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is WhaleMirror free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, the free tier includes one active alert slot. Pro is $29/month or $79/quarter, paid in USDC on Base. Whale tracking is informational and not financial advice."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://stark-bot.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Apps & Scanners",
+          "item": "https://stark-bot.com/apps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Whale Wallet Tracker",
+          "item": "https://stark-bot.com/whale-wallet-tracker/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/">Home</a>
+        <a href="/apps/">Apps &amp; Scanners</a>
+        <a href="/desks/">Desks</a>
+        <a href="/services/">Services</a>
+        <a href="/blog/">Blog</a>
+        <a href="/me/">Founder</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-x" href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots &#8599;</a>
+        <a class="nav-cta" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Free Tools &rarr;</a>
+      </div>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" role="dialog" aria-label="Mobile navigation">
+    <div class="drawer-top">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">S//</span>
+        <span>StaRK Systems</span>
+      </a>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <nav class="drawer-nav" aria-label="Mobile links">
+        <a href="/"><span>Home</span><span class="drawer-meta">01</span></a>
+        <a href="/apps/"><span>Apps &amp; Scanners</span><span class="drawer-meta">14 Live</span></a>
+        <a href="/desks/"><span>Autonomous Desks</span><span class="drawer-meta">Fleet</span></a>
+        <a href="/services/"><span>Custom Engineering</span><span class="drawer-meta">Build</span></a>
+        <a href="/blog/"><span>Blog &amp; Research</span><span class="drawer-meta">Logs</span></a>
+        <a href="/me/"><span>Founder &amp; CV</span><span class="drawer-meta">/me</span></a>
+        <a href="/about/"><span>About</span><span class="drawer-meta">Info</span></a>
+        <a href="/contact/"><span>Contact</span><span class="drawer-meta">Reach</span></a>
+      </nav>
+
+      <div class="drawer-ctas">
+        <a class="btn btn-primary" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Open 40+ Free Quant Tools &rarr;</a>
+        <a class="btn btn-secondary" href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Launch 60s Telegram Alerts</a>
+        <div class="drawer-socials">
+          <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">@StaRKCryptoBots</a>
+          <a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://t.me/starkcrypto_555" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-shell">
+    <section class="sub-hero">
+      <div class="container">
+        <nav aria-label="Breadcrumb" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-3); margin-bottom:18px;">
+          <a href="/" style="color:var(--text-2);">Home</a> / <a href="/apps/" style="color:var(--text-2);">Apps &amp; Scanners</a> / <span>Whale Wallet Tracker</span>
+        </nav>
+        <span class="eyebrow"><span class="live-dot"></span> Hyperliquid Mainnet // 15s Diff Engine</span>
+        <h1>Crypto whale wallet tracker with live smart money alerts</h1>
+        <p class="lead">WhaleMirror follows Hyperliquid whale wallets in real time. Paste any 0x address to see its live positions, PnL, leverage and fills from the last 24 hours, and get pinged on Discord, Telegram or a webhook when it opens, closes, flips or resizes a position.</p>
+        <div class="hero-actions" style="margin-top:28px; display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-primary" href="https://whalemirror.stark-bot.com/?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=seo-whalemirror" target="_blank" rel="noopener noreferrer">Open WhaleMirror free &rarr;</a>
+          <a class="btn btn-secondary" href="/apps/">See all 14 live apps</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="metrics-strip">
+      <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-cell"><span class="metric-val">15s</span><span class="metric-label">Position diff interval</span></div>
+        <div class="metric-cell"><span class="metric-val">3</span><span class="metric-label">Alert channels</span></div>
+        <div class="metric-cell"><span class="metric-val">24h</span><span class="metric-label">Fills per wallet</span></div>
+        <div class="metric-cell"><span class="metric-val">$0</span><span class="metric-label">Free tier</span></div>
+      </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">What you can watch</span>
+            <h2>Follow the wallet, not the chart</h2>
+            <p>Three active whales are loaded to start. Add any Hyperliquid address and give it a label.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Live wallet view</h3></div></div>
+            <p>For each tracked wallet: equity, withdrawable balance, margin used, total notional, unrealized PnL, and open positions with side, leverage, size and ROE.</p>
+            <ul class="feature-list"><li>Positions & leverage</li><li>Unrealized PnL</li><li>Hypurrscan link</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>15-second diff alerts</h3></div></div>
+            <p>WhaleMirror diffs the wallet's clearinghouse state every 15 seconds and fires an alert on position opens, closes, size changes and flips.</p>
+            <ul class="feature-list"><li>Opens & closes</li><li>Size changes</li><li>Flips</li></ul>
+          </article>
+          <article class="card reveal">
+            <div class="card-top"><div class="card-title-wrap"><h3>Discord, Telegram, webhook</h3></div></div>
+            <p>Send alerts to Discord, Telegram or any HTTPS webhook. A 24/7 worker export keeps monitoring running outside the browser tab.</p>
+            <ul class="feature-list"><li>Discord</li><li>Telegram</li><li>HTTPS webhook</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="prose">
+          <h2>Smart money wallet tracking on Hyperliquid</h2>
+          <p>Hyperliquid positions are public per wallet, which makes it one of the few venues where you can watch large traders directly: what they hold, at what leverage, and when they change size. WhaleMirror puts a watchlist of those wallets on one screen, with a combined view across the list and a live alert feed.</p>
+          <h2>Free and Pro</h2>
+          <p>WhaleMirror is free to use, with one active alert slot on the free tier. Pro is $29/month or $79/quarter, paid in USDC on Base.</p>
+          <h2>A note on chains</h2>
+          <p>WhaleMirror reads public Hyperliquid data. It does not track wallets on Base or other chains; Base is only where Pro is paid. For Ink Mainnet pools and whale transfers, see <a href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer">Ink Terminal</a>, and for a Hyperliquid funding and whale radar with a self-hosted alert script, see <a href="https://whalepulse.stark-bot.com/" target="_blank" rel="noopener noreferrer">WhalePulse</a>.</p>
+          <p>Following a whale is not a signal to copy it. Positions can be hedged elsewhere, and large traders get liquidated too. Related: <a href="/hyperliquid-pnl-tracker/">Hyperliquid PnL tracker</a> and the <a href="/blog/wave-3-whalemirror-launchloop-alphashorts.html">WhaleMirror launch post</a>. More tools on <a href="/apps/">apps</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div>
+            <h2>Watch a Hyperliquid whale live</h2>
+            <p>Open WhaleMirror, paste a wallet, and set up alerts on Discord, Telegram or a webhook.</p>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="https://whalemirror.stark-bot.com/?utm_source=starkbot&amp;utm_medium=site&amp;utm_campaign=seo-whalemirror" target="_blank" rel="noopener noreferrer">Open WhaleMirror free &rarr;</a>
+            <a class="btn btn-secondary" href="/blog/wave-3-whalemirror-launchloop-alphashorts.html">Read the launch post</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">FAQ</span>
+            <h2>Whale wallet tracker FAQ</h2>
+          </div>
+        </div>
+        <div class="grid-2">
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">What is a crypto whale wallet tracker?</h3>
+            <p style="margin:0;">A tool that follows large traders&#x27; wallets and shows their positions and trades. WhaleMirror tracks Hyperliquid wallets and shows each one&#x27;s live positions, PnL, leverage and fills from the last 24 hours.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">How fast are WhaleMirror alerts?</h3>
+            <p style="margin:0;">WhaleMirror diffs each watched wallet&#x27;s Hyperliquid clearinghouse state every 15 seconds and sends an alert when the wallet opens, closes, flips or resizes a position.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Where can alerts be sent?</h3>
+            <p style="margin:0;">Discord, Telegram or any HTTPS webhook. A 24/7 worker export can keep monitoring running outside the browser.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Does WhaleMirror track Base wallets?</h3>
+            <p style="margin:0;">No. WhaleMirror tracks Hyperliquid wallets. Base is used only for paying for Pro in USDC. For Ink Mainnet whale transfers, StaRK Systems has Ink Terminal.</p>
+          </article>
+          <article class="card reveal">
+            <h3 style="margin:0 0 10px; font-size:1.05rem;">Is WhaleMirror free?</h3>
+            <p style="margin:0;">Yes, the free tier includes one active alert slot. Pro is $29/month or $79/quarter, paid in USDC on Base. Whale tracking is informational and not financial advice.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Keep exploring</span>
+            <h2>Related scanners and guides</h2>
+          </div>
+        </div>
+        <div class="grid-3">
+          <a class="jump-card reveal" href="/polymarket-arbitrage-scanner/"><span class="jump-num">01</span><h3>Polymarket Arbitrage Scanner</h3><p>Certainty yield, spread radar and sum-to-100% arbitrage on live Polymarket books.</p></a>
+          <a class="jump-card reveal" href="/crypto-funding-rate-arbitrage/"><span class="jump-num">02</span><h3>Crypto Funding Rate Arbitrage</h3><p>Delta-neutral funding spreads across six perp venues, normalized hourly.</p></a>
+          <a class="jump-card reveal" href="/hyperliquid-pnl-tracker/"><span class="jump-num">03</span><h3>Hyperliquid PnL Tracker</h3><p>Perp DEX PnL dashboard and IRS Form 8949 export, parsed in your browser.</p></a>
+          <a class="jump-card reveal" href="/blog/wave-3-whalemirror-launchloop-alphashorts.html"><span class="jump-num">04</span><h3>WhaleMirror launch post</h3><p>What WhaleMirror, LaunchLoop and AlphaShorts do, and what Pro costs.</p></a>
+          <a class="jump-card reveal" href="/apps/"><span class="jump-num">05</span><h3>All StaRK apps</h3><p>The full catalog of live scanners and local-first tools.</p></a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a class="brand" href="/" style="margin-bottom: 12px;">
+            <span class="brand-mark" aria-hidden="true">S//</span>
+            <span>StaRK Systems</span>
+          </a>
+          <p style="margin: 0; max-width: 300px; font-size: 0.9rem; color: var(--text-2); line-height: 1.6;">
+            Autonomous quant infrastructure, live crypto &amp; prediction-market scanners, and local-first browser apps built in public.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/apps/">Apps &amp; Scanners (14)</a></li>
+            <li><a href="/desks/">Autonomous Desks</a></li>
+            <li><a href="/services/">Custom Engineering</a></li>
+            <li><a href="/blog/">Blog &amp; Research</a></li>
+            <li><a href="/polymarket-arbitrage-scanner/">Polymarket Arbitrage Scanner</a></li>
+            <li><a href="/crypto-funding-rate-arbitrage/">Crypto Funding Rate Arbitrage</a></li>
+            <li><a href="/hyperliquid-pnl-tracker/">Hyperliquid PnL Tracker</a></li>
+            <li><a href="/whale-wallet-tracker/">Whale Wallet Tracker</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Flagship Live Apps</h4>
+          <ul>
+            <li><a href="https://stark-poly-edge.pages.dev/" target="_blank" rel="noopener noreferrer">Polymarket Edge Scanner</a></li>
+            <li><a href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer">FundingArb Terminal</a></li>
+            <li><a href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer">Ink Terminal</a></li>
+            <li><a href="https://perpledger.stark-bot.com/" target="_blank" rel="noopener noreferrer">PerpLedger</a></li>
+            <li><a href="https://whalemirror.stark-bot.com/" target="_blank" rel="noopener noreferrer">WhaleMirror</a></li>
+            <li><a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">40+ Quant Tools</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Connect &amp; Legal</h4>
+          <ul>
+            <li><a href="/me/">Founder Hub &amp; CV</a></li>
+            <li><a href="/about/">About StaRK</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="https://x.com/StaRKCryptoBots" target="_blank" rel="noopener noreferrer">X (@StaRKCryptoBots)</a></li>
+            <li><a href="https://github.com/StaRKCrypto" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="/privacy/">Privacy</a> &middot; <a href="/terms/">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 StaRK Systems &middot; Built by Avnish Patel (<a href="https://x.com/_Starkcrypto" target="_blank" rel="noopener noreferrer" style="color:var(--text-2);">@_Starkcrypto</a>)</span>
+        <span>Not financial advice. Market data &amp; scanners are informational tools only.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/flagship-v2.js?v=20261226a" defer></script>
+
+</body>
+</html>
