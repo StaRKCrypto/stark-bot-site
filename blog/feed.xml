@@ -6,7 +6,21 @@
     <atom:link href="https://stark-bot.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Build-in-public playbooks from StaRK Systems: how we build crypto quant tools, AI voice agents and content pipelines, plus honest launch numbers.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 23:55:00 +0530</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 10:15:00 +0530</lastBuildDate>
+    <item>
+      <title>Six venues, one hourly rate: building a live funding-rate arbitrage scanner on Cloudflare Pages</title>
+      <link>https://stark-bot.com/blog/funding-arb-terminal-six-venues.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/funding-arb-terminal-six-venues.html</guid>
+      <pubDate>Sat, 26 Dec 2026 10:15:00 +0530</pubDate>
+      <description>FundingArb Terminal scans perpetual funding rates on Hyperliquid, Lighter, dYdX v4, Binance Futures, Bybit and BingX, normalizes them to hourly rates and ranks delta-neutral pairs. How the scanner handles intervals, ticker collisions and geo-blocked venues.</description>
+    </item>
+    <item>
+      <title>Building a live Ink Mainnet radar on Cloudflare Pages, inside the Workers subrequest limit</title>
+      <link>https://stark-bot.com/blog/ink-terminal-live-radar.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/ink-terminal-live-radar.html</guid>
+      <pubDate>Sat, 26 Dec 2026 10:15:00 +0530</pubDate>
+      <description>Ink Terminal (InkPulse) is a live Ink Mainnet radar: pool radar across Ink DEXs and launchpads, a whale and large-transfer feed, and a wallet activity checker. How it fits in a Cloudflare Pages Function within the Workers subrequest limit.</description>
+    </item>
     <item>
       <title>Wave 3 Launch: WhaleMirror, LaunchLoop and AlphaShorts (Now 9 Live StaRK Apps)</title>
       <link>https://stark-bot.com/blog/wave-3-whalemirror-launchloop-alphashorts.html</link>

@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Building a live Ink Mainnet radar on Cloudflare Pages, inside the Workers subrequest limit &middot; StaRK Systems</title>
+<meta name="description" content="Ink Terminal (InkPulse) is a live Ink Mainnet radar: pool radar across Ink DEXs and launchpads, a whale and large-transfer feed, and a wallet activity checker. How it fits in a Cloudflare Pages Function within the Workers subrequest limit." />
+<link rel="canonical" href="https://stark-bot.com/blog/ink-terminal-live-radar.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#04070d" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-26T10:15:00+05:30" />
+<meta property="article:tag" content="launch" />
+<meta name="keywords" content="Ink Terminal, InkPulse, Ink Mainnet, chain 57073, pool radar, whale feed, wallet checker, Uniswap v4, Cloudflare Pages, Cloudflare Workers" />
+<meta property="og:site_name" content="StaRK Systems" />
+<meta property="og:url" content="https://stark-bot.com/blog/ink-terminal-live-radar.html" />
+<meta property="og:title" content="Building a live Ink Mainnet radar on Cloudflare Pages, inside the Workers subrequest limit" />
+<meta property="og:description" content="Ink Terminal (InkPulse) is a live Ink Mainnet radar: pool radar across Ink DEXs and launchpads, a whale and large-transfer feed, and a wallet activity checker. How it fits in a Cloudflare Pages Function within the Workers subrequest limit." />
+<meta property="og:image" content="https://stark-bot.com/blog/img/ink-terminal-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Ink Terminal live pool radar on Ink Mainnet" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@StaRKCryptoBots" />
+<meta name="twitter:title" content="Building a live Ink Mainnet radar on Cloudflare Pages, inside the Workers subrequest limit" />
+<meta name="twitter:description" content="Ink Terminal (InkPulse) is a live Ink Mainnet radar: pool radar across Ink DEXs and launchpads, a whale and large-transfer feed, and a wallet activity checker. How it fits in a Cloudflare Pages Function within the Workers subrequest limit." />
+<meta name="twitter:image" content="https://stark-bot.com/blog/img/ink-terminal-og.png" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/hud.css?v=20261222a" />
+<link rel="stylesheet" href="../css/services.css?v=20261222a" />
+<link rel="stylesheet" href="../css/blog.css?v=20261222a" />
+<script src="../config.js?v=20261220a"></script>
+<!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+    api_host: "https://us.i.posthog.com",
+    person_profiles: "identified_only",
+    capture_pageview: true
+  });
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Building a live Ink Mainnet radar on Cloudflare Pages, inside the Workers subrequest limit",
+  "description": "Ink Terminal (InkPulse) is a live Ink Mainnet radar: pool radar across Ink DEXs and launchpads, a whale and large-transfer feed, and a wallet activity checker. How it fits in a Cloudflare Pages Function within the Workers subrequest limit.",
+  "url": "https://stark-bot.com/blog/ink-terminal-live-radar.html",
+  "mainEntityOfPage": "https://stark-bot.com/blog/ink-terminal-live-radar.html",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "image": "https://stark-bot.com/blog/img/ink-terminal-og.png",
+  "keywords": "Ink Terminal, InkPulse, Ink Mainnet, chain 57073, pool radar, whale feed, wallet checker, Uniswap v4, Cloudflare Pages, Cloudflare Workers",
+  "author": {
+    "@type": "Organization",
+    "name": "StaRK Systems",
+    "url": "https://stark-bot.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StaRK Systems",
+    "url": "https://stark-bot.com/"
+  },
+  "mentions": [
+    {
+      "@type": "WebApplication",
+      "name": "Ink Terminal",
+      "url": "https://stark-ink-terminal.pages.dev"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../" id="logo" aria-label="StaRK Systems home">
+      <span class="brand-mark" aria-hidden="true">S//</span>
+      <span class="brand-text">StaRK <strong>Systems</strong></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nav-link" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
+      <a class="nav-link" href="../desks/">Desks</a>
+      <a class="nav-link" href="../services/">Services</a>
+      <a class="nav-link current" href="./" aria-current="page">Blog</a>
+      <a class="btn-outline" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots &nearr;</a>
+    </nav>
+  </div>
+</header>
+
+<article>
+<header class="wrap post-hero">
+  <div class="crumbs"><a href="../">Home</a> <span aria-hidden="true">//</span> <a href="./">Blog</a> <span aria-hidden="true">//</span> Launch</div>
+  <div class="hud-eyebrow"><span class="hud-live-dot" aria-hidden="true"></span>LAUNCH <span class="hud-sep">//</span> INK TERMINAL <span class="hud-sep">//</span> INK MAINNET</div>
+  <h1 style="margin-top:16px">Building a live Ink Mainnet radar on Cloudflare Pages, inside the Workers subrequest limit</h1>
+  <p class="deck">How Ink Terminal reads Ink Mainnet directly from the public RPC inside a Cloudflare Pages Function: batched log queries, Uniswap v4 pool ID resolution, Multicall3 token metadata, and the production checks that caught the subrequest limit.</p>
+  <div class="post-meta"><span>By <b>Avnish &middot; StaRK Systems</b></span><span>Dec 26, 2026</span><span><b>5 min</b> read</span><span>Launch</span></div>
+</header>
+
+<div class="wrap article-layout">
+  <nav class="toc" aria-label="On this page">
+    <span class="toc-h">On this page</span>
+    <ol>
+      <li><a href="#the-constraint">The constraint</a></li>
+      <li><a href="#pool-discovery-from-logs">Pool discovery from logs</a></li>
+      <li><a href="#resolving-uniswap-v4-pool-ids">Resolving Uniswap v4 pool IDs</a></li>
+      <li><a href="#multicall3-for-token-metadata">Multicall3 for token metadata</a></li>
+      <li><a href="#whale-feed-and-wallet-checker">Whale feed and wallet checker</a></li>
+      <li><a href="#integration-endpoints">Integration endpoints</a></li>
+      <li><a href="#what-the-production-checks-caught">What the production checks caught</a></li>
+    </ol>
+  </nav>
+  <div class="prose">
+<p class="lead">Ink Terminal (InkPulse) is live at <a href="https://stark-ink-terminal.pages.dev" target="_blank" rel="noopener noreferrer">https://stark-ink-terminal.pages.dev</a>. It reads Ink Mainnet (chain ID 57073) directly from the public RPC and shows three things: a pool radar across Ink DEXs and launchpads, a feed of large ETH and ERC-20 moves, and a wallet checker that scores how active an address is on Ink. There is no database and no sample dataset behind it. Every number on the page comes from chain reads made when the request arrives, with a short edge cache in front.</p>
+<p>This is a write-up of how the backend fits into a Cloudflare Pages Function, and what broke along the way.</p>
+<h2 id="the-constraint"><span class="mod">01</span>The constraint</h2>
+<p>Cloudflare Workers on the free plan allow 50 outbound subrequests per invocation. A naive on-chain radar blows through that quickly. If you scan a day of pool events, resolve a few hundred token symbols, and look up prices, one <code>fetch</code> per call adds up fast.</p>
+<p>Two more limits came from the Ink public RPC itself:</p>
+<ul>
+<li><code>eth_getLogs</code> is capped at 1,000 blocks per call.</li>
+<li>JSON-RPC batches fail when the response gets too large. The RPC started rejecting batches above roughly 60 calls, which is why some tokens were showing up as raw addresses instead of symbols.</li>
+</ul>
+<p>So the design goal was simple: turn many logical reads into a handful of HTTP requests, and keep each response small enough for the RPC to return.</p>
+<h2 id="pool-discovery-from-logs"><span class="mod">02</span>Pool discovery from logs</h2>
+<p>The radar does not depend on an indexer. It builds the pool list from events:</p>
+<ul>
+<li>Uniswap v4 <code>Initialize</code> events from the PoolManager (<code>0x360e68faccca8ca495c1b759fd9eee466db9fb32</code>) give new pools, including the hook address, fee and tick spacing.</li>
+<li>v4 <code>Swap</code> events, plus v3-style and v2-style <code>Swap</code> events, give recent activity, price movement and volume.</li>
+</ul>
+<p>Ink produces a block about every second. Scanning new v4 pools means covering about 14 windows of 1,000 blocks. Sent one by one, that is 14 subrequests before any swap data is read. Instead, the log filters go out as JSON-RPC batches of up to 20 calls, so each batch costs one subrequest. The swap scan covers the latest 400 blocks across the three swap event types, again in one batch. The window is deliberately short: a cold invocation has to parse the log JSON within the free-tier CPU and memory limits.</p>
+<p>At the time of writing, <code>/api/radar</code> reported about 627 pools indexed.</p>
+<h2 id="resolving-uniswap-v4-pool-ids"><span class="mod">03</span>Resolving Uniswap v4 pool IDs</h2>
+<p>A v4 swap only carries the pool ID, which is <code>keccak256(abi.encode(currency0, currency1, fee, tickSpacing, hooks))</code>. If the pool was initialized before the scan window, the swap alone does not tell you which tokens it trades.</p>
+<p>The resolver handles this in two steps:</p>
+<ol>
+<li>If one of the sampled swap transactions also initialized the pool, the <code>Initialize</code> log in that receipt gives the currencies directly.</li>
+<li>Otherwise it collects candidate tokens from the Transfer logs in the swap receipt, adds ETH, WETH and the known Ink stablecoins, and tries token pairs against the fee, tick spacing and hook combinations seen on chain. The combination whose hash equals the pool ID is the PoolKey.</li>
+</ol>
+<p>Hashing is done with <code>@noble/hashes</code>. Resolved keys are stored in the edge cache for up to a week, so later requests do not repeat the receipt lookups.</p>
+<h2 id="multicall3-for-token-metadata"><span class="mod">04</span>Multicall3 for token metadata</h2>
+<p>For v3 and v2 pools, <code>token0()</code> and <code>token1()</code> are read from the pool contracts. Then every token needs <code>symbol()</code>, <code>name()</code> and <code>decimals()</code>.</p>
+<p>Multicall3 is deployed on Ink at the canonical address <code>0xcA11bde05977b3631167028862bE2a173976CA11</code>. One <code>eth_call</code> to it runs many contract reads and returns all the results. Token metadata for the whole radar therefore costs a fixed two subrequests, no matter how many tokens are involved. This replaced the batched <code>eth_call</code> approach that ran into the RPC's batch size limit.</p>
+<p>Prices come from the DefiLlama coins API, with GeckoTerminal as a fallback for the ETH price. Tokens that neither source prices are left unpriced rather than filled with a guess. An earlier version retried missing tokens one by one, and those retries were exactly the kind of extra subrequests that pushed the radar over the limit.</p>
+<h2 id="whale-feed-and-wallet-checker"><span class="mod">05</span>Whale feed and wallet checker</h2>
+<p><code>/api/whales</code> reads recent blocks with full transactions, plus ERC-20 <code>Transfer</code> logs for the same range. Block reads are batched. It prices each move, filters by a minimum USD value (default $250, with $1K, $10K and $50K filters in the UI), and returns the from and to addresses and the transaction hash.</p>
+<p><code>/api/wallet?address=0x...</code> returns the ETH balance, transaction count, token holdings and recent activity for one address, plus an ecosystem activity score. The Transfer log windows for the address are sent as one JSON-RPC batch, and balances are read through Multicall3. A missing or malformed address returns HTTP 400 with an explanation.</p>
+<p>Both endpoints, and the radar, sit behind the Workers Cache API with short TTLs (20 seconds for the radar, 15 for whales and wallets). Repeated views within that window are served from cache and make no upstream calls.</p>
+<h2 id="integration-endpoints"><span class="mod">06</span>Integration endpoints</h2>
+<p>Following the point that launchpads on Ink should publish an integrations page, the API is documented at <a href="https://stark-ink-terminal.pages.dev/docs/integrations" target="_blank" rel="noopener noreferrer">https://stark-ink-terminal.pages.dev/docs/integrations</a>:</p>
+<ul>
+<li><code>GET /api/radar</code>: trending, newest and top-liquidity Ink pools with price, volume, liquidity, age and links.</li>
+<li><code>GET /api/whales</code>: large ETH and ERC-20 moves from recent Ink blocks, with USD value, from/to and transaction hash.</li>
+<li><code>GET /api/wallet?address=0x...</code>: ETH balance, transaction count, token holdings, recent activity and activity score.</li>
+<li><code>GET /api/stats</code>: latest block, transactions per block, block time, gas price and ETH price.</li>
+</ul>
+<h2 id="what-the-production-checks-caught"><span class="mod">07</span>What the production checks caught</h2>
+<p>The first deployment worked in local testing and failed under cold production requests. <code>/api/radar</code> hit the 50-subrequest cap. The fix was to batch log queries, move metadata reads to Multicall3, and stop retrying unpriced tokens. After that, repeated cold calls to the radar, whale feed and wallet checker returned HTTP 200 with live Ink data.</p>
+<p>The lesson is not specific to Ink. If a Worker reads from a chain, count subrequests as a budget from the start, and treat JSON-RPC batching and Multicall3 as the two main ways to stay inside it.</p>
+<p>Ink Terminal: <a href="https://stark-ink-terminal.pages.dev" target="_blank" rel="noopener noreferrer">https://stark-ink-terminal.pages.dev</a> Built by StaRK Systems.</p>
+<figure style="margin:28px 0"><img src="img/ink-terminal-og.png" alt="Ink Terminal live pool radar on Ink Mainnet" width="1200" height="630" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)" /></figure>
+<div class="inline-cta"><div><span class="t">Ink Terminal is live</span><span class="d">Live pool radar, whale feed and wallet checker on Ink Mainnet. No sign-up.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://stark-ink-terminal.pages.dev" target="_blank" rel="noopener noreferrer" data-cta="blog-end-ink">Open Ink Terminal &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-home">All StaRK apps &nearr;</a></div></div>
+<p class="disclaimer">Ink Terminal shows on-chain data only and is not financial advice.</p>
+  </div>
+</div>
+</article>
+
+
+<section class="wrap sec" id="more" aria-labelledby="more-h">
+  <div class="sec-head">
+    <div><span class="kicker">MORE PLAYBOOKS</span><h2 id="more-h">Continue reading</h2></div>
+    <a class="sec-note" href="./" data-cta="all-playbooks" style="text-decoration:none">ALL PLAYBOOKS &rarr;</a>
+  </div>
+  <div class="next-grid">
+    <a class="next-card" href="funding-arb-terminal-six-venues.html" data-cta="next-fund"><span class="k">Launch &middot; 5 min read</span><span class="h">Six venues, one hourly rate: building a live funding-rate arbitrage scanner on Cloudflare Pages</span></a>
+    <a class="next-card" href="wave-3-whalemirror-launchloop-alphashorts.html" data-cta="next-wave3"><span class="k">Launch &middot; 4 min read</span><span class="h">Wave 3 Launch: WhaleMirror, LaunchLoop and AlphaShorts (Now 9 Live StaRK Apps)</span></a>
+  </div>
+</section>
+
+<section class="wrap sec" id="contact" aria-labelledby="contact-h">
+  <div class="svc-contact">
+    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
+    <div>
+      <span class="kicker">NEXT STEP // TRY IT LIVE</span>
+      <h2 id="contact-h">Open Ink Terminal, or tell us what to build next.</h2>
+      <p>Live pool radar, whale feed and wallet checker on Ink Mainnet. No sign-up. If something breaks or looks wrong, tell me.</p>
+      <div class="hud-cta-row" style="margin:20px 0 0">
+        <a class="hud-btn hud-btn-primary" href="https://stark-ink-terminal.pages.dev" target="_blank" rel="noopener noreferrer" data-cta="contact-ink">Open Ink Terminal &nearr;</a>
+        <a class="hud-btn hud-btn-ghost" href="https://stark-funding-arb.pages.dev" target="_blank" rel="noopener noreferrer" data-cta="contact-fund">Open FundingArb Terminal &nearr;</a>
+      </div>
+    </div>
+    <div class="contact-list">
+      <a class="contact-item" href="https://stark-ink-terminal.pages.dev/docs/integrations" target="_blank" rel="noopener noreferrer" data-cta="contact-list-docs"><span><span class="lbl">Ink Terminal API docs</span><br /><span class="val">stark-ink-terminal.pages.dev/docs/integrations</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="./" data-cta="contact-list-blog"><span><span class="lbl">More build-in-public playbooks</span><br /><span class="val">stark-bot.com/blog</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="contact-item" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer" data-cta="contact-list-x"><span><span class="lbl">Build in public on X</span><br /><span class="val">@StaRKCryptoBots</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="mailto:ceo@stark-bot.com?subject=Ink%20Terminal%20feedback" data-cta="contact-list-email"><span><span class="lbl">Email</span><br /><span class="val">ceo@stark-bot.com</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="fbrand"><span class="brand-mark" aria-hidden="true">S//</span><span class="brand-text">StaRK <strong>Systems</strong></span></div>
+      <p>Build-in-public playbooks, done-for-you AI services and autonomous quant infrastructure.</p>
+      <p style="margin-top:6px">Not financial advice. $STARKBOT is not issued.</p>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="./">Blog</a>
+      <a href="../services/">Services</a>
+      <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a href="../desks/">Live Desks</a>
+      <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on X</a>
+      <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Telegram &middot; @Starkquantalerts_bot</a>
+      <a href="https://github.com/StaRKCrypto" target="_blank" rel="me noopener noreferrer">GitHub &middot; StaRKCrypto</a>
+      <a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a>
+    <a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms</a></nav>
+  </div>
+  <div class="fbottom"><span>STARK SYSTEMS // stark-bot.com/blog/ink-terminal-live-radar</span><span>&copy; 2026</span></div>
+</div></footer>
+
+<script>
+(function () {
+  var menu = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  if (menu && nav) {
+    var set = function (o) { nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); menu.textContent = o ? "Close" : "Menu"; };
+    menu.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  }
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture("blog_cta_click", { cta: a.getAttribute("data-cta"), page: location.pathname });
+      }
+    });
+  });
+})();
+</script>
+<link rel="stylesheet" href="../css/stark-flagship.css?v=f2" />
+<script src="../js/stark-flagship.js?v=f2" defer></script>
+</body>
+</html>
