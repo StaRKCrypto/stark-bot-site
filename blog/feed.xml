@@ -6,7 +6,14 @@
     <atom:link href="https://stark-bot.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Build-in-public playbooks from StaRK Systems: how we build crypto quant tools, AI voice agents and content pipelines, plus honest launch numbers.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:15:00 +0530</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 11:30:00 +0530</lastBuildDate>
+    <item>
+      <title>The $49M Hyperliquid Fee Leak Board: 86 Whale Accounts, Ranked by Taker Fees + Funding Paid</title>
+      <link>https://stark-bot.com/blog/hyperliquid-fee-leak-board.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/hyperliquid-fee-leak-board.html</guid>
+      <pubDate>Mon, 28 Dec 2026 11:30:00 +0530</pubDate>
+      <description>86 large Hyperliquid accounts paid $49.38M in taker fees and funding in 2026. Funding paid ($27.88M) beat taker fees ($21.51M). Full top-15 board, method, and a free wallet audit.</description>
+    </item>
     <item>
       <title>Six venues, one hourly rate: building a live funding-rate arbitrage scanner on Cloudflare Pages</title>
       <link>https://stark-bot.com/blog/funding-arb-terminal-six-venues.html</link>
