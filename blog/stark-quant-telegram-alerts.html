@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Letting Telegram watch funding and Polymarket for me &middot; StaRK Systems</title>
+<meta name="description" content="What the StaRK Quant Telegram alerts bot watches, how often it scans, what the free tier includes and how Pro is activated." />
+<link rel="canonical" href="https://stark-bot.com/blog/stark-quant-telegram-alerts.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#04070d" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-31T22:30:00+05:30" />
+<meta property="article:tag" content="telegram" />
+<meta name="keywords" content="telegram crypto alerts, funding rate alerts, polymarket alerts, liquidation risk, stark quant alerts" />
+<meta property="og:site_name" content="StaRK Systems" />
+<meta property="og:url" content="https://stark-bot.com/blog/stark-quant-telegram-alerts.html" />
+<meta property="og:title" content="Letting Telegram watch funding and Polymarket for me" />
+<meta property="og:description" content="What the StaRK Quant Telegram alerts bot watches, how often it scans, what the free tier includes and how Pro is activated." />
+<meta property="og:image" content="https://stark-bot.com/blog/img/telegram-alerts-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="StaRK Quant Telegram Alerts screenshot" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@StaRKCryptoBots" />
+<meta name="twitter:title" content="Letting Telegram watch funding and Polymarket for me" />
+<meta name="twitter:description" content="What the StaRK Quant Telegram alerts bot watches, how often it scans, what the free tier includes and how Pro is activated." />
+<meta name="twitter:image" content="https://stark-bot.com/blog/img/telegram-alerts-og.png" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/hud.css?v=20261222a" />
+<link rel="stylesheet" href="../css/services.css?v=20261222a" />
+<link rel="stylesheet" href="../css/blog.css?v=20261222a" />
+<script src="../config.js?v=20261220a"></script>
+<!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+    api_host: "https://us.i.posthog.com",
+    person_profiles: "identified_only",
+    capture_pageview: true
+  });
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Letting Telegram watch funding and Polymarket for me",
+  "description": "What the StaRK Quant Telegram alerts bot watches, how often it scans, what the free tier includes and how Pro is activated.",
+  "url": "https://stark-bot.com/blog/stark-quant-telegram-alerts.html",
+  "mainEntityOfPage": "https://stark-bot.com/blog/stark-quant-telegram-alerts.html",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "image": "https://stark-bot.com/blog/img/telegram-alerts-og.png",
+  "keywords": "telegram crypto alerts, funding rate alerts, polymarket alerts, liquidation risk, stark quant alerts",
+  "author": {
+    "@type": "Person",
+    "name": "Avnish Patel",
+    "url": "https://stark-bot.com/me/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StaRK Systems",
+    "url": "https://stark-bot.com/"
+  },
+  "mentions": [
+    {
+      "@type": "WebApplication",
+      "name": "StaRK Quant Telegram Alerts",
+      "url": "https://tools.stark-bot.com/telegram-alerts"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18659585424"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18659585424');
+  gtag('event', 'conversion', {
+    'send_to': 'AW-18659585424/PsxQCMSRyNUdEM-ElcFF',
+    'value': 1.0,
+    'currency': 'INR'
+  });
+</script>
+<!-- Reddit Pixel -->
+<script>
+!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
+rdt('init','a2_k93cp228kldz');
+rdt('track', 'PageVisit');
+</script>
+<!-- End Reddit Pixel -->
+<style>.pa-figure{margin:30px 0}.pa-figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.12)}.pa-figure figcaption{margin-top:10px;font-size:.85rem;line-height:1.5;color:#a1a1aa}.prose pre{overflow-x:auto;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:.86rem;line-height:1.55}.prose table{width:100%;border-collapse:collapse;font-size:.92rem}.prose td,.prose th{border-bottom:1px solid rgba(255,255,255,.08);padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:720px){.post-hero h1{overflow-wrap:break-word}.pa-figure{margin:22px 0}}</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../" id="logo" aria-label="StaRK Systems home">
+      <span class="brand-mark" aria-hidden="true">S//</span>
+      <span class="brand-text">StaRK <strong>Systems</strong></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nav-link" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
+      <a class="nav-link" href="../desks/">Desks</a>
+      <a class="nav-link" href="../services/">Services</a>
+      <a class="nav-link current" href="./" aria-current="page">Blog</a>
+      <a class="btn-outline" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots &nearr;</a>
+    </nav>
+  </div>
+</header>
+
+<article>
+<header class="wrap post-hero">
+  <div class="crumbs"><a href="../">Home</a> <span aria-hidden="true">//</span> <a href="./">Blog</a> <span aria-hidden="true">//</span> StaRK Quant Telegram Alerts</div>
+  <div class="hud-eyebrow"><span class="hud-live-dot" aria-hidden="true"></span>PRODUCT <span class="hud-sep">//</span> STARK QUANT TELEGRAM ALERTS</div>
+  <h1 style="margin-top:16px">Letting Telegram watch funding and Polymarket for me</h1>
+  <p class="deck">How the @Starkquantalerts_bot alert bot works, what the free tier sends, and what Pro adds.</p>
+  <div class="post-meta"><span>By <b>Avnish &middot; StaRK Systems</b></span><span>Dec 31, 2026</span><span><b>2 min</b> read</span><span>Telegram</span></div>
+</header>
+
+<div class="wrap article-layout">
+  <nav class="toc" aria-label="On this page">
+    <span class="toc-h">On this page</span>
+    <ol>
+      <li><a href="#watches">What it watches</a></li>
+      <li><a href="#free-pro">Free and Pro</a></li>
+      <li><a href="#activate">Turning Pro on</a></li>
+      <li><a href="#honest">What an alert is and is not</a></li>
+    </ol>
+  </nav>
+  <div class="prose">
+<p class="lead">I built a lot of scanners, and then noticed I was not looking at them. A scanner only helps if you are staring at it when something changes. So I moved the watching into Telegram, where I already spend the day. The bot is <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">@Starkquantalerts_bot</a>.</p>
+<figure class="pa-figure"><img src="/blog/img/telegram-alerts-1.webp" alt="The StaRK Quant Telegram Alerts page" width="1440" height="900" loading="eager" decoding="async" /><figcaption>The StaRK Quant Telegram Alerts page</figcaption></figure>
+<h2 id="watches"><span class="mod">01</span>What it watches</h2>
+<p>The bot scans Hyperliquid, Lighter, Binance, Bybit, dYdX and Polymarket every 60 seconds. It looks at four kinds of setups:</p>
+<ul>
+<li><b>Cross-venue funding spreads.</b> The same perp with different funding on two venues, with the long leg on the lower rate and the short leg on the higher one.</li>
+<li><b>Extreme funding on one venue.</b> Pairs where one side is paying a lot to hold the position, which usually means that side is crowded.</li>
+<li><b>Liquidation risk and crowding.</b> A 0 to 100 score built from funding, open interest against volume, and basis.</li>
+<li><b>Polymarket edges.</b> Multi-outcome markets where buying every outcome costs less than the $1 payout, and near-expiry outcomes priced close to certain.</li>
+</ul>
+<h2 id="free-pro"><span class="mod">02</span>Free and Pro</h2>
+<p>The free tier gives you the top funding spreads, extreme funding and Polymarket edges on demand, an hourly digest, and one watchlist symbol. Pro is $12 a month. It sends alerts as they happen from the 60-second scan, allows unlimited watchlist symbols, lets you set lower thresholds, and adds the liquidation risk and Polymarket pings.</p>
+<h2 id="activate"><span class="mod">03</span>Turning Pro on</h2>
+<ol>
+<li>Open the bot and tap Start.</li>
+<li>Subscribe on Gumroad, or pay 12 USDC on Base. The license key arrives in the receipt email.</li>
+<li>Send <code>/activate YOUR-LICENSE-KEY</code> to the bot.</li>
+</ol>
+<h2 id="honest"><span class="mod">04</span>What an alert is and is not</h2>
+<p>An alert is a pointer. A funding spread can close before you get both legs on, thin books eat the difference, and a crowded market can stay crowded for a long time. I treat alerts as a reason to go look, not as a trade signal. The page itself labels its example alert as an illustrative layout, and live values come from the exchange APIs.</p>
+<p>If you prefer a screen to a chat, the same data is on the <a href="/blog/fundingarb-terminal-eight-venues.html">FundingArb Terminal</a> and the <a href="/blog/polymarket-edge-scanner-order-books.html">Polymarket Edge Scanner</a>.</p>
+<div class="inline-cta"><div><span class="t">StaRK Quant Telegram Alerts</span><span class="d">How the @Starkquantalerts_bot alert bot works, what the free tier sends, and what Pro adds.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer" data-cta="blog-end-telegram-alerts">Open the alerts page &nearr;</a><a class="hud-btn hud-btn-ghost" href="/blog/everything-we-built-at-stark-systems.html" data-cta="blog-end-roundup">All StaRK products &rarr;</a></div></div>
+<p class="disclaimer">Numbers in this post were read from the live site on Dec 31, 2026 (IST) and change over time. Informational only, not financial, legal or tax advice.</p>
+  </div>
+</div>
+</article>
+
+
+
+<section class="wrap sec" id="more" aria-labelledby="more-h">
+  <div class="sec-head">
+    <div><span class="kicker">MORE PLAYBOOKS</span><h2 id="more-h">Continue reading</h2></div>
+    <a class="sec-note" href="./" data-cta="all-playbooks" style="text-decoration:none">ALL PLAYBOOKS &rarr;</a>
+  </div>
+  <div class="next-grid">
+    <a class="next-card" href="everything-we-built-at-stark-systems.html" data-cta="next-roundup"><span class="k">Roundup</span><span class="h">Everything we&#x27;ve built at StaRK Systems, as of December 31, 2026</span></a>
+    <a class="next-card" href="perpledger-perp-pnl-fee-audit.html" data-cta="next-perpledger"><span class="k">PerpLedger</span><span class="h">Where perp PnL actually goes: a fee and funding audit with PerpLedger</span></a>
+    <a class="next-card" href="whalepulse-hyperliquid-funding-radar.html" data-cta="next-whalepulse"><span class="k">WhalePulse</span><span class="h">Reading crowding on Hyperliquid with WhalePulse</span></a>
+  </div>
+</section>
+
+<section class="wrap sec" id="contact" aria-labelledby="contact-h">
+  <div class="svc-contact">
+    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
+    <div>
+      <span class="kicker">NEXT STEP // TRY IT LIVE</span>
+      <h2 id="contact-h">Try StaRK Quant Telegram Alerts, or tell us what to build next.</h2>
+      <p>If something breaks or looks wrong, tell me.</p>
+      <div class="hud-cta-row" style="margin:20px 0 0">
+        <a class="hud-btn hud-btn-primary" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer" data-cta="contact-telegram-alerts">Open the alerts page &nearr;</a>
+        <a class="hud-btn hud-btn-ghost" href="https://stark-funding-arb.pages.dev" target="_blank" rel="noopener noreferrer" data-cta="contact-fund">Open FundingArb Terminal &nearr;</a>
+      </div>
+    </div>
+    <div class="contact-list">
+      <a class="contact-item" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer" data-cta="contact-list-product"><span><span class="lbl">StaRK Quant Telegram Alerts</span><br /><span class="val">tools.stark-bot.com/telegram-alerts</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="./" data-cta="contact-list-blog"><span><span class="lbl">More build-in-public playbooks</span><br /><span class="val">stark-bot.com/blog</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="contact-item" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer" data-cta="contact-list-x"><span><span class="lbl">Build in public on X</span><br /><span class="val">@StaRKCryptoBots</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="mailto:ceo@stark-bot.com?subject=Article%20feedback" data-cta="contact-list-email"><span><span class="lbl">Email</span><br /><span class="val">ceo@stark-bot.com</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="fbrand"><span class="brand-mark" aria-hidden="true">S//</span><span class="brand-text">StaRK <strong>Systems</strong></span></div>
+      <p>Build-in-public playbooks, done-for-you AI services and autonomous quant infrastructure.</p>
+      <p style="margin-top:6px">Not financial advice. $STARKBOT is not issued.</p>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="./">Blog</a>
+      <a href="../services/">Services</a>
+      <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a href="../desks/">Live Desks</a>
+      <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on X</a>
+      <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Telegram &middot; @Starkquantalerts_bot</a>
+      <a href="https://github.com/StaRKCrypto" target="_blank" rel="me noopener noreferrer">GitHub &middot; StaRKCrypto</a>
+      <a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a>
+    <a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms</a></nav>
+  </div>
+  <div class="fbottom"><span>STARK SYSTEMS // stark-bot.com/blog/stark-quant-telegram-alerts</span><span>&copy; <span data-copyright-year>2026</span><script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear()</script></span></div>
+</div></footer>
+
+<script>
+(function () {
+  var menu = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  if (menu && nav) {
+    var set = function (o) { nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); menu.textContent = o ? "Close" : "Menu"; };
+    menu.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  }
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture("blog_cta_click", { cta: a.getAttribute("data-cta"), page: location.pathname });
+      }
+    });
+  });
+})();
+</script>
+<link rel="stylesheet" href="../css/stark-flagship.css?v=f2" />
+<script src="../js/stark-flagship.js?v=f2" defer></script>
+</body>
+</html>

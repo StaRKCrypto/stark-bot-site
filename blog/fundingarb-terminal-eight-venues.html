@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FundingArb Terminal now compares eight venues. Here&#x27;s how to read it. &middot; StaRK Systems</title>
+<meta name="description" content="How to read the FundingArb Terminal: hourly-normalized funding across eight venues, long and short legs, open interest and volume checks, and the simulator." />
+<link rel="canonical" href="https://stark-bot.com/blog/fundingarb-terminal-eight-venues.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#04070d" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-31T22:30:00+05:30" />
+<meta property="article:tag" content="fundingarb" />
+<meta name="keywords" content="FundingArb Terminal, funding rate arbitrage, cross-venue funding, Hyperliquid, Lighter, dYdX, delta neutral" />
+<meta property="og:site_name" content="StaRK Systems" />
+<meta property="og:url" content="https://stark-bot.com/blog/fundingarb-terminal-eight-venues.html" />
+<meta property="og:title" content="FundingArb Terminal now compares eight venues. Here&#x27;s how to read it." />
+<meta property="og:description" content="How to read the FundingArb Terminal: hourly-normalized funding across eight venues, long and short legs, open interest and volume checks, and the simulator." />
+<meta property="og:image" content="https://stark-bot.com/blog/img/funding-arb-article-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="FundingArb Terminal screenshot" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@StaRKCryptoBots" />
+<meta name="twitter:title" content="FundingArb Terminal now compares eight venues. Here&#x27;s how to read it." />
+<meta name="twitter:description" content="How to read the FundingArb Terminal: hourly-normalized funding across eight venues, long and short legs, open interest and volume checks, and the simulator." />
+<meta name="twitter:image" content="https://stark-bot.com/blog/img/funding-arb-article-og.png" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/hud.css?v=20261222a" />
+<link rel="stylesheet" href="../css/services.css?v=20261222a" />
+<link rel="stylesheet" href="../css/blog.css?v=20261222a" />
+<script src="../config.js?v=20261220a"></script>
+<!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+    api_host: "https://us.i.posthog.com",
+    person_profiles: "identified_only",
+    capture_pageview: true
+  });
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "FundingArb Terminal now compares eight venues. Here's how to read it.",
+  "description": "How to read the FundingArb Terminal: hourly-normalized funding across eight venues, long and short legs, open interest and volume checks, and the simulator.",
+  "url": "https://stark-bot.com/blog/fundingarb-terminal-eight-venues.html",
+  "mainEntityOfPage": "https://stark-bot.com/blog/fundingarb-terminal-eight-venues.html",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "image": "https://stark-bot.com/blog/img/funding-arb-article-og.png",
+  "keywords": "FundingArb Terminal, funding rate arbitrage, cross-venue funding, Hyperliquid, Lighter, dYdX, delta neutral",
+  "author": {
+    "@type": "Person",
+    "name": "Avnish Patel",
+    "url": "https://stark-bot.com/me/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StaRK Systems",
+    "url": "https://stark-bot.com/"
+  },
+  "mentions": [
+    {
+      "@type": "WebApplication",
+      "name": "FundingArb Terminal",
+      "url": "https://stark-funding-arb.pages.dev/"
+    }
+  ]
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18659585424"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18659585424');
+  gtag('event', 'conversion', {
+    'send_to': 'AW-18659585424/PsxQCMSRyNUdEM-ElcFF',
+    'value': 1.0,
+    'currency': 'INR'
+  });
+</script>
+<!-- Reddit Pixel -->
+<script>
+!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
+rdt('init','a2_k93cp228kldz');
+rdt('track', 'PageVisit');
+</script>
+<!-- End Reddit Pixel -->
+<style>.pa-figure{margin:30px 0}.pa-figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.12)}.pa-figure figcaption{margin-top:10px;font-size:.85rem;line-height:1.5;color:#a1a1aa}.prose pre{overflow-x:auto;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:.86rem;line-height:1.55}.prose table{width:100%;border-collapse:collapse;font-size:.92rem}.prose td,.prose th{border-bottom:1px solid rgba(255,255,255,.08);padding:8px 6px;text-align:left;vertical-align:top}@media(max-width:720px){.post-hero h1{overflow-wrap:break-word}.pa-figure{margin:22px 0}}</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../" id="logo" aria-label="StaRK Systems home">
+      <span class="brand-mark" aria-hidden="true">S//</span>
+      <span class="brand-text">StaRK <strong>Systems</strong></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nav-link" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
+      <a class="nav-link" href="../desks/">Desks</a>
+      <a class="nav-link" href="../services/">Services</a>
+      <a class="nav-link current" href="./" aria-current="page">Blog</a>
+      <a class="btn-outline" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots &nearr;</a>
+    </nav>
+  </div>
+</header>
+
+<article>
+<header class="wrap post-hero">
+  <div class="crumbs"><a href="../">Home</a> <span aria-hidden="true">//</span> <a href="./">Blog</a> <span aria-hidden="true">//</span> FundingArb Terminal</div>
+  <div class="hud-eyebrow"><span class="hud-live-dot" aria-hidden="true"></span>PRODUCT <span class="hud-sep">//</span> FUNDINGARB TERMINAL</div>
+  <h1 style="margin-top:16px">FundingArb Terminal now compares eight venues. Here&#x27;s how to read it.</h1>
+  <p class="deck">A practical guide to the FundingArb Terminal scanner: normalizing funding to an hourly rate, picking legs, and checking liquidity before trusting a spread.</p>
+  <div class="post-meta"><span>By <b>Avnish &middot; StaRK Systems</b></span><span>Dec 31, 2026</span><span><b>2 min</b> read</span><span>FundingArb</span></div>
+</header>
+
+<div class="wrap article-layout">
+  <nav class="toc" aria-label="On this page">
+    <span class="toc-h">On this page</span>
+    <ol>
+      <li><a href="#venues">Venues tonight</a></li>
+      <li><a href="#hourly">Why everything is hourly</a></li>
+      <li><a href="#reading">Reading a row</a></li>
+      <li><a href="#risks">What can go wrong</a></li>
+    </ol>
+  </nav>
+  <div class="prose">
+<p class="lead">The same perp can have different funding on different venues. If you long it where funding is lowest and short it where funding is highest, the price moves cancel out and you are left with the funding difference, minus fees. <a href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer">FundingArb Terminal</a> finds those pairs. I wrote earlier about <a href="/blog/funding-arb-terminal-six-venues.html">building it for six venues</a>. It now covers eight.</p>
+<figure class="pa-figure"><img src="/blog/img/funding-arb-1.webp" alt="FundingArb Terminal home with venue counts and the top spread" width="1440" height="900" loading="eager" decoding="async" /><figcaption>FundingArb Terminal home with venue counts and the top spread</figcaption></figure>
+<h2 id="venues"><span class="mod">01</span>Venues tonight</h2>
+<p>At 9:54 PM IST the venue counters read: Hyperliquid 177, Lighter 214, Arcus 85, Nado 84, dYdX v4 20, Binance 191, Bybit 194 and BingX 1,249 markets. All 8 venues were live, with 2,214 markets and 225 pairs listed on at least two venues.</p>
+<h2 id="hourly"><span class="mod">02</span>Why everything is hourly</h2>
+<p>Venues quote funding over different intervals. Some settle every hour, others every eight. Comparing the raw numbers would be misleading. The terminal converts every venue to an hourly rate first, and the spread columns show the difference per hour and per 8 hours.</p>
+<figure class="pa-figure"><img src="/blog/img/funding-arb-2.webp" alt="The scanner table with long and short legs per token" width="1440" height="900" loading="lazy" decoding="async" /><figcaption>The scanner table with long and short legs per token</figcaption></figure>
+<h2 id="reading"><span class="mod">03</span>Reading a row</h2>
+<p>Each row is the best pair for one token. The long leg is the venue with the lowest funding, the short leg the venue with the highest. Tonight the top row was TURBO: long on Hyperliquid at −0.1239% per hour, short on BingX at −0.0488% per hour, a spread of 0.0751% per hour.</p>
+<p>Before taking any row seriously, look at the liquidity columns. TURBO's smaller leg had $222.9K open interest. The second row, USELESS, had only $6.1K. A spread on a thin market can disappear as soon as you try to put size on, and getting out can cost more than the spread pays.</p>
+<h2 id="risks"><span class="mod">04</span>What can go wrong</h2>
+<ul>
+<li>Funding changes every interval. A spread you see now may be gone in an hour.</li>
+<li>Fees on both legs, on entry and exit, eat into the difference. The net column subtracts them.</li>
+<li>Two venues means two margin accounts. A sharp move can liquidate one leg even if the pair is hedged overall.</li>
+<li>Venue risk: withdrawals, outages, and different contract specs.</li>
+</ul>
+<p>The simulator tab lets you put in size, fees and holding period to see the break-even. The JSON API is documented on the API Docs tab. Pro adds CSV export, the simulator and the full API.</p>
+<div class="inline-cta"><div><span class="t">FundingArb Terminal</span><span class="d">A practical guide to the FundingArb Terminal scanner: normalizing funding to an hourly rate, picking legs, and checking liquidity before trusting a spread.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer" data-cta="blog-end-funding-arb">Open FundingArb Terminal &nearr;</a><a class="hud-btn hud-btn-ghost" href="/blog/everything-we-built-at-stark-systems.html" data-cta="blog-end-roundup">All StaRK products &rarr;</a></div></div>
+<p class="disclaimer">Numbers in this post were read from the live site on Dec 31, 2026 (IST) and change over time. Informational only, not financial, legal or tax advice.</p>
+  </div>
+</div>
+</article>
+
+
+
+<section class="wrap sec" id="more" aria-labelledby="more-h">
+  <div class="sec-head">
+    <div><span class="kicker">MORE PLAYBOOKS</span><h2 id="more-h">Continue reading</h2></div>
+    <a class="sec-note" href="./" data-cta="all-playbooks" style="text-decoration:none">ALL PLAYBOOKS &rarr;</a>
+  </div>
+  <div class="next-grid">
+    <a class="next-card" href="everything-we-built-at-stark-systems.html" data-cta="next-roundup"><span class="k">Roundup</span><span class="h">Everything we&#x27;ve built at StaRK Systems, as of December 31, 2026</span></a>
+    <a class="next-card" href="stark-pro-pass-five-terminals.html" data-cta="next-pro-pass"><span class="k">Pro Pass</span><span class="h">StaRK Pro Pass: one key for five terminals</span></a>
+    <a class="next-card" href="polymarket-edge-scanner-order-books.html" data-cta="next-poly-edge"><span class="k">Polymarket</span><span class="h">Looking at Polymarket through the order book: the Edge Scanner</span></a>
+  </div>
+</section>
+
+<section class="wrap sec" id="contact" aria-labelledby="contact-h">
+  <div class="svc-contact">
+    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
+    <div>
+      <span class="kicker">NEXT STEP // TRY IT LIVE</span>
+      <h2 id="contact-h">Try FundingArb Terminal, or tell us what to build next.</h2>
+      <p>If something breaks or looks wrong, tell me.</p>
+      <div class="hud-cta-row" style="margin:20px 0 0">
+        <a class="hud-btn hud-btn-primary" href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer" data-cta="contact-funding-arb">Open FundingArb Terminal &nearr;</a>
+        <a class="hud-btn hud-btn-ghost" href="https://stark-funding-arb.pages.dev" target="_blank" rel="noopener noreferrer" data-cta="contact-fund">Open FundingArb Terminal &nearr;</a>
+      </div>
+    </div>
+    <div class="contact-list">
+      <a class="contact-item" href="https://stark-funding-arb.pages.dev/" target="_blank" rel="noopener noreferrer" data-cta="contact-list-product"><span><span class="lbl">FundingArb Terminal</span><br /><span class="val">stark-funding-arb.pages.dev/</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="./" data-cta="contact-list-blog"><span><span class="lbl">More build-in-public playbooks</span><br /><span class="val">stark-bot.com/blog</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+      <a class="contact-item" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer" data-cta="contact-list-x"><span><span class="lbl">Build in public on X</span><br /><span class="val">@StaRKCryptoBots</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="mailto:ceo@stark-bot.com?subject=Article%20feedback" data-cta="contact-list-email"><span><span class="lbl">Email</span><br /><span class="val">ceo@stark-bot.com</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="fbrand"><span class="brand-mark" aria-hidden="true">S//</span><span class="brand-text">StaRK <strong>Systems</strong></span></div>
+      <p>Build-in-public playbooks, done-for-you AI services and autonomous quant infrastructure.</p>
+      <p style="margin-top:6px">Not financial advice. $STARKBOT is not issued.</p>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="./">Blog</a>
+      <a href="../services/">Services</a>
+      <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a href="../desks/">Live Desks</a>
+      <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on X</a>
+      <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Telegram &middot; @Starkquantalerts_bot</a>
+      <a href="https://github.com/StaRKCrypto" target="_blank" rel="me noopener noreferrer">GitHub &middot; StaRKCrypto</a>
+      <a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a>
+    <a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms</a></nav>
+  </div>
+  <div class="fbottom"><span>STARK SYSTEMS // stark-bot.com/blog/fundingarb-terminal-eight-venues</span><span>&copy; <span data-copyright-year>2026</span><script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear()</script></span></div>
+</div></footer>
+
+<script>
+(function () {
+  var menu = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  if (menu && nav) {
+    var set = function (o) { nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); menu.textContent = o ? "Close" : "Menu"; };
+    menu.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  }
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture("blog_cta_click", { cta: a.getAttribute("data-cta"), page: location.pathname });
+      }
+    });
+  });
+})();
+</script>
+<link rel="stylesheet" href="../css/stark-flagship.css?v=f2" />
+<script src="../js/stark-flagship.js?v=f2" defer></script>
+</body>
+</html>

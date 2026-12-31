@@ -6,7 +6,189 @@
     <atom:link href="https://stark-bot.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Build-in-public playbooks from StaRK Systems: how we build crypto quant tools, AI voice agents and content pipelines, plus honest launch numbers.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 21:58:53 +0530</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 22:30:00 +0530</lastBuildDate>
+        <item>
+      <title>Everything we&#x27;ve built at StaRK Systems, as of December 31, 2026</title>
+      <link>https://stark-bot.com/blog/everything-we-built-at-stark-systems.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/everything-we-built-at-stark-systems.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>A roundup of every live StaRK Systems product as of Dec 31, 2026, grouped by what it does, with a link to a full write-up for each.</description>
+    </item>
+    <item>
+      <title>The free quant tools I keep open while I trade perps</title>
+      <link>https://stark-bot.com/blog/stark-free-tools-40-calculators-live-scanners.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/stark-free-tools-40-calculators-live-scanners.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>A builder&#x27;s walk through tools.stark-bot.com: 40+ browser calculators for perps, Polymarket and DeFi, plus five live scanners and the stark-quant package behind them.</description>
+    </item>
+    <item>
+      <title>stark-quant: the calculator math as a zero-dependency Python package</title>
+      <link>https://stark-bot.com/blog/stark-quant-python-package.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/stark-quant-python-package.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>stark-quant is a zero-dependency, typed Python package with the perp, funding, liquidation, Kelly and Polymarket formulas behind tools.stark-bot.com.</description>
+    </item>
+    <item>
+      <title>Letting Telegram watch funding and Polymarket for me</title>
+      <link>https://stark-bot.com/blog/stark-quant-telegram-alerts.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/stark-quant-telegram-alerts.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>What the StaRK Quant Telegram alerts bot watches, how often it scans, what the free tier includes and how Pro is activated.</description>
+    </item>
+    <item>
+      <title>Where perp PnL actually goes: a fee and funding audit with PerpLedger</title>
+      <link>https://stark-bot.com/blog/perpledger-perp-pnl-fee-audit.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/perpledger-perp-pnl-fee-audit.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>A walkthrough of PerpLedger, the local-first perp PnL and tax export tool, using a live 2026 fee audit of a public Hyperliquid whale wallet.</description>
+    </item>
+    <item>
+      <title>Reading crowding on Hyperliquid with WhalePulse</title>
+      <link>https://stark-bot.com/blog/whalepulse-hyperliquid-funding-radar.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/whalepulse-hyperliquid-funding-radar.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>How WhalePulse shows crowded Hyperliquid perps through funding and open interest, looks up whale positions, and generates a self-hosted alert script.</description>
+    </item>
+    <item>
+      <title>Watching Hyperliquid whales without refreshing Hypurrscan: WhaleMirror</title>
+      <link>https://stark-bot.com/blog/whalemirror-hyperliquid-whale-alerts.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/whalemirror-hyperliquid-whale-alerts.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>How WhaleMirror tracks Hyperliquid whale wallets live, diffs positions every 15 seconds, and sends alerts to Discord, Telegram or webhooks.</description>
+    </item>
+    <item>
+      <title>I fed ClauseGuard a nasty freelance contract. It found 24 problems.</title>
+      <link>https://stark-bot.com/blog/clauseguard-contract-red-flag-scanner.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/clauseguard-contract-red-flag-scanner.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>ClauseGuard scans freelance contracts and NDAs locally for 26 clause traps. A walkthrough using its sample risky freelance MSA, which scored 100/100 severe risk.</description>
+    </item>
+    <item>
+      <title>Blur is not enough: redacting screenshots with SafeShare</title>
+      <link>https://stark-bot.com/blog/safeshare-redact-screenshots-in-browser.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/safeshare-redact-screenshots-in-browser.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>How SafeShare redacts screenshots privately in the browser, why blackout is the default instead of blur, and what it found on its sample screenshot.</description>
+    </item>
+    <item>
+      <title>From a rambling voice note to a list of who does what: VoiceDrop</title>
+      <link>https://stark-bot.com/blog/voicedrop-voice-notes-to-action-items.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/voicedrop-voice-notes-to-action-items.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>VoiceDrop turns voice notes into a transcript, summary, decisions and action items. A walkthrough with its sample voice note.</description>
+    </item>
+    <item>
+      <title>Turning a messy client brief into a proposal with DealDeck</title>
+      <link>https://stark-bot.com/blog/dealdeck-agency-proposal-builder.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/dealdeck-agency-proposal-builder.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>DealDeck builds agency proposals from a rough brief, with a live preview and PDF export. A look at its sample $8,500 proposal.</description>
+    </item>
+    <item>
+      <title>What LaunchLoop checks before you launch, tested on our own WhaleMirror</title>
+      <link>https://stark-bot.com/blog/launchloop-launch-readiness-audit.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/launchloop-launch-readiness-audit.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>LaunchLoop audits a product URL for launch readiness. I ran it on whalemirror.stark-bot.com and it scored 74/100, flagging a missing og:image and twitter:card.</description>
+    </item>
+    <item>
+      <title>Making a 45-second market short from live movers with AlphaShorts</title>
+      <link>https://stark-bot.com/blog/alphashorts-vertical-video-studio.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/alphashorts-vertical-video-studio.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>How AlphaShorts turns live crypto movers, a URL or notes into a 30 to 60 second vertical video with captions, SRT and VTT export.</description>
+    </item>
+    <item>
+      <title>GapCover: parametric cover for weekend and earnings gaps, on Robinhood Chain testnet</title>
+      <link>https://stark-bot.com/blog/gapcover-testnet-stock-token-gap-cover.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/gapcover-testnet-stock-token-gap-cover.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>StaRK GapCover is parametric gap cover for Robinhood Stock Tokens, settled in USDG. It is live on Robinhood Chain testnet 46630 only. How the epochs, pricing and vault work.</description>
+    </item>
+    <item>
+      <title>A tour of Ink Terminal: pools, whale moves and wallet checks on Ink</title>
+      <link>https://stark-bot.com/blog/ink-terminal-launch-whale-wallet-radar.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/ink-terminal-launch-whale-wallet-radar.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>A user tour of Ink Terminal (InkPulse): the live pool radar, whale feed and wallet checker on Ink Mainnet, with tonight&#x27;s live numbers and the open JSON API.</description>
+    </item>
+    <item>
+      <title>Roast My Wallet reads a Hyperliquid account&#x27;s receipts out loud</title>
+      <link>https://stark-bot.com/blog/roast-my-wallet-hyperliquid.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/roast-my-wallet-hyperliquid.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>Roast My Wallet turns a Hyperliquid address&#x27;s live positions, fills and funding into a shareable roast card. A walkthrough with a public whale wallet.</description>
+    </item>
+    <item>
+      <title>Fresh wallets, big bets: how the Polymarket Fresh-Wallet Radar scores unusual trades</title>
+      <link>https://stark-bot.com/blog/polymarket-fresh-wallet-radar.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/polymarket-fresh-wallet-radar.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>How the Polymarket Fresh-Wallet Radar scores large trades from new wallets, with tonight&#x27;s live feed and an explanation of what a high score does and does not mean.</description>
+    </item>
+    <item>
+      <title>StaRK Arena puts three Hyperliquid whales next to three signal benchmarks</title>
+      <link>https://stark-bot.com/blog/stark-arena-ai-agents-vs-whales.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/stark-arena-ai-agents-vs-whales.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>StaRK Arena shows three real Hyperliquid whale accounts ranked by 24h perp return, next to three live StaRK signal benchmarks. How it is scored and tonight&#x27;s numbers.</description>
+    </item>
+    <item>
+      <title>Giving AI agents live market data: the StaRK Quant API and MCP server</title>
+      <link>https://stark-bot.com/blog/stark-quant-api-mcp-server.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/stark-quant-api-mcp-server.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>The StaRK Quant Data API and MCP server gives AI agents live Hyperliquid whale positions, cross-venue funding spreads and Polymarket data. Endpoints, MCP setup and tiers.</description>
+    </item>
+    <item>
+      <title>FundingArb Terminal now compares eight venues. Here&#x27;s how to read it.</title>
+      <link>https://stark-bot.com/blog/fundingarb-terminal-eight-venues.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/fundingarb-terminal-eight-venues.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>How to read the FundingArb Terminal: hourly-normalized funding across eight venues, long and short legs, open interest and volume checks, and the simulator.</description>
+    </item>
+    <item>
+      <title>StaRK Pro Pass: one key for five terminals</title>
+      <link>https://stark-bot.com/blog/stark-pro-pass-five-terminals.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/stark-pro-pass-five-terminals.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>StaRK Pro Pass unlocks Pro in five StaRK terminals with one license key. What is included, pricing, payment methods and how to activate.</description>
+    </item>
+    <item>
+      <title>Looking at Polymarket through the order book: the Edge Scanner</title>
+      <link>https://stark-bot.com/blog/polymarket-edge-scanner-order-books.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/polymarket-edge-scanner-order-books.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>How the Polymarket Edge Scanner uses live order books to show executable asks, spreads and multi-outcome mispricings, with tonight&#x27;s live scan.</description>
+    </item>
+    <item>
+      <title>Tracing where an Ink wallet came from with InkTrace</title>
+      <link>https://stark-bot.com/blog/inktrace-ink-wallet-forensics.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/inktrace-ink-wallet-forensics.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>InkTrace is an open-source wallet forensics tool for Ink Mainnet: first-funder tracing, deployer clusters, holdings and a reputation score. A walkthrough with a live whale wallet.</description>
+    </item>
+    <item>
+      <title>InkShield checks an Ink token&#x27;s bytecode before you touch it</title>
+      <link>https://stark-bot.com/blog/inkshield-ink-token-risk-scanner.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/inkshield-ink-token-risk-scanner.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>InkShield is an open-source token risk scanner for Ink Mainnet. How it reads bytecode, proxy slots, ownership and liquidity, with a live scan of the WIRED token.</description>
+    </item>
+    <item>
+      <title>Nosana Quant MCP: market snapshots turned into GPU research jobs</title>
+      <link>https://stark-bot.com/blog/nosana-quant-mcp-gpu-research.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/nosana-quant-mcp-gpu-research.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>Nosana Quant MCP is an open-source MCP server that combines live Hyperliquid and Polymarket data with Nosana GPU jobs. Pipeline, live feeds and how to run it.</description>
+    </item>
+    <item>
+      <title>10kx: a paper trading simulator for absurd leverage</title>
+      <link>https://stark-bot.com/blog/10kx-paper-trading-simulator.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/10kx-paper-trading-simulator.html</guid>
+      <pubDate>Thu, 31 Dec 2026 22:30:00 +0530</pubDate>
+      <description>10kx is a paper-trading simulator with up to 10000x leverage, fake funds and live prices. What it simulates, what the testnet version is, and why mainnet is locked.</description>
+    </item>
     <item>
       <title>A 20x BTC long, a 10x limit: how I built PerpLore</title>
       <link>https://stark-bot.com/blog/perplore-shared-memory-perp-journal.html</link>
