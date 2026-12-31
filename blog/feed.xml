@@ -6,7 +6,14 @@
     <atom:link href="https://stark-bot.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Build-in-public playbooks from StaRK Systems: how we build crypto quant tools, AI voice agents and content pipelines, plus honest launch numbers.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 31 Dec 2026 22:30:00 +0530</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 23:52:15 +0530</lastBuildDate>
+        <item>
+      <title>2026 Perp Wrapped: your Hyperliquid year in one card</title>
+      <link>https://stark-bot.com/blog/2026-perp-wrapped-hyperliquid.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/2026-perp-wrapped-hyperliquid.html</guid>
+      <pubDate>Thu, 31 Dec 2026 23:52:15 +0530</pubDate>
+      <description>A walkthrough of 2026 Perp Wrapped using a public Hyperliquid whale: realized PnL, fees, funding, top markets, and a shareable card.</description>
+    </item>
         <item>
       <title>Everything we&#x27;ve built at StaRK Systems, as of December 31, 2026</title>
       <link>https://stark-bot.com/blog/everything-we-built-at-stark-systems.html</link>
