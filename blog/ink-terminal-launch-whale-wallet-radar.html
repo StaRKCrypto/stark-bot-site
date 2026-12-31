@@ -69,7 +69,7 @@
     {
       "@type": "WebApplication",
       "name": "Ink Terminal",
-      "url": "https://stark-ink-terminal.pages.dev/"
+      "url": "https://ink.stark-bot.com/"
     }
   ]
 }
@@ -143,7 +143,7 @@ rdt('track', 'PageVisit');
     </ol>
   </nav>
   <div class="prose">
-<p class="lead">Ink is Kraken's L2, and like most newer chains it moves fast enough that a new pool can appear and fade before you hear about it. <a href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer">Ink Terminal</a>, also called InkPulse, reads Ink Mainnet (chain ID 57073) directly and shows what is happening now. I already wrote about <a href="/blog/ink-terminal-live-radar.html">how the backend fits inside Cloudflare's limits</a>. This post is about using it.</p>
+<p class="lead">Ink is Kraken's L2, and like most newer chains it moves fast enough that a new pool can appear and fade before you hear about it. <a href="https://ink.stark-bot.com/" target="_blank" rel="noopener noreferrer">Ink Terminal</a>, also called InkPulse, reads Ink Mainnet (chain ID 57073) directly and shows what is happening now. I already wrote about <a href="/blog/ink-terminal-live-radar.html">how the backend fits inside Cloudflare's limits</a>. This post is about using it.</p>
 <figure class="pa-figure"><img src="/blog/img/ink-terminal-1.webp" alt="Ink Terminal home with the network pulse panel" width="1440" height="900" loading="eager" decoding="async" /><figcaption>Ink Terminal home with the network pulse panel</figcaption></figure>
 <h2 id="pulse"><span class="mod">01</span>Network pulse</h2>
 <p>The top panel is a quick health check of the chain. At 9:54 PM IST it showed block 65,235,879, ETH at $1,598.01, about 35 transactions per block, 1 second blocks and gas at 0.0018 gwei. Below it: 387 pools indexed, 40 new pools in the feed over 24 hours, and 40 whale moves in the current window.</p>
@@ -156,9 +156,9 @@ rdt('track', 'PageVisit');
 <h2 id="wallet"><span class="mod">04</span>Wallet checker</h2>
 <p>Paste an address to see its ETH balance, transaction count, token holdings and recent activity, plus an activity score for the Ink ecosystem. Bad addresses return a clear error instead of an empty page.</p>
 <h2 id="api"><span class="mod">05</span>For builders</h2>
-<p>The feeds are open JSON: <code>/api/radar</code>, <code>/api/whales</code>, <code>/api/wallet</code> and <code>/api/stats</code>. They are documented at <a href="https://stark-ink-terminal.pages.dev/docs/integrations" target="_blank" rel="noopener noreferrer">stark-ink-terminal.pages.dev/docs/integrations</a>. If you are checking whether a token or wallet is risky rather than active, the sister tools <a href="/blog/inkshield-ink-token-risk-scanner.html">InkShield</a> and <a href="/blog/inktrace-ink-wallet-forensics.html">InkTrace</a> go deeper.</p>
+<p>The feeds are open JSON: <code>/api/radar</code>, <code>/api/whales</code>, <code>/api/wallet</code> and <code>/api/stats</code>. They are documented at <a href="https://ink.stark-bot.com/docs/integrations" target="_blank" rel="noopener noreferrer">ink.stark-bot.com/docs/integrations</a>. If you are checking whether a token or wallet is risky rather than active, the sister tools <a href="/blog/inkshield-ink-token-risk-scanner.html">InkShield</a> and <a href="/blog/inktrace-ink-wallet-forensics.html">InkTrace</a> go deeper.</p>
 <div class="inline-cta"><div><span class="t">Ink Terminal</span><span class="d">What each part of Ink Terminal (InkPulse) shows, with a live snapshot from tonight, and the JSON endpoints behind it.</span></div>
-<div class="btns"><a class="hud-btn hud-btn-primary" href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer" data-cta="blog-end-ink-terminal">Open Ink Terminal &nearr;</a><a class="hud-btn hud-btn-ghost" href="/blog/everything-we-built-at-stark-systems.html" data-cta="blog-end-roundup">All StaRK products &rarr;</a></div></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://ink.stark-bot.com/" target="_blank" rel="noopener noreferrer" data-cta="blog-end-ink-terminal">Open Ink Terminal &nearr;</a><a class="hud-btn hud-btn-ghost" href="/blog/everything-we-built-at-stark-systems.html" data-cta="blog-end-roundup">All StaRK products &rarr;</a></div></div>
 <p class="disclaimer">Numbers in this post were read from the live site on Dec 31, 2026 (IST) and change over time. Informational only, not financial, legal or tax advice.</p>
   </div>
 </div>
@@ -186,12 +186,12 @@ rdt('track', 'PageVisit');
       <h2 id="contact-h">Try Ink Terminal, or tell us what to build next.</h2>
       <p>If something breaks or looks wrong, tell me.</p>
       <div class="hud-cta-row" style="margin:20px 0 0">
-        <a class="hud-btn hud-btn-primary" href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer" data-cta="contact-ink-terminal">Open Ink Terminal &nearr;</a>
+        <a class="hud-btn hud-btn-primary" href="https://ink.stark-bot.com/" target="_blank" rel="noopener noreferrer" data-cta="contact-ink-terminal">Open Ink Terminal &nearr;</a>
         <a class="hud-btn hud-btn-ghost" href="https://stark-funding-arb.pages.dev" target="_blank" rel="noopener noreferrer" data-cta="contact-fund">Open FundingArb Terminal &nearr;</a>
       </div>
     </div>
     <div class="contact-list">
-      <a class="contact-item" href="https://stark-ink-terminal.pages.dev/" target="_blank" rel="noopener noreferrer" data-cta="contact-list-product"><span><span class="lbl">Ink Terminal</span><br /><span class="val">stark-ink-terminal.pages.dev/</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://ink.stark-bot.com/" target="_blank" rel="noopener noreferrer" data-cta="contact-list-product"><span><span class="lbl">Ink Terminal</span><br /><span class="val">ink.stark-bot.com/</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
       <a class="contact-item" href="./" data-cta="contact-list-blog"><span><span class="lbl">More build-in-public playbooks</span><br /><span class="val">stark-bot.com/blog</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
       <a class="contact-item" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer" data-cta="contact-list-x"><span><span class="lbl">Build in public on X</span><br /><span class="val">@StaRKCryptoBots</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
       <a class="contact-item" href="mailto:ceo@stark-bot.com?subject=Article%20feedback" data-cta="contact-list-email"><span><span class="lbl">Email</span><br /><span class="val">ceo@stark-bot.com</span></span><span class="go" aria-hidden="true">&rarr;</span></a>

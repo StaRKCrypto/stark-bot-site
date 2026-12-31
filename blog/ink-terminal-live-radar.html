@@ -69,7 +69,7 @@
     {
       "@type": "WebApplication",
       "name": "Ink Terminal",
-      "url": "https://stark-ink-terminal.pages.dev"
+      "url": "https://ink.stark-bot.com"
     }
   ]
 }
@@ -144,7 +144,7 @@ rdt('track', 'PageVisit');
     </ol>
   </nav>
   <div class="prose">
-<p class="lead">Ink Terminal (InkPulse) is live at <a href="https://stark-ink-terminal.pages.dev" target="_blank" rel="noopener noreferrer">https://stark-ink-terminal.pages.dev</a>. It reads Ink Mainnet (chain ID 57073) directly from the public RPC and shows three things: a pool radar across Ink DEXs and launchpads, a feed of large ETH and ERC-20 moves, and a wallet checker that scores how active an address is on Ink. There is no database and no sample dataset behind it. Every number on the page comes from chain reads made when the request arrives, with a short edge cache in front.</p>
+<p class="lead">Ink Terminal (InkPulse) is live at <a href="https://ink.stark-bot.com" target="_blank" rel="noopener noreferrer">https://ink.stark-bot.com</a>. It reads Ink Mainnet (chain ID 57073) directly from the public RPC and shows three things: a pool radar across Ink DEXs and launchpads, a feed of large ETH and ERC-20 moves, and a wallet checker that scores how active an address is on Ink. There is no database and no sample dataset behind it. Every number on the page comes from chain reads made when the request arrives, with a short edge cache in front.</p>
 <p>This is a write-up of how the backend fits into a Cloudflare Pages Function, and what broke along the way.</p>
 <h2 id="the-constraint"><span class="mod">01</span>The constraint</h2>
 <p>Cloudflare Workers on the free plan allow 50 outbound subrequests per invocation. A naive on-chain radar blows through that quickly. If you scan a day of pool events, resolve a few hundred token symbols, and look up prices, one <code>fetch</code> per call adds up fast.</p>
@@ -179,7 +179,7 @@ rdt('track', 'PageVisit');
 <p><code>/api/wallet?address=0x...</code> returns the ETH balance, transaction count, token holdings and recent activity for one address, plus an ecosystem activity score. The Transfer log windows for the address are sent as one JSON-RPC batch, and balances are read through Multicall3. A missing or malformed address returns HTTP 400 with an explanation.</p>
 <p>Both endpoints, and the radar, sit behind the Workers Cache API with short TTLs (20 seconds for the radar, 15 for whales and wallets). Repeated views within that window are served from cache and make no upstream calls.</p>
 <h2 id="integration-endpoints"><span class="mod">06</span>Integration endpoints</h2>
-<p>Following the point that launchpads on Ink should publish an integrations page, the API is documented at <a href="https://stark-ink-terminal.pages.dev/docs/integrations" target="_blank" rel="noopener noreferrer">https://stark-ink-terminal.pages.dev/docs/integrations</a>:</p>
+<p>Following the point that launchpads on Ink should publish an integrations page, the API is documented at <a href="https://ink.stark-bot.com/docs/integrations" target="_blank" rel="noopener noreferrer">https://ink.stark-bot.com/docs/integrations</a>:</p>
 <ul>
 <li><code>GET /api/radar</code>: trending, newest and top-liquidity Ink pools with price, volume, liquidity, age and links.</li>
 <li><code>GET /api/whales</code>: large ETH and ERC-20 moves from recent Ink blocks, with USD value, from/to and transaction hash.</li>
@@ -189,10 +189,10 @@ rdt('track', 'PageVisit');
 <h2 id="what-the-production-checks-caught"><span class="mod">07</span>What the production checks caught</h2>
 <p>The first deployment worked in local testing and failed under cold production requests. <code>/api/radar</code> hit the 50-subrequest cap. The fix was to batch log queries, move metadata reads to Multicall3, and stop retrying unpriced tokens. After that, repeated cold calls to the radar, whale feed and wallet checker returned HTTP 200 with live Ink data.</p>
 <p>The lesson is not specific to Ink. If a Worker reads from a chain, count subrequests as a budget from the start, and treat JSON-RPC batching and Multicall3 as the two main ways to stay inside it.</p>
-<p>Ink Terminal: <a href="https://stark-ink-terminal.pages.dev" target="_blank" rel="noopener noreferrer">https://stark-ink-terminal.pages.dev</a> Built by StaRK Systems.</p>
+<p>Ink Terminal: <a href="https://ink.stark-bot.com" target="_blank" rel="noopener noreferrer">https://ink.stark-bot.com</a> Built by StaRK Systems.</p>
 <figure style="margin:28px 0"><img src="img/ink-terminal-og.png" alt="Ink Terminal live pool radar on Ink Mainnet" width="1200" height="630" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.08)" /></figure>
 <div class="inline-cta"><div><span class="t">Ink Terminal is live</span><span class="d">Live pool radar, whale feed and wallet checker on Ink Mainnet. No sign-up.</span></div>
-<div class="btns"><a class="hud-btn hud-btn-primary" href="https://stark-ink-terminal.pages.dev" target="_blank" rel="noopener noreferrer" data-cta="blog-end-ink">Open Ink Terminal &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-home">All StaRK apps &nearr;</a></div></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://ink.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-ink">Open Ink Terminal &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="blog-end-home">All StaRK apps &nearr;</a></div></div>
 <p class="disclaimer">Ink Terminal shows on-chain data only and is not financial advice.</p>
   </div>
 </div>
@@ -218,12 +218,12 @@ rdt('track', 'PageVisit');
       <h2 id="contact-h">Open Ink Terminal, or tell us what to build next.</h2>
       <p>Live pool radar, whale feed and wallet checker on Ink Mainnet. No sign-up. If something breaks or looks wrong, tell me.</p>
       <div class="hud-cta-row" style="margin:20px 0 0">
-        <a class="hud-btn hud-btn-primary" href="https://stark-ink-terminal.pages.dev" target="_blank" rel="noopener noreferrer" data-cta="contact-ink">Open Ink Terminal &nearr;</a>
+        <a class="hud-btn hud-btn-primary" href="https://ink.stark-bot.com" target="_blank" rel="noopener noreferrer" data-cta="contact-ink">Open Ink Terminal &nearr;</a>
         <a class="hud-btn hud-btn-ghost" href="https://stark-funding-arb.pages.dev" target="_blank" rel="noopener noreferrer" data-cta="contact-fund">Open FundingArb Terminal &nearr;</a>
       </div>
     </div>
     <div class="contact-list">
-      <a class="contact-item" href="https://stark-ink-terminal.pages.dev/docs/integrations" target="_blank" rel="noopener noreferrer" data-cta="contact-list-docs"><span><span class="lbl">Ink Terminal API docs</span><br /><span class="val">stark-ink-terminal.pages.dev/docs/integrations</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://ink.stark-bot.com/docs/integrations" target="_blank" rel="noopener noreferrer" data-cta="contact-list-docs"><span><span class="lbl">Ink Terminal API docs</span><br /><span class="val">ink.stark-bot.com/docs/integrations</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
       <a class="contact-item" href="./" data-cta="contact-list-blog"><span><span class="lbl">More build-in-public playbooks</span><br /><span class="val">stark-bot.com/blog</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
       <a class="contact-item" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer" data-cta="contact-list-x"><span><span class="lbl">Build in public on X</span><br /><span class="val">@StaRKCryptoBots</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
       <a class="contact-item" href="mailto:ceo@stark-bot.com?subject=Ink%20Terminal%20feedback" data-cta="contact-list-email"><span><span class="lbl">Email</span><br /><span class="val">ceo@stark-bot.com</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
