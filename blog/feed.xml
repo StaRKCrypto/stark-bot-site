@@ -6,7 +6,14 @@
     <atom:link href="https://stark-bot.com/blog/feed.xml" rel="self" type="application/rss+xml" />
     <description>Build-in-public playbooks from StaRK Systems: how we build crypto quant tools, AI voice agents and content pipelines, plus honest launch numbers.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 28 Dec 2026 11:30:00 +0530</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 21:58:53 +0530</lastBuildDate>
+    <item>
+      <title>A 20x BTC long, a 10x limit: how I built PerpLore</title>
+      <link>https://stark-bot.com/blog/perplore-shared-memory-perp-journal.html</link>
+      <guid isPermaLink="true">https://stark-bot.com/blog/perplore-shared-memory-perp-journal.html</guid>
+      <pubDate>Thu, 31 Dec 2026 21:58:53 +0530</pubDate>
+      <description>How three AI agents in PerpLore share Meko memory to review perp trades, and how you can check the evidence behind every review. Open source, read-only, and live now.</description>
+    </item>
     <item>
       <title>The $49M Hyperliquid Fee Leak Board: 86 Whale Accounts, Ranked by Taker Fees + Funding Paid</title>
       <link>https://stark-bot.com/blog/hyperliquid-fee-leak-board.html</link>

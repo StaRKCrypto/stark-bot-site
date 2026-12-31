@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A 20x BTC long, a 10x limit: how I built PerpLore &middot; StaRK Systems</title>
+<meta name="description" content="How three AI agents in PerpLore share Meko memory to review perp trades, and how you can check the evidence behind every review. Open source, read-only, and live now." />
+<link rel="canonical" href="https://stark-bot.com/blog/perplore-shared-memory-perp-journal.html" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#04070d" />
+<meta name="color-scheme" content="dark" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-31T21:58:53+05:30" />
+<meta property="article:tag" content="launch" />
+<meta name="keywords" content="PerpLore, perp trading journal, Hyperliquid, OKX, Meko, AI agents, shared memory, ContextCon, Sarvam" />
+<meta property="og:site_name" content="StaRK Systems" />
+<meta property="og:url" content="https://stark-bot.com/blog/perplore-shared-memory-perp-journal.html" />
+<meta property="og:title" content="A 20x BTC long, a 10x limit: how I built PerpLore" />
+<meta property="og:description" content="How three AI agents in PerpLore share Meko memory to review perp trades, and how you can check the evidence behind every review. Open source, read-only, and live now." />
+<meta property="og:image" content="https://stark-bot.com/blog/img/perplore-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="PerpLore, a read-only perp journal where three AI agents share memory" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@StaRKCryptoBots" />
+<meta name="twitter:title" content="A 20x BTC long, a 10x limit: how I built PerpLore" />
+<meta name="twitter:description" content="How three AI agents in PerpLore share Meko memory to review perp trades, and how you can check the evidence behind every review. Open source, read-only, and live now." />
+<meta name="twitter:image" content="https://stark-bot.com/blog/img/perplore-og.png" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../css/hud.css?v=20261222a" />
+<link rel="stylesheet" href="../css/services.css?v=20261222a" />
+<link rel="stylesheet" href="../css/blog.css?v=20261222a" />
+<script src="../config.js?v=20261220a"></script>
+<!-- PostHog analytics (project 831944, same as tools.stark-bot.com) -->
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing opt_out_capturing_by_default clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_xBPqjxfzT9GqtBUbqT6RP4x4CnHjtchBtakK9Nvfugq3", {
+    api_host: "https://us.i.posthog.com",
+    person_profiles: "identified_only",
+    capture_pageview: true
+  });
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "A 20x BTC long, a 10x limit: how I built PerpLore",
+  "description": "How three AI agents in PerpLore share Meko memory to review perp trades, and how you can check the evidence behind every review. Open source, read-only, and live now.",
+  "url": "https://stark-bot.com/blog/perplore-shared-memory-perp-journal.html",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://stark-bot.com/blog/perplore-shared-memory-perp-journal.html"
+  },
+  "datePublished": "2026-12-31T21:58:53+05:30",
+  "dateModified": "2026-12-31T21:58:53+05:30",
+  "image": [
+    "https://stark-bot.com/blog/img/perplore-og.png",
+    "https://stark-bot.com/blog/img/perplore-review.jpg"
+  ],
+  "inLanguage": "en",
+  "keywords": "PerpLore, perp trading journal, Hyperliquid, Meko, AI agents, ContextCon",
+  "author": {
+    "@type": "Person",
+    "name": "Avnish Patel",
+    "url": "https://stark-bot.com/me/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StaRK Systems",
+    "url": "https://stark-bot.com/"
+  },
+  "about": {
+    "@type": "WebApplication",
+    "name": "PerpLore",
+    "url": "https://perplore.stark-bot.com/"
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9573300122898632" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18659585424"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18659585424');
+  gtag('event', 'conversion', {
+    'send_to': 'AW-18659585424/PsxQCMSRyNUdEM-ElcFF',
+    'value': 1.0,
+    'currency': 'INR'
+  });
+</script>
+<!-- Reddit Pixel -->
+<script>
+!function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);
+rdt('init','a2_k93cp228kldz');
+rdt('track', 'PageVisit');
+</script>
+<!-- End Reddit Pixel -->
+<style>
+.pl-figure{margin:30px 0}.pl-figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid rgba(255,255,255,.12)}
+.pl-figure figcaption{margin-top:10px;font-size:.85rem;line-height:1.5;color:#a1a1aa}
+.pl-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+@media(max-width:720px){.post-hero h1{overflow-wrap:break-word}.pl-figure{margin:22px 0}}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="../" id="logo" aria-label="StaRK Systems home">
+      <span class="brand-mark" aria-hidden="true">S//</span>
+      <span class="brand-text">StaRK <strong>Systems</strong></span>
+    </a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Primary">
+      <a class="nav-link" href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a class="nav-link" href="https://tools.stark-bot.com/launch" target="_blank" rel="noopener noreferrer">Launch Board</a>
+      <a class="nav-link" href="../desks/">Desks</a>
+      <a class="nav-link" href="../services/">Services</a>
+      <a class="nav-link current" href="./" aria-current="page">Blog</a>
+      <a class="btn-outline" href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots &nearr;</a>
+    </nav>
+  </div>
+</header>
+
+<article>
+<header class="wrap post-hero">
+  <div class="crumbs"><a href="../">Home</a> <span aria-hidden="true">//</span> <a href="./">Blog</a> <span aria-hidden="true">//</span> Launch</div>
+  <div class="hud-eyebrow"><span class="hud-live-dot" aria-hidden="true"></span>LAUNCH <span class="hud-sep">//</span> PERPLORE <span class="hud-sep">//</span> BUILT FOR CONTEXTCON</div>
+  <h1 style="margin-top:16px">A 20x BTC long, a 10x limit: how I built PerpLore</h1>
+  <p class="deck">PerpLore is a read-only perp journal where Scout, Journal and Coach share memory. Here's how they split the work and what they leave behind for you to check.</p>
+  <div class="post-meta"><span>By <b>Avnish &middot; StaRK Systems</b></span><span><time datetime="2026-12-31">Dec 31, 2026</time></span><span><b>5 min</b> read</span><span>Launch</span></div>
+  <div class="pl-hero-actions"><a class="hud-btn hud-btn-primary" href="https://perplore.stark-bot.com/">Open PerpLore &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://github.com/StaRKCrypto/perplore">View source on GitHub &nearr;</a></div>
+</header>
+
+<div class="wrap article-layout">
+  <nav class="toc" aria-label="On this page">
+    <span class="toc-h">On this page</span>
+    <ol><li><a href="#why-i-built-another-trading-journal">Why I built another trading journal</a></li><li><a href="#how-scout-journal-and-coach-share-memory">How Scout, Journal and Coach share memory</a></li><li><a href="#the-show-your-work-trail">The Show Your Work trail</a></li><li><a href="#remembering-across-sessions-without-sending-everything">Remembering across sessions without sending everything</a></li><li><a href="#how-it-s-built">How it&#x27;s built</a></li><li><a href="#try-perplore">Try PerpLore</a></li></ol>
+  </nav>
+  <div class="prose">
+<p class="lead">On December 31 I ran a <a href="https://perplore.stark-bot.com/">PerpLore</a> review on a public Hyperliquid account. The question was about the account's overall exposure and trading costs, and I'd selected SOL as the market. The account had no SOL position. It did have a 20x BTC long, about $20,198 in size.</p>
+<p>One of the saved trading rules was to keep positions at or below 10x leverage. PerpLore flagged the BTC long, showed the rule it used, and added two more findings: the account had paid $900.99 in fees, and it had re-entered five times within 15 minutes of losing more than $25. The account's realized result over that window was -$1,996.50 after fees and funding.</p>
+<p>That's the kind of thing I wanted a journal to catch. If you only look at the coin you searched for, or start every conversation with an AI by retyping your rules, it's easy to miss.</p>
+<h2 id="why-i-built-another-trading-journal"><span class="mod">01</span>Why I built another trading journal</h2>
+<p>Perp trades have costs spread across a lot of fills. Fees and funding payments add up, and jumping back in right after a loss can turn one bad trade into several. Most of that information is already public for a Hyperliquid account, but reading through hundreds of fills is tedious.</p>
+<p>Asking a chat assistant helps for one session. The next session starts over unless you give it the same context again, and you often can't tell which numbers or rules it used for its answer.</p>
+<p>I built PerpLore for ContextCon's Challenge 07, "Show Your Work". It's a read-only perpetual futures journal where three agents, Scout, Journal and Coach, share memory through <a href="https://mekodata.ai">Meko</a>. It reads public Hyperliquid accounts, or CSV trade files exported from Hyperliquid, Lighter, Nado or dYdX. You don't connect a wallet or sign anything, and it can't place orders.</p>
+<figure class="pl-figure"><a href="/blog/img/perplore-review.webp"><img src="/blog/img/perplore-review.webp" alt="PerpLore showing a saved review of a 20x BTC long, alongside the account snapshot from that review" width="2160" height="1500" loading="eager" decoding="async" /></a><figcaption>PerpLore showing a saved review of a 20x BTC long, alongside the account snapshot from that review</figcaption></figure>
+<h2 id="how-scout-journal-and-coach-share-memory"><span class="mod">02</span>How Scout, Journal and Coach share memory</h2>
+<p>The three agents run in order. Each one reads from and writes to the same Meko datapack, and each memory records which agent wrote it, which run it belongs to, and when.</p>
+<ul><li><strong>Scout</strong> pulls Hyperliquid prices, funding, open interest and large trades, and compares funding on Hyperliquid and OKX. It also brings in related Polymarket markets. Scout compares what it sees with earlier market observations and updates those memories when things change.</li><li><strong>Journal</strong> does the accounting in code: gross realized PnL, fees, funding, net PnL, leverage on open positions, and quick re-entries after losses. It saves the trader's rules and any recurring behavior it finds.</li><li><strong>Coach</strong> takes the live market data, Journal's calculations and the memories retrieved from Meko, then gives one of four verdicts: within rules, watch, conflicts with rules, or insufficient data.</li></ul>
+<p>The agents use Sarvam 105B for their written analysis. The PnL calculations themselves are deterministic, so the model isn't doing the arithmetic.</p>
+<p>All three agents load their context through Meko's hybrid search, which returns relevant memories together with passages from a knowledge base. I uploaded one reference document there about perp funding, fees and re-entry behavior. The agents don't need to pass around a copy of the entire history. When you come back in a new session, the saved rules and market observations are still there.</p>
+<p>In that December 31 review, I included the leverage limit as a rule. Journal saved it to Meko, and Coach cited Journal's memory in its first finding. Later reviews can retrieve that same rule without anyone typing it again.</p>
+<figure class="pl-figure"><a href="/blog/img/perplore-memory-graph.webp"><img src="/blog/img/perplore-memory-graph.webp" alt="PerpLore memory graph with the six memories involved in a review and a selected Journal memory" width="867" height="1055" loading="lazy" decoding="async" /></a><figcaption>PerpLore memory graph with the six memories involved in a review and a selected Journal memory</figcaption></figure>
+<h2 id="the-show-your-work-trail"><span class="mod">03</span>The Show Your Work trail</h2>
+<p>Every completed review is saved in Meko as a decision trace and a downloadable Markdown audit report. Open a saved review and you'll see:</p>
+<ul><li>Coach's verdict and a short explanation of why it reached it.</li><li>Each finding, with the memory IDs and metrics Coach cited.</li><li>Separate Scout, Journal and Coach entries. Expand one to see that agent's reasoning, plan and any memories it wrote or updated.</li><li>The account as it looked when the review ran.</li></ul>
+<p>The shared memory graph shows up to six of those memories. Click a node to read the actual text. Yellow nodes are memories the review retrieved; green ones are memories it wrote or updated.</p>
+<p>You can pause a review before Coach runs by ticking the checkpoint option. Scout and Journal save their work, and resuming picks up from that checkpoint instead of running those two agents again.</p>
+<p>The model can still write an awkward or incomplete explanation, which is another reason to keep the underlying numbers visible. In the review above, for example, the second finding describes the account's closing result a little loosely. The saved accounting data shows the actual breakdown: -$1,082.50 gross realized PnL, $900.99 in fees and -$13.01 in funding.</p>
+<h2 id="remembering-across-sessions-without-sending-everything"><span class="mod">04</span>Remembering across sessions without sending everything</h2>
+<p>Over several sessions, Meko accumulates market snapshots, trading rules, notes about behavior and conclusions from earlier reviews. The Memory tab lets you search those entries and filter them by agent.</p>
+<figure class="pl-figure"><a href="/blog/img/perplore-memory.webp"><img src="/blog/img/perplore-memory.webp" alt="PerpLore Memory tab listing 57 shared memories written by Scout, Journal and Coach" width="2160" height="1500" loading="lazy" decoding="async" /></a><figcaption>PerpLore Memory tab listing 57 shared memories written by Scout, Journal and Coach</figcaption></figure>
+<p>PerpLore retrieves a smaller set of relevant memories for each review rather than putting the whole history into the prompt. The Traces tab has a comparison that runs the same live inputs with and without Meko memory. In one earlier test on December 31, five retrieved memories took about 189 context tokens, compared with about 1,936 tokens for the full history of 49 memories. That's a single test, so the ratio will vary with the review.</p>
+<h2 id="how-it-s-built"><span class="mod">05</span>How it's built</h2>
+<p>The frontend is React and TypeScript. The API runs as a Hono app in Cloudflare Pages Functions and talks to Meko over MCP and REST. The live deployment gets market data from Hyperliquid and OKX.</p>
+<p>A few rough spots showed up when I clicked through it before launch. Opening a saved review used to leave whichever account was already loaded in the left panel, even if the review was about a different account. Saved reviews also didn't restore the audit report download button on the review itself. Both are fixed now: opening a saved review restores the account snapshot and the report.</p>
+<p>The code is MIT licensed and on <a href="https://github.com/StaRKCrypto/perplore">GitHub</a>.</p>
+<h2 id="try-perplore"><span class="mod">06</span>Try PerpLore</h2>
+<ol><li>Open <a href="https://perplore.stark-bot.com/">perplore.stark-bot.com</a>. No sign-up is needed.</li><li>Start by opening one of the recent saved reviews. That doesn't use up a new review.</li><li>To run your own, pick one of the listed Hyperliquid traders, paste a public 0x address, or upload a CSV.</li><li>Choose a market, edit the question if you like, and optionally add a rule such as "Keep all positions at or below 10x leverage".</li><li>Run the review, then expand each agent's entry or download the audit report.</li></ol>
+<p>The hosted version is a shared public demo. Reviews, account details and rules added there are visible to other visitors, so don't enter anything private. Uploaded CSV files are parsed in your browser first, but running a review sends the parsed summary to the server and saves the review. For a private journal, run your own deployment with your own Meko and model API keys; the <a href="https://github.com/StaRKCrypto/perplore#local-setup--deployment">README</a> has the setup steps.</p>
+<p>If you'd rather watch first, there's a <a href="https://github.com/StaRKCrypto/perplore/releases/download/v1.0-contextcon/perplore-demo.mp4">2 minute 50 second demo recorded from the live app</a>.</p>
+<p>PerpLore is for researching and journaling trades, not financial advice.</p>
+<div class="inline-cta"><div><span class="t">Try PerpLore</span><span class="d">Open a saved review or check a public Hyperliquid account. No wallet connection needed.</span></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://perplore.stark-bot.com/">Open PerpLore &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://github.com/StaRKCrypto/perplore">GitHub (MIT) &nearr;</a></div></div>
+  </div>
+</div>
+</article>
+
+
+
+<section class="wrap sec" id="more" aria-labelledby="more-h">
+  <div class="sec-head">
+    <div><span class="kicker">MORE PLAYBOOKS</span><h2 id="more-h">Continue reading</h2></div>
+    <a class="sec-note" href="./" style="text-decoration:none">ALL PLAYBOOKS &rarr;</a>
+  </div>
+  <div class="next-grid">
+    <a class="next-card" href="ink-terminal-live-radar.html"><span class="k">Launch &middot; 5 min read</span><span class="h">Building a live Ink Mainnet radar on Cloudflare Pages, inside the Workers subrequest limit</span></a>
+    <a class="next-card" href="local-first-pro-tools-launch.html"><span class="k">Launch</span><span class="h">I Built 4 Local-First Pro Tools: PerpLedger, WhalePulse, DealDeck &amp; ClauseGuard</span></a>
+  </div>
+</section>
+
+<section class="wrap sec" id="contact" aria-labelledby="contact-h">
+  <div class="svc-contact">
+    <span class="hud-c-tl" aria-hidden="true"></span><span class="hud-c-br" aria-hidden="true"></span>
+    <div>
+      <span class="kicker">NEXT STEP // TRY IT LIVE</span>
+      <h2 id="contact-h">See what the agents remember about a trade.</h2>
+      <p>Browse the saved reviews, or run a new one on a public account. If something looks wrong, open an issue on GitHub.</p>
+      <div class="hud-cta-row" style="margin:20px 0 0">
+        <a class="hud-btn hud-btn-primary" href="https://perplore.stark-bot.com/">Open PerpLore &nearr;</a>
+        <a class="hud-btn hud-btn-ghost" href="/apps/">More StaRK apps &rarr;</a>
+      </div>
+    </div>
+    <div class="contact-list">
+      <a class="contact-item" href="https://perplore.stark-bot.com/"><span><span class="lbl">PerpLore</span><br /><span class="val">perplore.stark-bot.com</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://github.com/StaRKCrypto/perplore"><span><span class="lbl">Source code</span><br /><span class="val">github.com/StaRKCrypto/perplore</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="fbrand"><span class="brand-mark" aria-hidden="true">S//</span><span class="brand-text">StaRK <strong>Systems</strong></span></div>
+      <p>Build-in-public playbooks, done-for-you AI services and autonomous quant infrastructure.</p>
+      <p style="margin-top:6px">Not financial advice. $STARKBOT is not issued.</p>
+    </div>
+    <nav class="flinks" aria-label="Footer">
+      <a href="../">Home</a>
+      <a href="./">Blog</a>
+      <a href="../services/">Services</a>
+      <a href="https://tools.stark-bot.com/" target="_blank" rel="noopener noreferrer">Tools Hub</a>
+      <a href="https://tools.stark-bot.com/#live-scanners" target="_blank" rel="noopener noreferrer">Live Scanners</a>
+      <a href="https://tools.stark-bot.com/telegram-alerts" target="_blank" rel="noopener noreferrer">Telegram Alerts</a>
+      <a href="../desks/">Live Desks</a>
+      <a href="https://x.com/StaRKCryptoBots" target="_blank" rel="me noopener noreferrer">@StaRKCryptoBots on X</a>
+      <a href="https://t.me/Starkquantalerts_bot" target="_blank" rel="noopener noreferrer">Telegram &middot; @Starkquantalerts_bot</a>
+      <a href="https://github.com/StaRKCrypto" target="_blank" rel="me noopener noreferrer">GitHub &middot; StaRKCrypto</a>
+      <a href="mailto:ceo@stark-bot.com">ceo@stark-bot.com</a>
+    <a href="../about/">About</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms</a></nav>
+  </div>
+  <div class="fbottom"><span>STARK SYSTEMS // stark-bot.com/blog/perplore-shared-memory-perp-journal</span><span>&copy; <span data-copyright-year>2026</span><script>document.currentScript.previousElementSibling.textContent=new Date().getFullYear()</script></span></div>
+</div></footer>
+
+<script>
+(function () {
+  var menu = document.getElementById("menu-btn"), nav = document.getElementById("nav");
+  if (menu && nav) {
+    var set = function (o) { nav.classList.toggle("open", o); menu.setAttribute("aria-expanded", o ? "true" : "false"); menu.textContent = o ? "Close" : "Menu"; };
+    menu.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") set(false); });
+  }
+  document.querySelectorAll("[data-cta]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (window.posthog && typeof window.posthog.capture === "function") {
+        window.posthog.capture("blog_cta_click", { cta: a.getAttribute("data-cta"), page: location.pathname });
+      }
+    });
+  });
+})();
+</script>
+<link rel="stylesheet" href="../css/stark-flagship.css?v=f2" />
+<script src="../js/stark-flagship.js?v=f2" defer></script>
+</body>
+</html>
