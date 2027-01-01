@@ -75,7 +75,7 @@
   "about": {
     "@type": "WebApplication",
     "name": "PerpLore",
-    "url": "https://perplore.stark-bot.com/"
+    "url": "https://tools.stark-bot.com/perplore/"
   }
 }
 </script>
@@ -159,7 +159,7 @@ rdt('track', 'PageVisit');
   <h1 style="margin-top:16px">A 20x BTC long, a 10x limit: how I built PerpLore</h1>
   <p class="deck">PerpLore is a read-only perp journal where Scout, Journal and Coach share memory. Here's how they split the work and what they leave behind for you to check.</p>
   <div class="post-meta"><span>By <b>Avnish &middot; StaRK Systems</b></span><span><time datetime="2026-12-31">Dec 31, 2026</time></span><span><b>5 min</b> read</span><span>Launch</span></div>
-  <div class="pl-hero-actions"><a class="hud-btn hud-btn-primary" href="https://perplore.stark-bot.com/">Open PerpLore &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://github.com/StaRKCrypto/perplore">View source on GitHub &nearr;</a></div>
+  <div class="pl-hero-actions"><a class="hud-btn hud-btn-primary" href="https://tools.stark-bot.com/perplore/">Open PerpLore &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://github.com/StaRKCrypto/perplore">View source on GitHub &nearr;</a></div>
 </header>
 
 <div class="wrap article-layout">
@@ -168,7 +168,7 @@ rdt('track', 'PageVisit');
     <ol><li><a href="#why-i-built-another-trading-journal">Why I built another trading journal</a></li><li><a href="#how-scout-journal-and-coach-share-memory">How Scout, Journal and Coach share memory</a></li><li><a href="#the-show-your-work-trail">The Show Your Work trail</a></li><li><a href="#remembering-across-sessions-without-sending-everything">Remembering across sessions without sending everything</a></li><li><a href="#how-it-s-built">How it&#x27;s built</a></li><li><a href="#try-perplore">Try PerpLore</a></li></ol>
   </nav>
   <div class="prose">
-<p class="lead">On December 31 I ran a <a href="https://perplore.stark-bot.com/">PerpLore</a> review on a public Hyperliquid account. The question was about the account's overall exposure and trading costs, and I'd selected SOL as the market. The account had no SOL position. It did have a 20x BTC long, about $20,198 in size.</p>
+<p class="lead">On December 31 I ran a <a href="https://tools.stark-bot.com/perplore/">PerpLore</a> review on a public Hyperliquid account. The question was about the account's overall exposure and trading costs, and I'd selected SOL as the market. The account had no SOL position. It did have a 20x BTC long, about $20,198 in size.</p>
 <p>One of the saved trading rules was to keep positions at or below 10x leverage. PerpLore flagged the BTC long, showed the rule it used, and added two more findings: the account had paid $900.99 in fees, and it had re-entered five times within 15 minutes of losing more than $25. The account's realized result over that window was -$1,996.50 after fees and funding.</p>
 <p>That's the kind of thing I wanted a journal to catch. If you only look at the coin you searched for, or start every conversation with an AI by retyping your rules, it's easy to miss.</p>
 <h2 id="why-i-built-another-trading-journal"><span class="mod">01</span>Why I built another trading journal</h2>
@@ -198,12 +198,12 @@ rdt('track', 'PageVisit');
 <p>A few rough spots showed up when I clicked through it before launch. Opening a saved review used to leave whichever account was already loaded in the left panel, even if the review was about a different account. Saved reviews also didn't restore the audit report download button on the review itself. Both are fixed now: opening a saved review restores the account snapshot and the report.</p>
 <p>The code is MIT licensed and on <a href="https://github.com/StaRKCrypto/perplore">GitHub</a>.</p>
 <h2 id="try-perplore"><span class="mod">06</span>Try PerpLore</h2>
-<ol><li>Open <a href="https://perplore.stark-bot.com/">perplore.stark-bot.com</a>. No sign-up is needed.</li><li>Start by opening one of the recent saved reviews. That doesn't use up a new review.</li><li>To run your own, pick one of the listed Hyperliquid traders, paste a public 0x address, or upload a CSV.</li><li>Choose a market, edit the question if you like, and optionally add a rule such as "Keep all positions at or below 10x leverage".</li><li>Run the review, then expand each agent's entry or download the audit report.</li></ol>
+<ol><li>Open <a href="https://tools.stark-bot.com/perplore/">perplore.stark-bot.com</a>. No sign-up is needed.</li><li>Start by opening one of the recent saved reviews. That doesn't use up a new review.</li><li>To run your own, pick one of the listed Hyperliquid traders, paste a public 0x address, or upload a CSV.</li><li>Choose a market, edit the question if you like, and optionally add a rule such as "Keep all positions at or below 10x leverage".</li><li>Run the review, then expand each agent's entry or download the audit report.</li></ol>
 <p>The hosted version is a shared public demo. Reviews, account details and rules added there are visible to other visitors, so don't enter anything private. Uploaded CSV files are parsed in your browser first, but running a review sends the parsed summary to the server and saves the review. For a private journal, run your own deployment with your own Meko and model API keys; the <a href="https://github.com/StaRKCrypto/perplore#local-setup--deployment">README</a> has the setup steps.</p>
 <p>If you'd rather watch first, there's a <a href="https://github.com/StaRKCrypto/perplore/releases/download/v1.0-contextcon/perplore-demo.mp4">2 minute 50 second demo recorded from the live app</a>.</p>
 <p>PerpLore is for researching and journaling trades, not financial advice.</p>
 <div class="inline-cta"><div><span class="t">Try PerpLore</span><span class="d">Open a saved review or check a public Hyperliquid account. No wallet connection needed.</span></div>
-<div class="btns"><a class="hud-btn hud-btn-primary" href="https://perplore.stark-bot.com/">Open PerpLore &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://github.com/StaRKCrypto/perplore">GitHub (MIT) &nearr;</a></div></div>
+<div class="btns"><a class="hud-btn hud-btn-primary" href="https://tools.stark-bot.com/perplore/">Open PerpLore &nearr;</a><a class="hud-btn hud-btn-ghost" href="https://github.com/StaRKCrypto/perplore">GitHub (MIT) &nearr;</a></div></div>
   </div>
 </div>
 </article>
@@ -229,12 +229,12 @@ rdt('track', 'PageVisit');
       <h2 id="contact-h">See what the agents remember about a trade.</h2>
       <p>Browse the saved reviews, or run a new one on a public account. If something looks wrong, open an issue on GitHub.</p>
       <div class="hud-cta-row" style="margin:20px 0 0">
-        <a class="hud-btn hud-btn-primary" href="https://perplore.stark-bot.com/">Open PerpLore &nearr;</a>
+        <a class="hud-btn hud-btn-primary" href="https://tools.stark-bot.com/perplore/">Open PerpLore &nearr;</a>
         <a class="hud-btn hud-btn-ghost" href="/apps/">More StaRK apps &rarr;</a>
       </div>
     </div>
     <div class="contact-list">
-      <a class="contact-item" href="https://perplore.stark-bot.com/"><span><span class="lbl">PerpLore</span><br /><span class="val">perplore.stark-bot.com</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
+      <a class="contact-item" href="https://tools.stark-bot.com/perplore/"><span><span class="lbl">PerpLore</span><br /><span class="val">perplore.stark-bot.com</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
       <a class="contact-item" href="https://github.com/StaRKCrypto/perplore"><span><span class="lbl">Source code</span><br /><span class="val">github.com/StaRKCrypto/perplore</span></span><span class="go" aria-hidden="true">&nearr;</span></a>
     </div>
   </div>

@@ -37,7 +37,8 @@ html:not([data-theme="light"]) body{background-image:radial-gradient(ellipse 80%
 html:not([data-theme="light"]) .bg-grid,html:not([data-theme="light"]) .bg-fx,html:not([data-theme="light"]) .bg-glow,html:not([data-theme="light"]) .backdrop{opacity:.0 !important}
 }
 #sk-fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-html.sk-on body>*:not(#sk-fx):not(script):not(style):not(.modal):not(.su-ov):not([class*="overlay"]):not(dialog){position:relative;z-index:1}
+html.sk-on body>*:not(#sk-fx):not(script):not(style):not(.modal):not(.su-ov):not([class*="overlay"]):not(dialog):not(.modal-backdrop){position:relative;z-index:1}
+html.sk-on body>.modal-backdrop{position:fixed;inset:0;z-index:60}
 html.sk-on body>.topbar,html.sk-on body>header.nav,html.sk-on body>.hdr,html.sk-on body>header[class*="nav"]{z-index:60}
 
 @media screen {
